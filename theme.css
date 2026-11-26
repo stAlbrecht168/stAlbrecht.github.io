@@ -1,0 +1,104 @@
+/* ============================================================
+   theme.css — shared light theme + toggle for all portfolio pages
+   Dark is the base (defined in each page's :root). Light is an
+   opt-in re-map under html[data-theme="light"], the default unless
+   the visitor has chosen dark (see the pre-paint script in each head).
+   Palette: SAP Sapphire / Joule. Linked from index.html and work/*.
+   ============================================================ */
+
+/* ---- Shared soft-UI tokens (unified, less-boxy surfaces across every page) ---- */
+:root {
+  --radius: 14px;
+  --radius-sm: 10px;
+  --wrap: 1120px;
+  --divider: color-mix(in srgb, var(--border) 55%, transparent);
+  --shadow-rest: 0 1px 2px rgba(0,0,0,.18), 0 8px 22px -12px rgba(0,0,0,.40);
+  --shadow-hover: 0 16px 44px -14px rgba(0,0,0,.48);
+}
+
+/* ---- Theme toggle button (both themes) ---- */
+.theme-fab {
+  position: fixed; bottom: 22px; right: 22px; z-index: 200;
+  width: 46px; height: 46px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-card); color: var(--text);
+  border: 1px solid var(--border); cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  transition: transform .15s, border-color .15s, color .15s, background .25s;
+}
+.theme-fab:hover { transform: translateY(-2px); border-color: var(--blue); color: var(--blue); }
+.theme-fab svg { width: 20px; height: 20px; }
+.theme-fab .icon-moon { display: none; }
+
+/* ---- Dark-canvas diagram tile (keeps dark-tuned SVGs legible in both themes) ---- */
+.diagram-dark { background: #0d1117; border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.1rem; }
+.diagram-dark img, .diagram-dark svg { width: 100%; height: auto; display: block; }
+
+/* ============================================================
+   LIGHT THEME
+   ============================================================ */
+html[data-theme="light"] {
+  --bg:#ffffff; --bg-card:#ffffff; --bg-subtle:#eef1f6;
+  --border:#dfe4ec; --text:#223548; --muted:#556b82; --faint:#7a8793;
+  --blue:#005cbf; --purple:#5d36ff; --green:#256f3a; --amber:#9a6a00;
+  /* soft-UI tokens retuned for the light canvas */
+  --divider: color-mix(in srgb, var(--border) 75%, transparent);
+  --shadow-rest: 0 1px 3px rgba(34,53,72,.06), 0 10px 26px -16px rgba(34,53,72,.18);
+  --shadow-hover: 0 16px 44px -16px rgba(34,53,72,.26);
+}
+html[data-theme="light"] body { background:#ffffff; color:#223548; }
+
+html[data-theme="light"] .theme-fab .icon-sun { display:none; }
+html[data-theme="light"] .theme-fab .icon-moon { display:inline; }
+html[data-theme="light"] .theme-fab { box-shadow:0 8px 24px rgba(97,103,169,.24); }
+
+/* Topbar (hardcoded dark in page CSS, so override explicitly) */
+html[data-theme="light"] .topbar { background:rgba(255,255,255,.85); border-bottom-color:#e6eaef; }
+html[data-theme="light"] .topbar-nav a.is-active { background:#eaf1fb; }
+
+/* ---- Homepage sections ---- */
+html[data-theme="light"] .hero,
+html[data-theme="light"] .featured-work,
+html[data-theme="light"] #ai-strategy,
+html[data-theme="light"] #selected-work,
+html[data-theme="light"] #demo,
+html[data-theme="light"] .clients-section,
+html[data-theme="light"] footer { background:#ffffff; }
+html[data-theme="light"] #leadership,
+html[data-theme="light"] #research,
+html[data-theme="light"] #about { background:#f5f7fb; }
+html[data-theme="light"] .hero-bg::after {
+  background:
+    linear-gradient(to right, #ffffff 0%, rgba(255,255,255,.95) 30%, rgba(255,255,255,.7) 58%, rgba(255,255,255,.12) 100%),
+    linear-gradient(to top, #ffffff 0%, rgba(255,255,255,.55) 12%, transparent 30%);
+}
+html[data-theme="light"] .hero-name {
+  background:linear-gradient(135deg,#223548 0%,#0070f2 50%,#5d36ff 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+html[data-theme="light"] .hero-bio { color:var(--muted); }
+html[data-theme="light"] .hero-stats-inline .stat-label { color:var(--muted); }
+html[data-theme="light"] .hero-photo { border-color:#dfe4ec; box-shadow:0 6px 24px rgba(93,54,255,.16); }
+html[data-theme="light"] .btn-secondary { color:#223548; }
+html[data-theme="light"] .btn-primary { background:#0070f2; }           /* P1.2: off-palette GitHub green → Sapphire blue in light */
+html[data-theme="light"] .btn-primary:hover { background:#1f7ef5; }
+html[data-theme="light"] .cs-card { box-shadow:0 1px 3px rgba(34,53,72,.06); }
+html[data-theme="light"] .cs-card:hover { box-shadow:0 20px 48px rgba(97,103,169,.22); border-color:var(--purple); }
+html[data-theme="light"] .cs-card-tag { background:rgba(255,255,255,.88); }
+html[data-theme="light"] .work-card { box-shadow:0 1px 3px rgba(34,53,72,.05); }
+html[data-theme="light"] .work-card:hover { box-shadow:0 12px 32px rgba(97,103,169,.18); }
+html[data-theme="light"] .demo-frame-bar { background:#f5f7fb; }
+html[data-theme="light"] .cv-card { background:#f5f7fb; }
+html[data-theme="light"] .clients-grid img { filter:grayscale(1); opacity:.6; }
+html[data-theme="light"] .clients-grid img:hover { filter:grayscale(.2); opacity:.85; }
+/* P0.3: keep the two inline animated SVG tiles dark in light mode (intentional dark figures) */
+html[data-theme="light"] #leadership .strategy-visual,
+html[data-theme="light"] #research .strategy-visual { background:#0d1117; border-color:#d4dae3; }
+
+/* ---- Case-study pages ---- */
+/* .cs-card in light is fully token-driven — no override needed */
+html[data-theme="light"] .cs-summary-cell { box-shadow:0 1px 3px rgba(34,53,72,.05); }
+html[data-theme="light"] .dim-cell,
+html[data-theme="light"] .status-note { box-shadow:0 1px 3px rgba(34,53,72,.05); }
+html[data-theme="light"] .proto-btn { color:#ffffff; }
+/* embedded reconstructed-diagram SVGs that have their own dark canvas stay on a dark tile via .diagram-dark */

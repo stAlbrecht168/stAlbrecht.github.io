@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Working prototypes, not mockups | Stephan Albrecht</title>
+  <meta name="description" content="Instead of static Figma screens, I build clickable prototypes in the product's real stack: SAPUI5 and lo-fi Fiori apps, an AI-scored recommendations cockpit, a two-tier publish gate, and a human-in-the-loop quality check. Each runs in the browser so decisions stay honest about what actually ships.">
+  <style>
+    @font-face { font-family:"72 Black";   src:url("../fonts/72-Black-full.woff") format("woff"); font-weight:900; font-display:swap; }
+    @font-face { font-family:"72 Regular"; src:url("../fonts/72-Regular-full.woff") format("woff"); font-weight:400; font-display:swap; }
+    @font-face { font-family:"72 Bold";    src:url("../fonts/72-Bold-full.woff") format("woff"); font-weight:700; font-display:swap; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "72 Regular", system-ui, sans-serif; background: #0d1117; color: #e6edf3; line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } html { scroll-behavior:auto; } }
+    :root {
+      --bg: #0d1117; --bg-card: #161b22; --bg-subtle: #21262d;
+      --border: #30363d; --text: #e6edf3; --muted: #8b949e;
+      --blue: #58a6ff; --purple: #bc8cff; --green: #3fb950;
+      --amber: #e3b341;
+    }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 3px; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 2.5rem; }
+    @media (max-width: 640px) { .wrap { padding: 0 1.25rem; } }
+
+    /* ── Topbar ── */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(13,17,23,.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      height: 56px; display: flex; align-items: center;
+      border-bottom: 1px solid rgba(48,54,61,.6);
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    .topbar-back {
+      display: inline-flex; align-items: center; gap: .35rem;
+      font-family: "72 Regular", sans-serif; font-size: .78rem; color: var(--muted);
+      padding: .3rem .55rem; border-radius: 4px; transition: color .15s;
+    }
+    .topbar-back:hover { color: var(--text); }
+    .topbar-title { font-family: "72 Black", sans-serif; font-size: .78rem; color: var(--muted); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 50%; }
+
+    /* ── Case study layout ── */
+    .cs-hero { padding: 5.5rem 0 3rem; background: radial-gradient(65% 85% at 90% 4%, color-mix(in srgb, var(--blue) 20%, transparent) 0%, transparent 70%), var(--bg); }
+    .cs-tag {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-family: "72 Black", sans-serif; font-size: .68rem; font-weight: 900;
+      letter-spacing: .01em; color: var(--blue);
+      margin-bottom: 1rem;
+    }
+    .cs-tag-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .cs-title { font-family: "72 Black", sans-serif; font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.05; letter-spacing: -.03em; margin-bottom: 1.1rem; }
+    .cs-context { font-family: "72 Regular", sans-serif; font-size: .88rem; color: var(--muted); margin-bottom: 2rem; letter-spacing: .02em; }
+    .cs-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2.5rem; }
+    @media (max-width: 640px) { .cs-summary-grid { grid-template-columns: 1fr; } }
+    .cs-summary-cell { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.1rem; }
+    .cs-summary-label { font-family: "72 Black", sans-serif; font-size: .65rem; font-weight: 900; letter-spacing: .01em; color: var(--muted); margin-bottom: .35rem; }
+    .cs-summary-value { font-family: "72 Regular", sans-serif; font-size: .875rem; color: var(--text); line-height: 1.5; }
+    .cs-hero-img { width: 100%; aspect-ratio: 16/7; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
+
+    /* ── Hero montage: running prototypes as a layered, overlapping app-window stack ── */
+    .cs-montage { position:relative; max-width:860px; margin:0 auto; padding:0; }
+    .cs-montage-cell { position:relative; width:76%; display:flex; flex-direction:column; background:var(--bg-card); border:1px solid var(--border); border-radius:12px; overflow:hidden; box-shadow:0 1px 2px rgba(0,0,0,.2), 0 26px 52px -20px rgba(0,0,0,.62); transition:transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s; }
+    .cs-montage-cell:nth-child(1) { margin:0 auto 0 0; z-index:1; }
+    .cs-montage-cell:nth-child(2) { margin:-14% 0 0 auto; z-index:2; }
+    .cs-montage-cell:nth-child(3) { margin:-14% auto 0 12%; z-index:3; }
+    .cs-montage-cell:hover { transform:translateY(-6px); z-index:6; box-shadow:0 34px 64px -22px rgba(0,0,0,.72); }
+    .cs-montage-bar { display:flex; align-items:center; gap:.55rem; padding:.6rem .85rem; background:color-mix(in srgb, var(--bg-subtle) 55%, transparent); border-bottom:1px solid var(--border); }
+    .cs-montage-dots { display:inline-flex; gap:.34rem; flex-shrink:0; }
+    .cs-montage-dots i { width:9px; height:9px; border-radius:50%; display:block; }
+    .cs-montage-name { flex:1; min-width:0; font-family:"72 Bold",sans-serif; font-size:.82rem; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .cs-montage-tag { flex-shrink:0; font-family:"72 Bold",sans-serif; font-size:.66rem; letter-spacing:.03em; color:var(--muted); border:1px solid var(--border); border-radius:100px; padding:.1rem .55rem; }
+    .cs-montage-shot { overflow:hidden; }
+    .cs-montage-shot img { width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top center; display:block; transition:transform .45s cubic-bezier(.16,1,.3,1); }
+    .cs-montage-cell:hover .cs-montage-shot img { transform:scale(1.04); }
+    html[data-theme="light"] .cs-montage-cell { box-shadow:0 1px 3px rgba(34,53,72,.08), 0 26px 50px -22px rgba(34,53,72,.32); }
+    html[data-theme="light"] .cs-montage-cell:hover { box-shadow:0 34px 64px -24px rgba(34,53,72,.38); }
+    @media (max-width:760px){ .cs-montage { max-width:460px; } .cs-montage-cell, .cs-montage-cell:nth-child(1), .cs-montage-cell:nth-child(2), .cs-montage-cell:nth-child(3) { width:100%; margin:0 0 1.1rem 0; } }
+    /* montage figure floats free: no outer frame (override detail.css hero-visual frame) */
+    .cs-visual.montage { border:none !important; background:none !important; border-radius:0 !important; box-shadow:none !important; overflow:visible; }
+    .cs-visual.montage .cs-caption { border-top:none; padding:1.5rem .25rem 0; }
+
+    /* ── Prototype-skill story: capture → generate → validate flow ── */
+    .skill-flow { position:relative; display:flex; flex-direction:column; align-items:stretch; gap:1.1rem; margin:2.25rem 0 .9rem; padding-left:40px; }
+    /* flowing pulse travelling down the rail */
+    .skill-flow::before { content:""; position:absolute; left:7px; top:var(--dot-y,28px); width:10px; height:10px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 4px color-mix(in srgb, var(--blue) 18%, transparent); opacity:0; z-index:2; transition:top .55s cubic-bezier(.65,0,.35,1), opacity .3s ease; }
+    .skill-flow.rail-on::before { opacity:1; }
+    .skill-flow.rail-reset::before { transition-property:opacity; }
+    @media (prefers-reduced-motion: reduce){ .skill-flow::before { display:none; } }
+    .sf-stage { position:relative; background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:1.3rem 1.4rem; display:flex; align-items:center; gap:1.5rem; }
+    /* rail node on each card */
+    .sf-stage::before { content:""; position:absolute; left:-36px; top:20px; width:16px; height:16px; border-radius:50%; background:var(--bg-card); border:2px solid var(--border); box-sizing:border-box; z-index:1; }
+    /* rail segment linking this node to the next */
+    .sf-stage:not(:last-child)::after { content:""; position:absolute; left:-29px; top:28px; width:2px; height:calc(100% + 1.1rem); background:var(--border); z-index:0; }
+    @media (max-width:640px){ .sf-stage { flex-direction:column; align-items:stretch; gap:1rem; } }
+    .sf-stage.mid { flex-direction:column; align-items:stretch; }
+    .sf-stage.mid .sf-visual { flex-basis:auto; width:100%; }
+    .sf-stage { transition:border-color .35s ease, box-shadow .35s ease; }
+    .sf-stage.active { border-color:color-mix(in srgb, var(--blue) 50%, var(--border)); box-shadow:0 0 0 1px color-mix(in srgb, var(--blue) 24%, transparent); }
+    .sf-stage::before { transition:border-color .35s ease, background .35s ease, box-shadow .35s ease; }
+    .sf-stage.active::before { border-color:var(--blue); background:var(--blue); box-shadow:0 0 0 4px color-mix(in srgb, var(--blue) 16%, transparent); }
+    .sf-stage.mid .sf-stage-text { padding-top:.15rem; }
+    .sf-stage-text { flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:.5rem; }
+    .sf-visual { flex:0 0 clamp(190px, 34%, 300px); min-width:0; }
+    @media (max-width:640px){ .sf-visual { flex-basis:auto; width:100%; } }
+    .sf-step { font-family:"72 Black",sans-serif; font-size:.72rem; font-weight:900; letter-spacing:.06em; color:var(--muted); }
+    .sf-stage.active .sf-step { color:var(--blue); }
+    .sf-title { font-family:"72 Black",sans-serif; font-size:1.2rem; color:var(--text); letter-spacing:-.015em; line-height:1.2; }
+    .sf-body { font-family:"72 Regular",sans-serif; font-size:1rem; color:var(--muted); line-height:1.55; margin:0; max-width:unset; }
+    .sf-tags { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.15rem; }
+    .sf-tag { font-family:"72 Regular",sans-serif; font-size:.72rem; color:var(--text); background:var(--bg-subtle); border:1px solid var(--border); border-radius:20px; padding:.2rem .55rem; white-space:nowrap; }
+    /* illustrations in the capture / validate stages */
+    .sf-ill { width:100%; height:auto; display:block; }
+    .sf-ill .s   { stroke:var(--border); stroke-width:2; fill:none; }
+    .sf-ill .surf{ fill:var(--bg-subtle); }
+    .sf-ill .ln  { fill:var(--muted); opacity:.4; }
+    .sf-ill .ln2 { fill:var(--muted); opacity:.7; }
+    .sf-ill .acc { fill:var(--blue); }
+    .sf-ill .accs{ stroke:var(--blue); stroke-width:2; fill:none; }
+    /* SKILL.md excerpt inside the middle stage */
+    .sf-file { border:1px solid var(--border); border-radius:8px; overflow:hidden; background:var(--bg); }
+    .sf-file-bar { display:flex; align-items:center; gap:.4rem; padding:.4rem .6rem; border-bottom:1px solid var(--border); background:var(--bg-subtle); }
+    .sf-file-dot { width:8px; height:8px; border-radius:50%; background:var(--border); }
+    .sf-file-dot.r { background:#ff5f56; } .sf-file-dot.y { background:#ffbd2e; } .sf-file-dot.g { background:#27c93f; }
+    .sf-file-name { margin-left:.35rem; font-family:"72 Regular",sans-serif; font-size:.72rem; color:var(--muted); }
+    .sf-src { margin:0; padding:.65rem .75rem; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.72rem; line-height:1.7; color:var(--text); white-space:pre-wrap; word-break:break-word; }
+    .sf-k { color:var(--blue); } .sf-str { color:var(--green); } .sf-dim { color:var(--muted); }
+
+    /* ── Body sections ── */
+    .cs-body { padding: 3.5rem 0 5rem; }
+    .cs-section { margin-bottom: 3.5rem; }
+    .cs-section-label {
+      font-family: "72 Black", sans-serif; font-size: .68rem; font-weight: 900;
+      letter-spacing: .01em; color: var(--muted);
+      margin-bottom: .6rem; display: flex; align-items: center; gap: .4rem;
+    }
+    .cs-section-label::before { content: ""; display: block; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
+    .cs-section h2 { font-family: "72 Black", sans-serif; font-size: 1.55rem; letter-spacing: -.02em; margin-bottom: .85rem; color: var(--text); }
+    .cs-section p { font-family: "72 Regular", sans-serif; font-size: .975rem; color: var(--muted); line-height: 1.7; margin-bottom: .8rem; max-width: 68ch; }
+    .cs-section p:last-child { margin-bottom: 0; }
+    .cs-visual { margin: 2rem 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--bg-subtle); }
+    .cs-visual img { width: 100%; height: auto; display: block; }
+    .cs-caption { font-family: "72 Regular", sans-serif; font-size: .72rem; color: var(--muted); padding: .65rem 1rem; border-top: 1px solid var(--border); line-height: 1.5; font-style: italic; }
+    .contribution-list { list-style: none; margin-top: .5rem; display: flex; flex-direction: column; gap: .75rem; }
+    .contribution-list li { display: flex; gap: .75rem; align-items: flex-start; }
+    .cont-num {
+      flex-shrink: 0; width: 24px; height: 24px; background: rgba(88,166,255,.15); color: var(--blue);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-family: "72 Black", sans-serif; font-size: .7rem; font-weight: 900; margin-top: .1rem;
+    }
+    .cont-head { font-family: "72 Black", sans-serif; font-size: .875rem; font-weight: 900; color: var(--text); margin-bottom: .15rem; }
+    .cont-body { font-family: "72 Regular", sans-serif; font-size: .84rem; color: var(--muted); line-height: 1.6; }
+    .learning-box { background: var(--bg-card); border: 1px solid rgba(63,185,80,.25); border-radius: 8px; padding: 1.5rem; margin-top: 1rem; }
+    .learning-box-label { font-family: "72 Black", sans-serif; font-size: .68rem; font-weight: 900; letter-spacing: .01em; color: var(--green); margin-bottom: .5rem; }
+    .learning-box p { font-family: "72 Regular", sans-serif; font-size: .9rem; color: var(--muted); line-height: 1.7; max-width: unset; }
+
+    /* ── Nav at bottom ── */
+    .cs-nav { border-top: 1px solid var(--bg-subtle); padding: 2.5rem 0; display: flex; justify-content: space-between; gap: 1rem; }
+    .cs-nav-link { display: flex; flex-direction: column; gap: .2rem; }
+    .cs-nav-direction { font-family: "72 Black", sans-serif; font-size: .68rem; font-weight: 900; letter-spacing: .01em; color: var(--muted); }
+    .cs-nav-title { font-family: "72 Regular", sans-serif; font-size: .9rem; color: var(--blue); transition: text-decoration .15s; }
+    .cs-nav-link:hover .cs-nav-title { text-decoration: underline; }
+    .cs-nav-link.right { text-align: right; }
+    .xlink { display:inline-flex; align-items:center; gap:.3rem; font-family:"72 Black",sans-serif; font-size:.82rem; font-weight:900; color:var(--blue); }
+    .xlink:hover { text-decoration:underline; }
+    /* ── Modern scale-up (consistent with homepage) ── */
+    .wrap { max-width: 900px; }
+    .cs-title { font-size: clamp(2.4rem, 5.5vw, 4rem); line-height: 1.02; letter-spacing: -.035em; }
+    .cs-context { font-size: 1rem; margin-bottom: 2.5rem; }
+    .cs-hero { padding: 6.5rem 0 3.5rem; }
+    .cs-summary-value { font-size: .95rem; }
+    .cs-body { padding: 4.5rem 0 6rem; }
+    .cs-section { margin-bottom: 4.75rem; }
+    .cs-section-label { font-size: .74rem; margin-bottom: .8rem; }
+    .cs-section h2 { font-size: clamp(1.75rem, 2.8vw, 2.4rem); line-height: 1.12; letter-spacing: -.025em; margin-bottom: 1.1rem; }
+    .cs-section p { font-size: 1.18rem; line-height: 1.75; max-width: 70ch; }
+    .cs-caption { font-size: .8rem; }
+    .cont-head { font-size: 1.08rem; }
+    .cont-body { font-size: 1rem; line-height: 1.65; }
+    .learning-box { padding: 1.9rem; }
+    .learning-box-label { font-size: .74rem; }
+    .learning-box p { font-size: 1.08rem; line-height: 1.75; }
+    .cs-nav-title { font-size: 1.1rem; } .cs-nav-direction { font-size: .72rem; }
+    /* bigger portfolio type */
+    .cs-title { font-size: clamp(2.7rem, 6vw, 4.6rem); }
+    .cs-context { font-size: 1.12rem; }
+    .cs-section h2 { font-size: clamp(2rem, 3.2vw, 2.8rem); }
+    .cs-section p { font-size: 1.32rem; line-height: 1.7; }
+    .cs-summary-value { font-size: 1.08rem; }
+    .cont-head { font-size: 1.2rem; }
+    .cont-body { font-size: 1.12rem; }
+    .learning-box p { font-size: 1.2rem; }
+    /* prototype collage — alternating text / overlapping-screenshot rows, each visually distinct */
+    .proto-row { --pr-accent: var(--blue); display:grid; grid-template-columns:1fr 1fr; gap:2.75rem; align-items:center; margin-top:4rem; }
+    .proto-row.pc-green  { --pr-accent: var(--green); }
+    .proto-row.pc-purple { --pr-accent: var(--purple); }
+    .proto-row.pc-blue   { --pr-accent: var(--blue); }
+    .proto-row.pc-amber  { --pr-accent: var(--amber); }
+    .proto-row.reverse .proto-text  { order: 2; }
+    .proto-row.reverse .proto-stack { order: 1; }
+    @media (max-width:760px){ .proto-row { grid-template-columns:1fr; gap:1.75rem; } .proto-row.reverse .proto-text, .proto-row.reverse .proto-stack { order:0; } }
+    .proto-text { min-width:0; }
+    .proto-eyebrow { display:inline-flex; align-items:center; gap:.45rem; font-family:"72 Black",sans-serif; font-size:.74rem; font-weight:900; color:var(--pr-accent); letter-spacing:.02em; margin-bottom:.55rem; }
+    .proto-eyebrow::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; flex-shrink:0; }
+    .proto-text h3 { font-family:"72 Black",sans-serif; font-size:1.55rem; color:var(--text); line-height:1.2; letter-spacing:-.015em; margin-bottom:.6rem; }
+    .proto-text p { font-family:"72 Regular",sans-serif; font-size:1.1rem; color:var(--muted); line-height:1.62; margin:0; max-width:46ch; }
+    /* overlapping image stack */
+    .proto-stack { position:relative; padding:1.2rem 0; min-width:0; }
+    .proto-stack img { position:relative; display:block; border-radius:10px; border:1px solid var(--border);
+      box-shadow: 0 0 0 1px rgba(53,72,91,.1), 0 2px 2px rgba(0,0,0,.03), 0 10px 8px rgba(0,0,0,.05), 0 15px 15px rgba(0,0,0,.06), 0 30px 30px rgba(0,0,0,.07), 0 10px 20px rgba(0,0,0,.09); }
+    .proto-stack img.solo { width:100%; z-index:1; }
+    .proto-stack img.s1 { width:82%; z-index:1; }
+    .proto-stack img.s2 { width:62%; margin:-28% 0 0 auto; z-index:2; }
+    .proto-stack img.s3 { width:54%; margin:-24% auto 0 0; z-index:3; }
+    .proto-row.reverse .proto-stack img.s2 { margin:-28% auto 0 0; }
+    .proto-row.reverse .proto-stack img.s3 { margin:-24% 0 0 auto; }
+    @media (max-width:760px){
+      .proto-stack img.s1 { width:92%; } .proto-stack img.s2 { width:68%; margin:-24% 0 0 auto; }
+      .proto-stack img.s3 { width:60%; margin:-20% auto 0 0; }
+    }
+
+    /* ── Code → running prototype demo ── */
+    .proto-demo { position:relative; margin:2.75rem 0 1.25rem; }
+    .demo-rail { font-family:"72 Black",sans-serif; font-size:.74rem; font-weight:900; letter-spacing:.01em; color:var(--accent, var(--muted)); display:flex; align-items:center; gap:.4rem; padding-top:.4rem; margin-bottom:.9rem; }
+    .demo-rail::before { content:""; width:5px; height:5px; border-radius:50%; background:var(--accent, var(--green)); flex-shrink:0; }
+    .pd-stack, .td-stack { position:relative; }
+    .pd-stack .pd-pane { position:relative; width:58%; }
+    .pd-stack .pd-code { margin:0 auto 0 0; z-index:1; }
+    .pd-stack .pd-app { width:64%; margin:-12% 0 0 auto; z-index:2; box-shadow:0 1px 2px rgba(0,0,0,.2), 0 30px 60px -22px rgba(0,0,0,.6); }
+    .pd-stack .pd-pane:hover { z-index:5; }
+    html[data-theme="light"] .pd-stack .pd-app { box-shadow:0 1px 3px rgba(34,53,72,.08), 0 30px 58px -24px rgba(34,53,72,.34); }
+    @media (min-width:760px){
+      .proto-demo { display:grid; grid-template-columns:180px 1fr; column-gap:3rem; align-items:start; }
+      .cs-section > figure.proto-demo { grid-column:1 / -1; }
+      .demo-rail { margin-bottom:0; }
+    }
+    @media (max-width:760px){ .pd-stack .pd-pane, .pd-stack .pd-code, .pd-stack .pd-app { width:100%; margin:0 0 1.1rem 0; } }
+    .pd-pane { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 1px 2px rgba(0,0,0,.04), 0 12px 32px rgba(0,0,0,.09); }
+    .pd-bar { display:flex; align-items:center; gap:.4rem; padding:.55rem .8rem; border-bottom:1px solid var(--border); background:var(--bg-subtle); flex-shrink:0; }
+    .pd-dot { width:10px; height:10px; border-radius:50%; background:var(--border); }
+    .pd-dot.r { background:#ff5f56; } .pd-dot.y { background:#ffbd2e; } .pd-dot.g { background:#27c93f; }
+    .pd-label { margin-left:.55rem; font-family:"72 Regular",sans-serif; font-size:.72rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    /* code pane */
+    .pd-src { margin:0; padding:1rem 1.1rem; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.82rem; line-height:1.95; color:var(--text); overflow:hidden; flex:1; tab-size:2; }
+    .pd-line { display:block; white-space:pre; opacity:0; transform:translateX(-7px); transition:opacity .22s ease, transform .22s ease; }
+    .pd-line.on { opacity:1; transform:none; }
+    .pd-tag { color:var(--purple); } .pd-attr { color:var(--blue); } .pd-str { color:var(--green); } .pd-com { color:var(--muted); font-style:italic; }
+    .pd-caret { display:inline-block; width:7px; height:1.05em; vertical-align:-.18em; background:var(--blue); margin-left:1px; opacity:0; }
+    .pd-caret.on { opacity:1; animation:pdBlink 1.05s step-end infinite; }
+    @keyframes pdBlink { 50% { opacity:0; } }
+    /* app pane */
+    .pd-screen { padding:.95rem; flex:1; background:var(--bg); display:flex; flex-direction:column; }
+    .pd-app-title { font-family:"72 Black",sans-serif; font-size:.92rem; color:var(--text); margin-bottom:.75rem; letter-spacing:-.01em; }
+    .pd-r { display:flex; align-items:center; gap:.6rem; padding:.5rem .6rem; border-radius:8px; border:1px solid var(--border); background:var(--bg-card); margin-bottom:.45rem; opacity:0; transform:translateY(9px); transition:opacity .3s ease, transform .3s ease; }
+    .pd-r.on { opacity:1; transform:none; }
+    .pd-r-title { flex:1; font-family:"72 Regular",sans-serif; font-size:.78rem; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .pd-chip { font-family:"72 Black",sans-serif; font-size:.6rem; font-weight:900; letter-spacing:.02em; padding:.18rem .5rem; border-radius:20px; white-space:nowrap; background:var(--bg-subtle); color:var(--muted); transition:background .35s ease, color .35s ease; }
+    .pd-chip.ready { background:rgba(63,185,80,.16); color:var(--green); }
+    .pd-chip.obj   { background:rgba(227,179,65,.2); color:var(--amber); }
+    .pd-chip.rej   { background:rgba(255,95,86,.16); color:#ff6b6b; }
+    .pd-run { margin-top:auto; align-self:flex-start; display:inline-flex; align-items:center; gap:.45rem; font-family:"72 Black",sans-serif; font-size:.74rem; font-weight:900; color:#fff; background:var(--blue); border:none; border-radius:8px; padding:.55rem .95rem; cursor:default; opacity:0; transform:translateY(6px); transition:opacity .3s ease, transform .3s ease, filter .2s ease; }
+    .pd-run.on { opacity:1; transform:none; }
+    .pd-run.busy { filter:saturate(.7) brightness(.92); }
+    .pd-spin { width:12px; height:12px; border-radius:50%; border:2px solid rgba(255,255,255,.4); border-top-color:#fff; display:none; }
+    .pd-run.busy .pd-spin { display:inline-block; animation:pdSpin .7s linear infinite; }
+    .pd-run.busy .pd-run-label::after { content:"ing…"; }
+    @keyframes pdSpin { to { transform:rotate(360deg); } }
+    .pd-demo-caption { font-family:"72 Regular",sans-serif; font-size:.82rem; color:var(--muted); font-style:italic; margin:.9rem 0 0; max-width:unset; }
+    @media (prefers-reduced-motion: reduce) {
+      .pd-line, .pd-r, .pd-run { opacity:1 !important; transform:none !important; }
+      .pd-caret { display:none; }
+    }
+
+    /* ── Working-prototypes: added components (terminal demo, chain, repo lanes, compare table) ── */
+    .term-demo { position:relative; margin:2.75rem 0 1.25rem; }
+    .td-stack .td-pane { position:relative; width:58%; }
+    .td-stack .td-pane:first-child { margin:0 auto 0 0; z-index:1; }
+    .td-stack .td-app { width:64%; margin:-12% 0 0 auto; z-index:2; box-shadow:0 1px 2px rgba(0,0,0,.2), 0 30px 60px -22px rgba(0,0,0,.6); }
+    .td-stack .td-pane:hover { z-index:5; }
+    html[data-theme="light"] .td-stack .td-app { box-shadow:0 1px 3px rgba(34,53,72,.08), 0 30px 58px -24px rgba(34,53,72,.34); }
+    @media (min-width:760px){
+      .term-demo { display:grid; grid-template-columns:180px 1fr; column-gap:3rem; align-items:start; }
+      .cs-section > figure.term-demo { grid-column:1 / -1; }
+    }
+    @media (max-width:760px){ .td-stack .td-pane, .td-stack .td-pane:first-child, .td-stack .td-app { width:100%; margin:0 0 1.1rem 0; } }
+    .td-pane { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 1px 2px rgba(0,0,0,.04), 0 12px 32px rgba(0,0,0,.09); min-height:260px; }
+    .td-bar { display:flex; align-items:center; gap:.4rem; padding:.55rem .8rem; border-bottom:1px solid var(--border); background:var(--bg-subtle); flex-shrink:0; }
+    .td-dot { width:10px; height:10px; border-radius:50%; background:var(--border); }
+    .td-dot.r{ background:#ff5f56;} .td-dot.y{ background:#ffbd2e;} .td-dot.g{ background:#27c93f;}
+    .td-label { margin-left:.55rem; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.72rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .td-term { margin:0; padding:1rem 1.1rem; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.8rem; line-height:1.85; color:var(--text); flex:1; }
+    .td-line { display:block; white-space:pre-wrap; opacity:0; transform:translateY(4px); transition:opacity .2s ease, transform .2s ease; }
+    .td-line.on { opacity:1; transform:none; }
+    .td-prompt { color:var(--green); } .td-ok { color:var(--green); } .td-dim { color:var(--muted); } .td-url { color:var(--blue); }
+    .td-caret { display:inline-block; width:7px; height:1.05em; vertical-align:-.18em; background:var(--blue); margin-left:2px; opacity:0; }
+    .td-caret.on { opacity:1; animation:tdBlink 1.05s step-end infinite; }
+    @keyframes tdBlink { 50% { opacity:0; } }
+    .td-app { padding:0; }
+    .td-shot { position:relative; flex:1; min-height:210px; overflow:hidden; background:var(--bg); }
+    .td-frame { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center; opacity:0; transform:scale(1.02); transition:opacity .5s ease, transform .5s ease; }
+    .td-frame.on { opacity:1; transform:none; }
+    .td-cursor { position:absolute; left:50%; top:60%; width:15px; height:15px; border-radius:50%; background:color-mix(in srgb, var(--blue) 92%, #fff); box-shadow:0 0 0 4px color-mix(in srgb, var(--blue) 28%, transparent); opacity:0; transform:translate(-50%,-50%); transition:left .55s cubic-bezier(.65,0,.35,1), top .55s cubic-bezier(.65,0,.35,1), opacity .3s ease; pointer-events:none; z-index:3; }
+    .td-cursor.on { opacity:1; }
+    .td-cursor.click { animation:tdClick .45s ease; }
+    @keyframes tdClick { 0%,100%{ box-shadow:0 0 0 4px color-mix(in srgb, var(--blue) 28%, transparent); } 45%{ box-shadow:0 0 0 11px color-mix(in srgb, var(--blue) 3%, transparent); } }
+    .td-wait { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:ui-monospace,monospace; font-size:.74rem; color:var(--muted); transition:opacity .4s ease; }
+    .td-wait.off { opacity:0; }
+    .td-cap { font-family:"72 Regular",sans-serif; font-size:.82rem; color:var(--muted); font-style:italic; margin:.9rem 0 0; max-width:unset; }
+
+    .mc { margin:2rem 0 .5rem; border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+    .mc-row { display:grid; grid-template-columns:150px 1fr 1.25fr; }
+    @media (max-width:640px){ .mc-row { grid-template-columns:1fr; } }
+    .mc-cell { padding:.8rem 1.1rem; border-bottom:1px solid var(--border); font-family:"72 Regular",sans-serif; font-size:.92rem; line-height:1.45; max-width:unset; }
+    .mc-row:last-child .mc-cell { border-bottom:none; }
+    @media (max-width:640px){ .mc-row:last-child .mc-cell { border-bottom:1px solid var(--border); } .mc-row:last-child .mc-cell:last-child { border-bottom:none; } }
+    .mc-cell.k { font-family:"72 Black",sans-serif; font-size:.74rem; font-weight:900; color:var(--text); background:var(--bg-subtle); border-right:1px solid var(--border); display:flex; align-items:center; }
+    .mc-cell.l { color:var(--muted); border-right:1px solid var(--border); }
+    .mc-cell.r { color:var(--text); }
+    @media (max-width:640px){ .mc-cell.k,.mc-cell.l { border-right:none; } .mc-cell.k { padding-bottom:.2rem; background:var(--bg-subtle); } }
+    .mc-head .mc-cell { font-family:"72 Black",sans-serif; font-size:.64rem; font-weight:900; letter-spacing:.03em; color:var(--muted); background:var(--bg-subtle); }
+    .mc-head .mc-cell.r { color:var(--green); }
+
+    .chain { margin: 2.25rem 0 .5rem; }
+    .chain-track { display:flex; gap:.4rem; align-items:stretch; }
+    @media (max-width:760px){ .chain-track { flex-direction:column; } .chain-arrow { transform:rotate(90deg); margin-left:1.2rem; } }
+    .chain-node { flex:1 1 0; min-width:0; background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:.8rem .75rem; display:flex; flex-direction:column; gap:.5rem; }
+    .chain-node.app { border-color: color-mix(in srgb, var(--green) 45%, var(--border)); box-shadow:0 0 0 1px color-mix(in srgb, var(--green) 18%, transparent); }
+    .chn-eyebrow { font-family:"72 Black",sans-serif; font-size:.62rem; font-weight:900; letter-spacing:.06em; color:var(--blue); }
+    .chain-node.app .chn-eyebrow { color:var(--green); }
+    .chn-title { font-family:"72 Black",sans-serif; font-size:.9rem; color:var(--text); line-height:1.15; letter-spacing:-.01em; }
+    .chn-sub { font-family:"72 Regular",sans-serif; font-size:.72rem; color:var(--muted); line-height:1.4; }
+    .chn-rows { display:flex; flex-direction:column; gap:.3rem; margin-top:.1rem; }
+    .chn-row { display:flex; align-items:center; gap:.4rem; font-family:"72 Regular",sans-serif; font-size:.72rem; color:var(--text); }
+    .chn-dots { display:flex; gap:.25rem; margin-bottom:.1rem; }
+    .chn-dot { width:7px; height:7px; border-radius:50%; background:var(--border); }
+    .chn-dot.r{ background:#ff5f56;} .chn-dot.y{ background:#ffbd2e;} .chn-dot.g{ background:#27c93f;}
+    .chn-chip { font-family:"72 Black",sans-serif; font-size:.58rem; font-weight:900; letter-spacing:.02em; padding:.12rem .4rem; border-radius:20px; }
+    .chn-chip.ready{ background:rgba(63,185,80,.16); color:var(--green);}
+    .chn-chip.obj{ background:rgba(227,179,65,.2); color:var(--amber);}
+    .chn-chip.rej{ background:rgba(255,95,86,.16); color:#ff6b6b;}
+    .chn-path { margin-top:auto; padding-top:.5rem; border-top:1px solid var(--border); font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.64rem; line-height:1.4; color:var(--blue); white-space:normal; word-break:break-word; }
+    .chain-node.app .chn-path { color:var(--green); }
+    .chain-arrow { flex:0 0 auto; align-self:center; color:var(--muted); opacity:.65; display:flex; align-items:center; }
+    .chain-spine { margin-top:.8rem; display:flex; align-items:center; gap:.6rem; background:var(--bg-subtle); border:1px dashed var(--border); border-radius:8px; padding:.6rem .85rem; }
+    .chain-spine svg { color:var(--blue); flex-shrink:0; }
+    .chain-spine span { font-family:"72 Regular",sans-serif; font-size:.82rem; color:var(--muted); line-height:1.4; max-width:unset; }
+    .chain-spine b { color:var(--text); font-family:"72 Bold",sans-serif; }
+
+    .stages-strip { display:flex; flex-wrap:wrap; align-items:stretch; gap:.4rem; margin:1.75rem 0 .5rem; }
+    .ss-item { background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:.5rem .7rem; display:flex; flex-direction:column; gap:.12rem; min-width:0; }
+    .ss-item.app { border-color: color-mix(in srgb, var(--green) 45%, var(--border)); }
+    .ss-folder { font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.74rem; color:var(--blue); white-space:nowrap; }
+    .ss-item.app .ss-folder { color:var(--green); }
+    .ss-stage { font-family:"72 Regular",sans-serif; font-size:.62rem; letter-spacing:.03em; color:var(--muted); }
+    .ss-arrow { align-self:center; display:flex; align-items:center; color:var(--muted); opacity:.5; }
+    @media (max-width:640px){ .ss-arrow { display:none; } }
+    .stages-cap { font-family:"72 Regular",sans-serif; font-size:.82rem; color:var(--muted); font-style:italic; margin:.3rem 0 .5rem; max-width:unset; }
+
+    .repo-lanes { margin:2.25rem 0 .5rem; display:grid; grid-template-columns: 0.9fr 1fr 1fr; gap:1rem; align-items:stretch; }
+    @media (max-width:760px){ .repo-lanes { grid-template-columns:1fr; } }
+    .rl-col { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:1.1rem 1.15rem; }
+    .rl-col.pm { border-color: color-mix(in srgb, var(--blue) 40%, var(--border)); }
+    .rl-col.dev { border-color: color-mix(in srgb, var(--purple) 40%, var(--border)); }
+    .rl-head { font-family:"72 Black",sans-serif; font-size:.78rem; font-weight:900; letter-spacing:.02em; margin-bottom:.85rem; display:flex; align-items:center; gap:.4rem; }
+    .rl-col.repo .rl-head { color:var(--muted); }
+    .rl-col.pm .rl-head { color:var(--blue); }
+    .rl-col.dev .rl-head { color:var(--purple); }
+    .rl-head::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
+    .rl-folder { display:flex; align-items:center; gap:.5rem; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.76rem; color:var(--text); padding:.4rem 0; border-bottom:1px solid var(--border); }
+    .rl-folder:last-child { border-bottom:none; }
+    .rl-folder span { color:var(--muted); font-family:"72 Regular",sans-serif; font-size:.68rem; }
+    .rl-item { display:flex; gap:.5rem; align-items:flex-start; font-family:"72 Regular",sans-serif; font-size:.86rem; color:var(--text); line-height:1.4; padding:.4rem 0; max-width:unset; }
+    .rl-item::before { content:""; flex:0 0 auto; width:15px; height:15px; margin-top:.15rem; border-radius:4px; background:currentColor; opacity:.14; }
+    .rl-col.pm .rl-item::before { color:var(--blue); } .rl-col.dev .rl-item::before { color:var(--purple); }
+    .rl-item b { display:block; font-family:"72 Bold",sans-serif; color:var(--text); }
+    .rl-item em { font-style:normal; color:var(--muted); font-size:.78rem; }
+    .rl-spine { margin-top:.9rem; display:flex; align-items:center; gap:.6rem; background:var(--bg-subtle); border:1px dashed var(--border); border-radius:8px; padding:.6rem .85rem; }
+    .rl-spine svg { color:var(--blue); flex-shrink:0; }
+    .rl-spine span { font-family:"72 Regular",sans-serif; font-size:.82rem; color:var(--muted); max-width:unset; }
+    .rl-spine b { color:var(--text); font-family:"72 Bold",sans-serif; }
+
+    @media (prefers-reduced-motion: reduce){ .td-line { opacity:1 !important; transform:none !important; } .td-caret,.td-cursor{ display:none; } .td-wait{ display:none; } }
+  </style>
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../detail.css">
+  <style>/* drop the colored glow behind the "A few of the things I've built" image stacks */
+    .proto-stack::before { background: none; }
+    .proto-stack img.s3 { width: 54%; margin: -16% auto 0px -27px; z-index: 3; }</style>
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='dark')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+</head>
+<body>
+<button class="theme-fab" id="themeFab" aria-label="Switch between light and dark theme" aria-pressed="false" title="Toggle light / dark">
+  <svg class="icon-sun" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm0-1.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM8 0a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 0Zm0 13a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 13Zm8-5a.75.75 0 0 1-.75.75h-1a.75.75 0 0 1 0-1.5h1A.75.75 0 0 1 16 8ZM3 8a.75.75 0 0 1-.75.75h-1a.75.75 0 0 1 0-1.5h1A.75.75 0 0 1 3 8Zm10.657-5.657a.75.75 0 0 1 0 1.061l-.708.708a.75.75 0 1 1-1.06-1.061l.707-.708a.75.75 0 0 1 1.06 0ZM4.111 11.889a.75.75 0 0 1 0 1.06l-.707.708a.75.75 0 0 1-1.061-1.06l.708-.708a.75.75 0 0 1 1.06 0Zm9.546 1.768a.75.75 0 0 1-1.06 0l-.708-.708a.75.75 0 0 1 1.06-1.06l.708.707a.75.75 0 0 1 0 1.06ZM4.111 4.111a.75.75 0 0 1-1.06 0l-.708-.707a.75.75 0 0 1 1.06-1.061l.708.708a.75.75 0 0 1 0 1.06Z"/></svg>
+  <svg class="icon-moon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9.598 1.591a.75.75 0 0 1 .785-.175 7 7 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.5 5.5 0 1 0 7.678-7.678Z"/></svg>
+</button>
+
+<header class="topbar" role="banner">
+  <div class="wrap topbar-inner">
+    <a href="../index.html" class="topbar-back" aria-label="Back to portfolio home">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06Z"/></svg>
+      Back
+    </a>
+    <span class="topbar-title">Working prototypes · Cloud ALM</span>
+  </div>
+</header>
+
+<main>
+
+<article>
+<section class="cs-hero">
+  <div class="wrap">
+    <div class="cs-tag"><span class="cs-tag-dot"></span>Prototyping in code · SAPUI5 · lo-fi Fiori</div>
+    <h1 class="cs-title">Working prototypes, not mockups</h1>
+    <p class="cs-context">SAP · Cloud ALM · multiple runnable prototypes · 2023–Present</p>
+    <div class="cs-summary-grid">
+      <div class="cs-summary-cell" data-beat="problem">
+        <div class="cs-summary-label">What</div>
+        <div class="cs-summary-value">Clickable prototypes built in the product's real stack, not static screens</div>
+      </div>
+      <div class="cs-summary-cell" data-beat="approach">
+        <div class="cs-summary-label">How</div>
+        <div class="cs-summary-value">SAPUI5 and lo-fi Fiori HTML/CSS/JS, each runnable in the browser</div>
+      </div>
+      <div class="cs-summary-cell" data-beat="build">
+        <div class="cs-summary-label">Why</div>
+        <div class="cs-summary-value">Decisions stay honest about what actually ships; engineering gets a real reference, not a spec</div>
+      </div>
+    </div>
+    <figure class="cs-visual montage">
+      <div class="cs-montage" role="img" aria-label="Three running prototypes: an AI-scored recommendations cockpit and a human-in-the-loop quality check in SAPUI5, and a two-tier publish gate in lo-fi Fiori">
+        <div class="cs-montage-cell">
+          <div class="cs-montage-bar"><span class="cs-montage-dots"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></span><span class="cs-montage-name">AI-scored recommendations cockpit</span><span class="cs-montage-tag">SAPUI5</span></div>
+          <div class="cs-montage-shot"><img src="../img/proto/proto-02.png" alt="AI-scored recommendations cockpit prototype in SAPUI5"></div>
+        </div>
+        <div class="cs-montage-cell">
+          <div class="cs-montage-bar"><span class="cs-montage-dots"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></span><span class="cs-montage-name">Human-in-the-loop quality check</span><span class="cs-montage-tag">SAPUI5</span></div>
+          <div class="cs-montage-shot"><img src="../img/proto/proto-04.png" alt="Human-in-the-loop quality-check prototype in SAPUI5"></div>
+        </div>
+        <div class="cs-montage-cell">
+          <div class="cs-montage-bar"><span class="cs-montage-dots"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></span><span class="cs-montage-name">Two-tier publish gate</span><span class="cs-montage-tag">lo-fi Fiori</span></div>
+          <div class="cs-montage-shot"><img src="../img/proto/proto-06.png" alt="Two-tier publish gate prototype in lo-fi Fiori"></div>
+        </div>
+      </div>
+      <figcaption class="cs-caption">Three of the runnable prototypes, each clickable end to end on mock data: an AI-scored recommendations cockpit and a human-in-the-loop quality check in SAPUI5, and a two-tier publish gate in lo-fi Fiori.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="cs-body">
+  <div class="wrap">
+
+    <div class="cs-section" data-beat="problem">
+      <div class="cs-section-label">The idea</div>
+      <h2>Why I prototype in code</h2>
+      <p>Figma is still the fastest way to explore a look. But a flat screen cannot answer the expensive questions: whether the pattern the design assumes even exists in the framework, how a control behaves with real content, what it would cost to ship. So I build the prototype in the product's real stack, where those answers surface while the design is still cheap to change.</p>
+      <p>Each prototype runs in the browser on mock data, so anyone can click it end to end. The conversation stays on the interaction, not a flat picture, and engineering gets a real reference instead of a spec to interpret.</p>
+
+      <figure class="proto-demo" id="protoDemo" aria-label="Animation: a SAPUI5 view definition building into a running quality-check prototype">
+        <div class="demo-rail">View definition &rarr; running app</div>
+        <div class="pd-stack">
+        <div class="pd-pane pd-code">
+          <div class="pd-bar">
+            <span class="pd-dot r"></span><span class="pd-dot y"></span><span class="pd-dot g"></span>
+            <span class="pd-label">QualityCheck.view.xml</span>
+          </div>
+          <pre class="pd-src" aria-hidden="true"><span class="pd-line"><span class="pd-tag">&lt;Table</span> <span class="pd-attr">items</span>=<span class="pd-str">"{/issues}"</span><span class="pd-tag">&gt;</span></span><span class="pd-line">  <span class="pd-tag">&lt;ColumnListItem&gt;</span></span><span class="pd-line">    <span class="pd-tag">&lt;Text</span> <span class="pd-attr">text</span>=<span class="pd-str">"{title}"</span><span class="pd-tag">/&gt;</span></span><span class="pd-line">    <span class="pd-tag">&lt;ObjectStatus</span></span><span class="pd-line">      <span class="pd-attr">text</span>=<span class="pd-str">"{aiStatus}"</span></span><span class="pd-line">      <span class="pd-attr">state</span>=<span class="pd-str">"{aiState}"</span><span class="pd-tag">/&gt;</span></span><span class="pd-line">  <span class="pd-tag">&lt;/ColumnListItem&gt;</span></span><span class="pd-line"><span class="pd-tag">&lt;/Table&gt;</span><span class="pd-caret"></span></span></pre>
+        </div>
+        <div class="pd-pane pd-app">
+          <div class="pd-bar">
+            <span class="pd-dot r"></span><span class="pd-dot y"></span><span class="pd-dot g"></span>
+            <span class="pd-label">localhost:8080 · Issues and Actions</span>
+          </div>
+          <div class="pd-screen">
+            <div class="pd-app-title">Issues and Actions</div>
+            <div class="pd-r"><span class="pd-r-title">Batch job fails during month-end close</span><span class="pd-chip" data-final="rej">Pending</span></div>
+            <div class="pd-r"><span class="pd-r-title">Increase memory quota on app server</span><span class="pd-chip" data-final="ready">Pending</span></div>
+            <div class="pd-r"><span class="pd-r-title">Duplicate customer master records</span><span class="pd-chip" data-final="obj">Pending</span></div>
+            <div class="pd-r"><span class="pd-r-title">Apply SAP Note to correct tax determination</span><span class="pd-chip" data-final="ready">Pending</span></div>
+            <button class="pd-run" type="button" tabindex="-1"><span class="pd-spin"></span><span class="pd-run-label">Run AI check</span></button>
+          </div>
+        </div>
+        </div>
+      </figure>
+      <p class="pd-demo-caption">The same view definition, running. The chips resolve to Rejected, Objection, and Ready to publish once the AI check runs: the AI advises, the human decides.</p>
+
+      <figure class="term-demo" id="termDemo" aria-label="Animation: npm start in a terminal, and the running prototype appears beside it">
+        <div class="demo-rail">Local run &rarr; prototype</div>
+        <div class="td-stack">
+        <div class="td-pane">
+          <div class="td-bar"><span class="td-dot r"></span><span class="td-dot y"></span><span class="td-dot g"></span><span class="td-label">zsh · quality-check-prototype</span></div>
+          <pre class="td-term" aria-hidden="true"><span class="td-line"><span class="td-prompt">$</span> npm start<span class="td-caret"></span></span><span class="td-line"><span class="td-dim">&gt; ui5 serve --open</span></span><span class="td-line"><span class="td-dim">building webapp…</span></span><span class="td-line"><span class="td-ok">✔</span> <span class="td-dim">build complete in 1.2s</span></span><span class="td-line"><span class="td-ok">✔</span> server running at <span class="td-url">http://localhost:8080</span></span><span class="td-line"><span class="td-dim">watching for changes…</span></span></pre>
+        </div>
+        <div class="td-pane td-app">
+          <div class="td-bar"><span class="td-dot r"></span><span class="td-dot y"></span><span class="td-dot g"></span><span class="td-label">localhost:8080 · Issues and Actions</span></div>
+          <div class="td-shot">
+            <img class="td-frame" src="../img/proto/proto-03.png" alt="The running SAPUI5 quality-check worklist prototype">
+            <img class="td-frame" src="../img/proto/proto-04.png" alt="The grouped result protocol: Rejected, Objections, Ready to publish">
+            <img class="td-frame" src="../img/proto/proto-05.png" alt="A single item's detail view with its per-topic reasons">
+            <span class="td-cursor" aria-hidden="true"></span>
+            <div class="td-wait">booting…</div>
+          </div>
+        </div>
+        </div>
+      </figure>
+      <p class="td-cap">The real prototype: run npm start and the SAPUI5 app is live on mock data, clickable end to end, no backend needed.</p>
+
+      <div class="mc" aria-label="For each thing you need to check, what a static mockup lets you assume versus what a running prototype forces you to answer">
+        <div class="mc-row mc-head">
+          <div class="mc-cell k">What you check</div>
+          <div class="mc-cell l">A static mockup lets you assume</div>
+          <div class="mc-cell r">A running prototype makes you answer</div>
+        </div>
+        <div class="mc-row">
+          <div class="mc-cell k">Framework fit</div>
+          <div class="mc-cell l">"this control exists"</div>
+          <div class="mc-cell r">Does the Fiori pattern actually exist in the framework?</div>
+        </div>
+        <div class="mc-row">
+          <div class="mc-cell k">Real content</div>
+          <div class="mc-cell l">"it looks right"</div>
+          <div class="mc-cell r">How does it behave with real, messy content?</div>
+        </div>
+        <div class="mc-row">
+          <div class="mc-cell k">Cost to ship</div>
+          <div class="mc-cell l">"ship it"</div>
+          <div class="mc-cell r">What would it actually cost to build?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section" data-beat="approach">
+      <div class="cs-section-label">The prototypes</div>
+      <h2>A few of the things I've built</h2>
+      <p>Each targets a different interaction problem, runs in the browser on mock data, and is built in the product's real stack:</p>
+
+      <div class="proto-row pc-green">
+        <div class="proto-text">
+          <div class="proto-eyebrow">SAPUI5 · human-in-the-loop</div>
+          <h3>An AI quality check people can trust</h3>
+          <p>A batch is AI-checked before publishing and returned as a grouped protocol of Rejected, Objections, and Ready to publish. The consultant reviews every call, so the AI advises and the human decides.</p>
+        </div>
+        <div class="proto-stack">
+          <img class="s1" src="../img/proto/proto-03.png" alt="SAPUI5 quality-check worklist: a batch of items queued for the AI check">
+          <img class="s2" src="../img/proto/proto-04.png" alt="The grouped result protocol: Rejected, Objections, and Ready to publish">
+          <img class="s3" src="../img/proto/proto-05.png" alt="A single item's detail view with its per-topic reasons">
+        </div>
+      </div>
+
+      <div class="proto-row reverse pc-purple">
+        <div class="proto-text">
+          <div class="proto-eyebrow">SAPUI5 · AI provenance</div>
+          <h3>AI scores you can override</h3>
+          <p>AI relevance scores in a recommendations cockpit, with a provenance notice that clears the moment a human overrides the value, so it is always clear what came from the model and what a person changed.</p>
+        </div>
+        <div class="proto-stack">
+          <img class="solo" src="../img/proto/proto-02.png" alt="AI-scored recommendations cockpit in SAPUI5 with relevance scores and an AI provenance notice">
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-section-label">Traceable by design</div>
+      <h2>Every prototype traces back to a requirement</h2>
+      <p>A prototype that runs and clicks is more convincing than a flat screen, and that is also its risk: it is easy to mistake for a finished, signed-off decision. So none of these arrives loose. Each one comes out of a lightweight requirements repo I built myself: a plain, Git-native layer that turns a Jira story into a traceable design, gated from intake to handoff. The prototype is the last folder in that chain, and every screen cites the requirement it answers, so nothing drifts between the ticket and what ships. The chain below is that path, left to right.</p>
+
+      <div class="chain" aria-label="Chain from requirement to running prototype, linked by a traceability matrix">
+        <div class="chain-track">
+          <div class="chain-node">
+            <span class="chn-eyebrow">01 · Intake</span>
+            <span class="chn-title">The requirement</span>
+            <span class="chn-sub">The business request, frozen verbatim, split into stable obligations.</span>
+            <div class="chn-rows">
+              <div class="chn-row">Frozen user story</div>
+              <div class="chn-row">Needs an action; title required</div>
+            </div>
+            <span class="chn-path">intake/</span>
+          </div>
+          <div class="chain-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9m0 0-3.2-3.2M12 8l-3.2 3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+          <div class="chain-node">
+            <span class="chn-eyebrow">02 · Synthesis</span>
+            <span class="chn-title">Open questions</span>
+            <span class="chn-sub">Every ambiguity logged before it is answered, and traced to coverage.</span>
+            <div class="chn-rows">
+              <div class="chn-row">Design questions tracked</div>
+              <div class="chn-row">Requirement coverage traced</div>
+            </div>
+            <span class="chn-path">synthesis/</span>
+          </div>
+          <div class="chain-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9m0 0-3.2-3.2M12 8l-3.2 3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+          <div class="chain-node">
+            <span class="chn-eyebrow">03 · Ideation</span>
+            <span class="chn-title">Decisions and design</span>
+            <span class="chn-sub">Questions resolved into decisions, expressed as flows and states.</span>
+            <div class="chn-rows">
+              <div class="chn-row">Approved decisions</div>
+              <div class="chn-row">Flows and states</div>
+              <div class="chn-row">Blocker is not objection</div>
+            </div>
+            <span class="chn-path">decisions/ · design/</span>
+          </div>
+          <div class="chain-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9m0 0-3.2-3.2M12 8l-3.2 3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+          <div class="chain-node">
+            <span class="chn-eyebrow">04 · Handoff</span>
+            <span class="chn-title">Testable spec</span>
+            <span class="chn-sub">Behaviour and interfaces, not architecture.</span>
+            <div class="chn-rows">
+              <div class="chn-row">Given / When / Then</div>
+              <div class="chn-row">Implementation boundaries</div>
+            </div>
+            <span class="chn-path">handoff/</span>
+          </div>
+          <div class="chain-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9m0 0-3.2-3.2M12 8l-3.2 3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+          <div class="chain-node app">
+            <span class="chn-eyebrow">05 · Running</span>
+            <div class="chn-dots" aria-hidden="true"><span class="chn-dot r"></span><span class="chn-dot y"></span><span class="chn-dot g"></span></div>
+            <span class="chn-title">The prototype</span>
+            <span class="chn-sub">Worklist and grouped protocol, running on mock data.</span>
+            <div class="chn-rows">
+              <div class="chn-row"><span class="chn-chip ready">Ready</span> <span class="chn-chip obj">Objection</span></div>
+              <div class="chn-row"><span class="chn-chip rej">Rejected</span></div>
+            </div>
+            <span class="chn-path">artifacts/</span>
+          </div>
+        </div>
+      </div>
+      <p class="cs-caption">The quality-check prototype is the real artifact from the requirements repo, snapshotted back in for traceability.</p>
+
+      <p>The same artifacts read two ways. The Product Manager sees scope and value; engineering sees testable behaviour, and neither has to trust the other's memory. Because the prototype sits at the end of that gated path, it arrives tagged as a concept for critique with its open questions still open: it never masquerades as a sign-off.</p>
+
+
+      <div class="repo-lanes">
+        <div class="rl-col repo">
+          <div class="rl-head">The repo</div>
+          <div class="rl-folder">intake/ <span>Jira, frozen</span></div>
+          <div class="rl-folder">synthesis/ <span>open questions</span></div>
+          <div class="rl-folder">decisions/ <span>approved choices</span></div>
+          <div class="rl-folder">design/ <span>flows · states</span></div>
+          <div class="rl-folder">handoff/ <span>criteria · spec</span></div>
+          <div class="rl-folder">artifacts/ <span>the prototype</span></div>
+        </div>
+        <div class="rl-col pm">
+          <div class="rl-head">What the Product Manager gets</div>
+          <div class="rl-item"><span><b>A frozen source of truth</b><em>what the business actually asked for, verbatim</em></span></div>
+          <div class="rl-item"><span><b>Scope that is defended</b><em>Must / Could / Won't, a guardrail against creep</em></span></div>
+          <div class="rl-item"><span><b>Value made measurable</b><em>observable success measures, not aspirations</em></span></div>
+          <div class="rl-item"><span><b>Decisions on record</b><em>every call, and every override, is named</em></span></div>
+        </div>
+        <div class="rl-col dev">
+          <div class="rl-head">What engineering gets</div>
+          <div class="rl-item"><span><b>Behaviour, not architecture</b><em>interface boundaries; the build approach stays theirs</em></span></div>
+          <div class="rl-item"><span><b>A runnable reference</b><em>click the interaction instead of interpreting a spec</em></span></div>
+          <div class="rl-item"><span><b>Testable from day one</b><em>testable criteria, tied to each requirement</em></span></div>
+          <div class="rl-item"><span><b>Open risks flagged early</b><em>persistence and performance named, not buried</em></span></div>
+        </div>
+      </div>
+      <div class="rl-spine">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M5 4l-3 4 3 4M11 4l3 4-3 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>One <b>traceability matrix</b> keeps both views in sync: change a requirement and the gap shows up immediately.</span>
+      </div>
+    </div>
+
+    <div class="cs-section" data-beat="build">
+      <div class="cs-section-label">The multiplier</div>
+      <h2>From a Jira story to a running prototype</h2>
+      <p>The prototypes above are faster to make than they look, because I built a skill that produces them. It reads a requirement already captured in a Jira story or a product repo, pulls out the entity, the primary action, the key fields and the user role, maps them to the right Fiori floor plan, and wires in realistic mock data, so a stakeholder can try the real interaction while it is still cheap to change instead of signing off on a flat screen. It can pause first for a short UX-readiness check, so the effort goes into the right thing before a line of code is written.</p>
+      <p>The skill itself is one of a shared <a class="xlink" href="scaling-design-practice.html">UX Skills Registry <span aria-hidden="true">&rarr;</span></a>.</p>
+
+      <div class="skill-flow">
+        <div class="sf-stage">
+          <div class="sf-stage-text">
+            <span class="sf-step">01 · Capture</span>
+            <span class="sf-title">The requirement</span>
+            <p class="sf-body">Whatever is already written down: a Jira story, a product repo on GitHub, or a Figma frame.</p>
+            <div class="sf-tags"><span class="sf-tag">Jira</span><span class="sf-tag">GitHub</span><span class="sf-tag">Figma</span></div>
+          </div>
+          <div class="sf-visual">
+            <svg class="sf-ill" viewBox="0 0 280 170" fill="none" aria-hidden="true">
+              <rect class="surf s" x="40" y="16" width="200" height="138" rx="12"/>
+              <rect class="acc" x="58" y="34" width="46" height="14" rx="7"/>
+              <rect class="ln" x="116" y="38" width="44" height="7" rx="3.5"/>
+              <rect class="ln2" x="58" y="62" width="150" height="9" rx="4.5"/>
+              <rect class="ln" x="58" y="80" width="164" height="6" rx="3"/>
+              <rect class="ln" x="58" y="92" width="140" height="6" rx="3"/>
+              <circle class="accs" cx="65" cy="118" r="7.5"/>
+              <path class="accs" d="M61.5 118l2.5 2.5 4.5-5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect class="ln" x="82" y="115" width="120" height="6" rx="3"/>
+              <circle class="accs" cx="65" cy="138" r="7.5"/>
+              <path class="accs" d="M61.5 138l2.5 2.5 4.5-5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect class="ln" x="82" y="135" width="98" height="6" rx="3"/>
+            </svg>
+          </div>
+        </div>
+        <div class="sf-stage mid">
+          <div class="sf-stage-text">
+            <span class="sf-step">02 · Generate</span>
+            <span class="sf-title">The prototype skill</span>
+            <p class="sf-body">Extracts the inputs, maps them to a Fiori floor plan, and wires in realistic mock data.</p>
+            <div class="sf-tags"><span class="sf-tag">Floor-plan match</span><span class="sf-tag">Mock data</span><span class="sf-tag">UI5 or lo-fi</span></div>
+          </div>
+          <div class="sf-visual">
+            <div class="sf-file">
+              <div class="sf-file-bar"><span class="sf-file-dot r"></span><span class="sf-file-dot y"></span><span class="sf-file-dot g"></span><span class="sf-file-name">SKILL.md</span></div>
+              <pre class="sf-src" aria-label="Excerpt of the prototype-from-requirement SKILL.md"><span class="sf-dim">---</span>
+<span class="sf-k">name:</span> prototype-from-requirement
+<span class="sf-k">description:</span> <span class="sf-dim">&gt;</span>
+  Scaffolds a running UI5 prototype
+  from a requirement, Jira story,
+  Figma design, or product repo.
+  Picks the right approach and wires
+  in realistic mock data.
+<span class="sf-k">trigger:</span> <span class="sf-dim">&gt;</span>
+  <span class="sf-str">"prototype"</span>, <span class="sf-str">"scaffold"</span>,
+  <span class="sf-str">"build a UI5 app"</span>,
+  <span class="sf-str">"run it locally"</span>
+<span class="sf-dim">---</span></pre>
+            </div>
+          </div>
+        </div>
+        <div class="sf-stage">
+          <div class="sf-stage-text">
+            <span class="sf-step">03 · Validate</span>
+            <span class="sf-title">A running prototype</span>
+            <p class="sf-body">A clickable app in the browser, the real interaction on real mock data, ready to test the same day.</p>
+            <div class="sf-tags"><span class="sf-tag">Runs locally</span><span class="sf-tag">Clickable</span><span class="sf-tag">Eval-validated</span></div>
+          </div>
+          <div class="sf-visual">
+            <svg class="sf-ill" viewBox="0 0 280 170" fill="none" aria-hidden="true">
+              <rect class="surf s" x="26" y="18" width="228" height="134" rx="12"/>
+              <circle class="ln2" cx="42" cy="33" r="3"/>
+              <circle class="ln2" cx="52" cy="33" r="3"/>
+              <circle class="ln2" cx="62" cy="33" r="3"/>
+              <rect class="ln" x="80" y="29" width="96" height="9" rx="4.5"/>
+              <path class="s" d="M26 46h228"/>
+              <rect class="ln2" x="44" y="58" width="66" height="8" rx="4"/>
+              <rect class="s" x="44" y="76" width="192" height="16" rx="5"/>
+              <rect class="ln" x="54" y="81" width="84" height="6" rx="3"/>
+              <rect class="acc" x="204" y="80" width="24" height="8" rx="4"/>
+              <rect class="s" x="44" y="98" width="192" height="16" rx="5"/>
+              <rect class="ln" x="54" y="103" width="96" height="6" rx="3"/>
+              <rect class="acc" x="204" y="102" width="24" height="8" rx="4"/>
+              <rect class="acc" x="44" y="124" width="58" height="18" rx="6"/>
+              <rect x="54" y="131" width="30" height="5" rx="2.5" fill="#fff" opacity="0.85"/>
+              <path class="ln2" d="M120 125l0 19 4.8-4.8 3.2 6.4 3.2-1.4-3.2-6.4 6.6 0z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <p class="pd-demo-caption">The two-tier publish gate and the quality check above both started here, from a captured requirement rather than a blank canvas.</p>
+    </div>
+
+    <div class="cs-section" data-beat="outcome">
+      <div class="cs-section-label">What I learned</div>
+      <h2>Reflections</h2>
+      <div class="learning-box">
+        <div class="learning-box-label">The medium is the message</div>
+        <ul class="learning-list">
+          <li>Building the prototype in the real framework repeatedly changed the design: a control behaved differently than the mockup assumed; a Fiori pattern already solved a problem I was about to reinvent; an interaction that looked fine flat was awkward to operate.</li>
+          <li>Prototyping in code turns those discoveries into cheap, early edits instead of expensive, late ones.</li>
+          <li>The honest limit: a mock-data prototype proves the interaction and the shared understanding, not backend feasibility or performance.</li>
+          <li>The requirements repo keeps those as open questions on purpose, which is what keeps the claim credible.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<nav class="cs-nav" aria-label="Case study navigation">
+  <div class="wrap" style="display:flex; justify-content:space-between; width:100%; gap:1rem;">
+    <a href="../index.html#selected-work" class="cs-nav-link">
+      <span class="cs-nav-direction">← Back</span>
+      <span class="cs-nav-title">All case studies</span>
+    </a>
+    <a href="agentic-ux-practice.html" class="cs-nav-link right">
+      <span class="cs-nav-direction">Next →</span>
+      <span class="cs-nav-title">Designing agents you can supervise</span>
+    </a>
+  </div>
+</nav>
+</article>
+
+</main>
+<script src="../theme.js"></script>
+<script>
+(function () {
+  var fig = document.getElementById('protoDemo');
+  if (!fig) return;
+  var lines  = fig.querySelectorAll('.pd-line');
+  var caret  = fig.querySelector('.pd-caret');
+  var rows   = fig.querySelectorAll('.pd-r');
+  var chips  = fig.querySelectorAll('.pd-chip');
+  var btn    = fig.querySelector('.pd-run');
+  var label  = fig.querySelector('.pd-run-label');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduce) {
+    lines.forEach(function (l) { l.classList.add('on'); });
+    rows.forEach(function (r) { r.classList.add('on'); });
+    btn.classList.add('on');
+    chips.forEach(function (c) { resolveChip(c); });
+    return;
+  }
+
+  function resolveChip(c) {
+    var f = c.getAttribute('data-final');
+    c.classList.add(f);
+    c.textContent = f === 'ready' ? 'Ready' : f === 'obj' ? 'Objection' : 'Rejected';
+  }
+  function resetChip(c) {
+    c.classList.remove('ready', 'obj', 'rej');
+    c.textContent = 'Pending';
+  }
+
+  var timers = [];
+  function after(ms, fn) { timers.push(setTimeout(fn, ms)); }
+
+  function run() {
+    timers.forEach(clearTimeout); timers = [];
+    // reset
+    lines.forEach(function (l) { l.classList.remove('on'); });
+    rows.forEach(function (r) { r.classList.remove('on'); });
+    chips.forEach(resetChip);
+    caret.classList.remove('on');
+    btn.classList.remove('on', 'busy');
+    label.textContent = 'Run AI check';
+
+    var t = 350;
+    // 1. type the code, line by line
+    lines.forEach(function (l, i) { after(t + i * 260, function () { l.classList.add('on'); }); });
+    t += lines.length * 260;
+    after(t, function () { caret.classList.add('on'); });
+
+    // 2. render the app rows
+    t += 450;
+    rows.forEach(function (r, i) { after(t + i * 170, function () { r.classList.add('on'); }); });
+    t += rows.length * 170 + 250;
+
+    // 3. the run button appears, then runs
+    after(t, function () { btn.classList.add('on'); });
+    t += 700;
+    after(t, function () { btn.classList.add('busy'); label.textContent = 'Check'; });
+
+    // 4. chips resolve one by one
+    t += 950;
+    chips.forEach(function (c, i) { after(t + i * 320, function () { resolveChip(c); }); });
+    t += chips.length * 320 + 150;
+    after(t, function () { btn.classList.remove('busy'); label.textContent = 'Done'; });
+
+    // 5. hold, then loop
+    t += 2400;
+    after(t, run);
+  }
+
+  if ('IntersectionObserver' in window) {
+    var started = false;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !started) { started = true; run(); io.disconnect(); }
+      });
+    }, { threshold: 0.3 });
+    io.observe(fig);
+  } else {
+    run();
+  }
+})();
+(function () {
+  var flow = document.querySelector('.skill-flow');
+  if (!flow) return;
+  var stages = [].slice.call(flow.querySelectorAll('.sf-stage'));
+  if (!stages.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function nodeY(s) { return s.offsetTop + 28; }
+  function clearActive() { stages.forEach(function (s) { s.classList.remove('active'); }); }
+
+  if (reduce) {
+    // no motion: statically highlight the skill step, dot stays hidden
+    (flow.querySelector('.sf-stage.mid') || stages[0]).classList.add('active');
+    return;
+  }
+
+  var TRAVEL = 550, DWELL = 1150, GAP = 700; // move, pause-on-step, loop-reset pause
+  var i = 0, timer = null, started = false;
+
+  function place(idx) {
+    flow.style.setProperty('--dot-y', nodeY(stages[idx]) + 'px');
+    clearActive();
+    stages[idx].classList.add('active');
+  }
+  function tick() {
+    place(i);
+    var last = (i === stages.length - 1);
+    i = (i + 1) % stages.length;
+    if (last) {
+      // dwell on the final step, fade out, snap back to the top, resume
+      timer = setTimeout(function () {
+        flow.classList.remove('rail-on');
+        clearActive();
+        timer = setTimeout(function () {
+          flow.classList.add('rail-reset');
+          flow.style.setProperty('--dot-y', nodeY(stages[0]) + 'px');
+          void flow.offsetWidth;
+          flow.classList.remove('rail-reset');
+          flow.classList.add('rail-on');
+          timer = setTimeout(tick, GAP);
+        }, 320);
+      }, TRAVEL + DWELL);
+      return;
+    }
+    timer = setTimeout(tick, TRAVEL + DWELL);
+  }
+  function start() {
+    if (started) return;
+    started = true;
+    flow.style.setProperty('--dot-y', nodeY(stages[0]) + 'px');
+    flow.classList.add('rail-on');
+    timer = setTimeout(tick, 120);
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { start(); io.disconnect(); } });
+    }, { threshold: 0.35 });
+    io.observe(flow);
+  } else {
+    start();
+  }
+})();
+(function () {
+  var fig = document.getElementById('termDemo');
+  if (!fig) return;
+  var lines = fig.querySelectorAll('.td-line');
+  var caret = fig.querySelector('.td-caret');
+  var frames = fig.querySelectorAll('.td-frame');
+  var cursor = fig.querySelector('.td-cursor');
+  var wait  = fig.querySelector('.td-wait');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    lines.forEach(function (l) { l.classList.add('on'); });
+    frames[0].classList.add('on'); if (wait) wait.classList.add('off');
+    return;
+  }
+  var timers = [];
+  function after(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  function reset() {
+    timers.forEach(clearTimeout); timers = [];
+    lines.forEach(function (l) { l.classList.remove('on'); });
+    if (caret) caret.classList.remove('on');
+    frames.forEach(function (f) { f.classList.remove('on'); });
+    if (cursor) cursor.classList.remove('on', 'click');
+    if (wait) wait.classList.remove('off');
+  }
+  function run() {
+    reset();
+    var step = 520, base = 300;
+    after(base, function () { lines[0].classList.add('on'); if (caret) caret.classList.add('on'); });
+    for (var i = 1; i < lines.length; i++) {
+      (function (idx) {
+        after(base + idx * step, function () {
+          lines[idx].classList.add('on');
+          if (idx === lines.length - 1 && caret) caret.classList.remove('on');
+        });
+      })(i);
+    }
+    var bootT = base + (lines.length - 2) * step + 150;
+    after(bootT, function () { frames[0].classList.add('on'); if (wait) wait.classList.add('off'); });
+    function go(n, lx, ty) {
+      if (cursor) { cursor.classList.add('on'); cursor.style.left = lx + '%'; cursor.style.top = ty + '%'; }
+      after(400, function () { if (cursor) { cursor.classList.remove('click'); void cursor.offsetWidth; cursor.classList.add('click'); } });
+      after(660, function () { frames.forEach(function (f, k) { f.classList.toggle('on', k === n); }); });
+    }
+    after(bootT + 1100, function () { go(1, 42, 46); });
+    after(bootT + 2750, function () { go(2, 54, 39); });
+    after(bootT + 4700, run);
+  }
+  if ('IntersectionObserver' in window) {
+    var started = false;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && !started) { started = true; run(); io.disconnect(); } });
+    }, { threshold: 0.3 });
+    io.observe(fig);
+  } else { run(); }
+})();
+</script>
+</body>
+</html>

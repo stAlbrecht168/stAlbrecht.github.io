@@ -1,0 +1,184 @@
+/* ============================================================
+   detail.css — case-study detail-page layout
+   Two-track rail + lede paragraph + narrative-arc colour.
+   Linked AFTER theme.css in every work/*.html page.
+   Beats: problem=amber · approach=blue · build=purple · outcome=green
+   ============================================================ */
+
+/* Consistent content width across topbar, hero, body and nav */
+.wrap { max-width: 1060px; }
+
+/* ---- G · one accent per narrative beat (sections + hero summary cells) ---- */
+[data-beat="problem"]  { --accent: var(--amber); }
+[data-beat="approach"] { --accent: var(--blue); }
+[data-beat="build"]    { --accent: var(--purple); }
+[data-beat="outcome"]  { --accent: var(--green); }
+.cs-section-label { color: var(--accent, var(--muted)); }
+.cs-section-label::before { background: var(--accent, var(--purple)); }
+.cs-section .dim-cell { border-left-color: var(--accent, var(--purple)); }
+.cs-section .dim-num { color: var(--accent, var(--purple)); }
+.cs-section[data-beat="outcome"] .learning-box-label { color: var(--accent); }
+
+/* ---- Reflections: open takeaway, not a card (supersedes the per-page inline .learning-box box rules) ---- */
+.learning-box {
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+  border-left: 2px solid color-mix(in srgb, var(--accent, var(--green)) 45%, transparent);
+  padding: .15rem 0 .15rem 1.4rem;
+}
+.learning-box p { margin: 0; }
+.learning-list { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .65rem; }
+.learning-list li { position: relative; padding-left: 1.15rem; max-width: 68ch; font-size: 1rem; line-height: 1.6; }
+.learning-list li::before {
+  content: ""; position: absolute; left: 0; top: .62em;
+  width: .4rem; height: .4rem; border-radius: 50%;
+  background: var(--accent, var(--green));
+}
+.learning-box p + .learning-list { margin-top: .7rem; }
+
+/* ---- E · asymmetric sticky rail (desktop) ---- */
+@media (min-width: 760px) {
+  .cs-section {
+    display: grid; grid-template-columns: 180px 1fr;
+    column-gap: 3rem; align-items: start;
+    padding-top: 2.6rem; margin-bottom: 3.5rem;
+    border-top: 1px solid color-mix(in srgb, var(--accent, var(--border)) 22%, transparent);
+  }
+  .cs-section:first-of-type { border-top: 0; padding-top: 0; }
+  .cs-section-label {
+    grid-column: 1; grid-row: 1;
+    position: sticky; top: 76px; align-self: start;
+    margin-bottom: 0; padding-top: .5rem;
+  }
+  .cs-section > :not(.cs-section-label) { grid-column: 2; }
+  .learning-list li { font-size: 1.08rem; line-height: 1.7; }
+}
+
+/* ---- A · first paragraph of each section leads in louder, full text colour ---- */
+.cs-section > p:first-of-type {
+  font-size: 1.5rem; line-height: 1.5;
+  color: var(--text); letter-spacing: -.01em; margin-bottom: 1.15rem;
+}
+@media (max-width: 759px) { .cs-section > p:first-of-type { font-size: 1.28rem; } }
+
+/* ---- Header on the same two-track grid as the body ---- */
+@media (min-width: 760px) {
+  .cs-hero .wrap {
+    display: grid; grid-template-columns: 180px 1fr;
+    column-gap: 3rem; align-items: start;
+  }
+  .cs-tag { grid-column: 1; grid-row: 1; align-items: flex-start; line-height: 1.5; margin-bottom: 0; padding-top: .5rem; }
+  .cs-tag .cs-tag-dot { margin-top: .5rem; }
+  .cs-hero .wrap > :not(.cs-tag) { grid-column: 2; }
+}
+
+/* De-box the summary cards into a colour-coded spec strip (legend for the arc) */
+.cs-hero .cs-summary-grid { gap: 1.6rem; margin-top: 2rem; }
+.cs-hero .cs-summary-cell {
+  background: transparent; border: 0; border-radius: 0;
+  border-top: 2px solid var(--accent, var(--border));
+  padding: .85rem 1rem 0 0; box-shadow: none;
+}
+html[data-theme="light"] .cs-hero .cs-summary-cell { background: transparent; box-shadow: none; }
+.cs-hero .cs-summary-label { color: var(--accent, var(--muted)); }
+
+/* ---- Hero image as a faded background (landing-page style) ----
+   The hero media is moved into .cs-hero-bg (a sibling before .wrap) and
+   fades left→right into the page, with the hero text overlaid on the left.
+   Body figures stay in the content column (no full-bleed). */
+.cs-hero { position: relative; }
+.cs-hero:has(.cs-hero-bg) { overflow: hidden; min-height: 56vh; }
+.cs-hero .wrap { position: relative; z-index: 2; }
+.cs-hero-bg { position: absolute; inset: 0; z-index: 0; }
+.cs-hero-bg img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center right;
+  display: block; border: 0; border-radius: 0; aspect-ratio: auto;
+}
+.cs-hero-bg figcaption { display: none; }
+.cs-hero-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(to right,
+      var(--bg) 0%,
+      color-mix(in srgb, var(--bg) 85%, transparent) 42%,
+      color-mix(in srgb, var(--bg) 45%, transparent) 70%,
+      color-mix(in srgb, var(--bg) 12%, transparent) 100%),
+    linear-gradient(to top,
+      var(--bg) 0%,
+      color-mix(in srgb, var(--bg) 35%, transparent) 22%,
+      transparent 48%);
+}
+
+/* ---- status-note → blockquote highlight, not a card ----
+   Accent left bar (inherits the section's beat colour), no box. */
+.status-note {
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+  border-left: 3px solid var(--accent, var(--green));
+  padding: .1rem 0 .1rem 1.15rem;
+  margin-top: 1.25rem;
+}
+html[data-theme="light"] .status-note { background: transparent; box-shadow: none; }
+
+/* ---- Image frame treatment ----
+   Lifts the flat figures (body visuals + contained hero images) out of
+   the page with a soft shadow and an accent-tinted border matching the
+   section beat. Scoped to contained heroes via `.wrap >`, so baur's
+   full-bleed background image (inside .cs-hero-bg) is untouched.
+   calm's proto-stack/proto-pair keep their own existing shadows. */
+.cs-section .cs-visual,
+.cs-hero .wrap > .cs-visual,
+.cs-hero .wrap > .cs-hero-img,
+.cs-hero .wrap > .cs-hero-visual {
+  border: 1px solid color-mix(in srgb, var(--accent, var(--border)) 40%, var(--border));
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.22), 0 20px 48px -16px rgba(0,0,0,.55);
+}
+html[data-theme="light"] .cs-section .cs-visual,
+html[data-theme="light"] .cs-hero .wrap > .cs-visual,
+html[data-theme="light"] .cs-hero .wrap > .cs-hero-img,
+html[data-theme="light"] .cs-hero .wrap > .cs-hero-visual {
+  box-shadow: 0 1px 3px rgba(34,53,72,.06), 0 18px 44px -18px rgba(34,53,72,.28);
+}
+
+/* ---- Alternating image/text exhibit rows (ported from the prototype page) ----
+   Text one side, a floating screenshot with an accent glow on the other,
+   accent-coded per row via pc-*. Used on the other detail pages too. */
+.proto-row { --pr-accent: var(--blue); display:grid; grid-template-columns:1fr 1fr; gap:2.75rem; align-items:center; margin-top:4rem; }
+.proto-row.pc-green  { --pr-accent: var(--green); }
+.proto-row.pc-purple { --pr-accent: var(--purple); }
+.proto-row.pc-blue   { --pr-accent: var(--blue); }
+.proto-row.pc-amber  { --pr-accent: var(--amber); }
+.proto-row.reverse .proto-text  { order: 2; }
+.proto-row.reverse .proto-stack { order: 1; }
+@media (max-width:760px){ .proto-row { grid-template-columns:1fr; gap:1.75rem; } .proto-row.reverse .proto-text, .proto-row.reverse .proto-stack { order:0; } }
+.proto-text { min-width:0; }
+.proto-eyebrow { display:inline-flex; align-items:center; gap:.45rem; font-family:"72 Black",sans-serif; font-size:.74rem; font-weight:900; color:var(--pr-accent); letter-spacing:.02em; margin-bottom:.55rem; }
+.proto-eyebrow::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; flex-shrink:0; }
+.proto-text h3 { font-family:"72 Black",sans-serif; font-size:1.55rem; color:var(--text); line-height:1.2; letter-spacing:-.015em; margin-bottom:.6rem; }
+.proto-text p { font-family:"72 Regular",sans-serif; font-size:1.1rem; color:var(--muted); line-height:1.62; margin:0; max-width:46ch; }
+.proto-stack { position:relative; padding:1.2rem 0; min-width:0; }
+.proto-stack::before { content:""; position:absolute; inset:-4% -8% -8% -8%; border-radius:18px; z-index:0; background: radial-gradient(58% 58% at 28% 18%, color-mix(in srgb, var(--pr-accent) 16%, transparent), transparent 76%); }
+.proto-stack img { position:relative; display:block; border-radius:10px; border:1px solid var(--border); box-shadow: 0 0 0 1px rgba(53,72,91,.1), 0 2px 2px rgba(0,0,0,.03), 0 10px 8px rgba(0,0,0,.05), 0 15px 15px rgba(0,0,0,.06), 0 30px 30px rgba(0,0,0,.07), 0 10px 20px rgba(0,0,0,.09); }
+.proto-stack img.solo { width:100%; z-index:1; }
+.proto-stack img.s1 { width:82%; z-index:1; }
+.proto-stack img.s2 { width:62%; margin:-28% 0 0 auto; z-index:2; }
+.proto-stack img.s3 { width:54%; margin:-24% auto 0 0; z-index:3; }
+.proto-row.reverse .proto-stack img.s2 { margin:-28% auto 0 0; }
+.proto-row.reverse .proto-stack img.s3 { margin:-24% 0 0 auto; }
+@media (max-width:760px){ .proto-stack img.s1 { width:92%; } .proto-stack img.s2 { width:68%; margin:-24% 0 0 auto; } .proto-stack img.s3 { width:60%; margin:-20% auto 0 0; } }
+
+/* ---- De-box the dim-grid: accent-bar list items instead of cards ---- */
+.dim-grid { gap: 1.5rem 2.4rem; margin-top: 1.25rem; }
+.cs-section .dim-cell {
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+  border-left: 2px solid color-mix(in srgb, var(--accent, var(--purple)) 50%, var(--border));
+  padding: .1rem 0 .1rem 1.15rem;
+}
+html[data-theme="light"] .cs-section .dim-cell { background: transparent; box-shadow: none; }
+
+/* extend the accent-bar de-box to baur's insight cells (match sibling case studies) */
+.cs-section .insight-cell {
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+  border-left: 2px solid color-mix(in srgb, var(--accent, var(--amber)) 55%, var(--border));
+  padding: .1rem 0 .1rem 1.15rem;
+}
+html[data-theme="light"] .cs-section .insight-cell { background: transparent; box-shadow: none; }

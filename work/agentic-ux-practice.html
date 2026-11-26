@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Agents: designing the ones you can supervise | Stephan Albrecht</title>
+  <meta name="description" content="A repeatable process for designing AI agents people can supervise: four interaction decisions applied turn by turn, a review loop built as reusable UX skills, and a way to measure whether a change actually improves what an agent produces. Shown on a mock risk Q&A agent.">
+  <style>
+    @font-face { font-family:"72 Black";   src:url("../fonts/72-Black-full.woff") format("woff"); font-weight:900; font-display:swap; }
+    @font-face { font-family:"72 Regular"; src:url("../fonts/72-Regular-full.woff") format("woff"); font-weight:400; font-display:swap; }
+    @font-face { font-family:"72 Bold";    src:url("../fonts/72-Bold-full.woff") format("woff"); font-weight:700; font-display:swap; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "72 Regular", system-ui, sans-serif; background: #0d1117; color: #e6edf3; line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } html { scroll-behavior:auto; } }
+    :root {
+      --bg: #0d1117; --bg-card: #161b22; --bg-subtle: #21262d;
+      --border: #30363d; --text: #e6edf3; --muted: #8b949e;
+      --blue: #58a6ff; --purple: #bc8cff; --green: #3fb950;
+      --amber: #e3b341;
+    }
+    :focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; border-radius: 3px; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 2.5rem; }
+    @media (max-width: 640px) { .wrap { padding: 0 1.25rem; } }
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(13,17,23,.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      height: 56px; display: flex; align-items: center;
+      border-bottom: 1px solid rgba(48,54,61,.6);
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    .topbar-back {
+      display: inline-flex; align-items: center; gap: .35rem;
+      font-family: "72 Regular", sans-serif; font-size: .78rem; color: var(--muted);
+      padding: .3rem .55rem; border-radius: 4px; transition: color .15s;
+    }
+    .topbar-back:hover { color: var(--text); }
+    .topbar-title { font-family: "72 Black", sans-serif; font-size: .78rem; color: var(--muted); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 50%; }
+    .cs-hero { padding: 5.5rem 0 3rem; background: radial-gradient(65% 85% at 90% 4%, color-mix(in srgb, var(--purple) 20%, transparent) 0%, transparent 70%), var(--bg); }
+    .cs-tag {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-family: "72 Black", sans-serif; font-size: .68rem; font-weight: 900;
+      letter-spacing: .01em; color: var(--purple); margin-bottom: 1rem;
+    }
+    .cs-tag-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .cs-title { font-family: "72 Black", sans-serif; font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.05; letter-spacing: -.03em; margin-bottom: 1.1rem; }
+    .cs-context { font-family: "72 Regular", sans-serif; font-size: .88rem; color: var(--muted); margin-bottom: 2rem; letter-spacing: .02em; }
+    .cs-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2.5rem; }
+    @media (max-width: 640px) { .cs-summary-grid { grid-template-columns: 1fr; } }
+    .cs-summary-cell { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.1rem; }
+    .cs-summary-label { font-family: "72 Black", sans-serif; font-size: .65rem; font-weight: 900; letter-spacing: .01em; color: var(--muted); margin-bottom: .35rem; }
+    .cs-summary-value { font-family: "72 Regular", sans-serif; font-size: .875rem; color: var(--text); line-height: 1.5; }
+    .cs-hero-img { width: 100%; aspect-ratio: 16/7; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
+    .cs-body { padding: 3.5rem 0 5rem; }
+    .cs-section { margin-bottom: 3.5rem; }
+    .cs-section-label {
+      font-family: "72 Black", sans-serif; font-size: .68rem; font-weight: 900;
+      letter-spacing: .01em; color: var(--muted);
+      margin-bottom: .6rem; display: flex; align-items: center; gap: .4rem;
+    }
+    .cs-section-label::before { content: ""; display: block; width: 5px; height: 5px; border-radius: 50%; background: var(--purple); flex-shrink: 0; }
+    .cs-section h2 { font-family: "72 Black", sans-serif; font-size: 1.55rem; letter-spacing: -.02em; margin-bottom: .85rem; color: var(--text); }
+    .cs-section p { font-family: "72 Regular", sans-serif; font-size: .975rem; color: var(--muted); line-height: 1.7; margin-bottom: .8rem; max-width: 68ch; }
+    .cs-section p:last-child { margin-bottom: 0; }
+    .cs-visual { margin: 2rem 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--bg-subtle); }
+    .cs-visual img { width: 100%; height: auto; display: block; }
+    .cs-caption { font-family: "72 Regular", sans-serif; font-size: .72rem; color: var(--muted); padding: .65rem 1rem; border-top: 1px solid var(--border); line-height: 1.5; font-style: italic; }
+    .dim-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .85rem; margin-top: .75rem; margin-bottom: 1.5rem; }
+    @media (max-width: 640px) { .dim-grid { grid-template-columns: 1fr; } }
+    .dim-cell { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; border-left: 3px solid var(--purple); }
+    .dim-num { font-family: "72 Black", sans-serif; font-size: .68rem; font-weight: 900; color: var(--purple); margin-bottom: .3rem; letter-spacing: .04em; }
+    .dim-head { font-family: "72 Black", sans-serif; font-size: .875rem; font-weight: 900; color: var(--text); margin-bottom: .3rem; }
+    .dim-body { font-family: "72 Regular", sans-serif; font-size: .82rem; color: var(--muted); line-height: 1.55; }
+    .learning-box { background: var(--bg-card); border: 1px solid rgba(188,140,255,.25); border-radius: 8px; padding: 1.5rem; margin-top: 1rem; }
+    .learning-box-label { font-family: "72 Black", sans-serif; font-size: .68rem; font-weight: 900; letter-spacing: .01em; color: var(--purple); margin-bottom: .5rem; }
+    .learning-box p { font-family: "72 Regular", sans-serif; font-size: .9rem; color: var(--muted); line-height: 1.7; max-width: unset; }
+    .cs-nav { border-top: 1px solid var(--bg-subtle); padding: 2.5rem 0; }
+    .cs-nav-inner { display: flex; justify-content: space-between; gap: 1rem; }
+    .cs-nav-link { display: flex; flex-direction: column; gap: .2rem; }
+    .cs-nav-direction { font-family: "72 Black", sans-serif; font-size: .68rem; font-weight: 900; letter-spacing: .01em; color: var(--muted); }
+    .cs-nav-title { font-family: "72 Regular", sans-serif; font-size: .9rem; color: var(--purple); transition: text-decoration .15s; }
+    .cs-nav-link:hover .cs-nav-title { text-decoration: underline; }
+    .cs-nav-link.right { text-align: right; }
+    /* ── Modern scale-up (consistent with homepage) ── */
+    .wrap { max-width: 900px; }
+    .cs-title { font-size: clamp(2.4rem, 5.5vw, 4rem); line-height: 1.02; letter-spacing: -.035em; }
+    .cs-context { font-size: 1rem; margin-bottom: 2.5rem; }
+    .cs-hero { padding: 6.5rem 0 3.5rem; }
+    .cs-summary-value { font-size: .95rem; }
+    .cs-body { padding: 4.5rem 0 6rem; }
+    .cs-section { margin-bottom: 4.75rem; }
+    .cs-section-label { font-size: .74rem; margin-bottom: .8rem; }
+    .cs-section h2 { font-size: clamp(1.75rem, 2.8vw, 2.4rem); line-height: 1.12; letter-spacing: -.025em; margin-bottom: 1.1rem; }
+    .cs-section p { font-size: 1.18rem; line-height: 1.75; max-width: 70ch; }
+    .cs-caption { font-size: .8rem; }
+    .dim-head { font-size: 1.02rem; }
+    .dim-body { font-size: .95rem; line-height: 1.6; }
+    .learning-box { padding: 1.9rem; }
+    .learning-box-label { font-size: .74rem; }
+    .learning-box p { font-size: 1.08rem; line-height: 1.75; }
+    .cs-nav-title { font-size: 1.1rem; } .cs-nav-direction { font-size: .72rem; }
+    /* bigger portfolio type */
+    .cs-title { font-size: clamp(2.7rem, 6vw, 4.6rem); }
+    .cs-context { font-size: 1.12rem; }
+    .cs-section h2 { font-size: clamp(2rem, 3.2vw, 2.8rem); }
+    .cs-section p { font-size: 1.32rem; line-height: 1.7; }
+    .cs-summary-value { font-size: 1.08rem; }
+    .cont-head { font-size: 1.2rem; }
+    .cont-body { font-size: 1.12rem; }
+    .learning-box p { font-size: 1.2rem; }
+    .dim-head { font-size: 1.14rem; }
+    .dim-body { font-size: 1.05rem; }
+    /* skill pipeline, github-style (matches calm-ux-strategy) */
+    .skill-flow { position:relative; display:flex; flex-direction:column; align-items:stretch; gap:1.1rem; margin:2.25rem 0 .9rem; padding-left:40px; }
+    .skill-flow::before { content:""; position:absolute; left:7px; top:var(--dot-y,28px); width:10px; height:10px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 4px color-mix(in srgb, var(--blue) 18%, transparent); opacity:0; z-index:2; transition:top .55s cubic-bezier(.65,0,.35,1), opacity .3s ease; }
+    .skill-flow.rail-on::before { opacity:1; }
+    .skill-flow.rail-reset::before { transition-property:opacity; }
+    @media (prefers-reduced-motion: reduce){ .skill-flow::before { display:none; } }
+    .sf-stage { position:relative; background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:1.3rem 1.4rem; display:flex; flex-direction:column; align-items:stretch; gap:1rem; transition:border-color .35s ease, box-shadow .35s ease; }
+    .sf-stage::before { content:""; position:absolute; left:-36px; top:20px; width:16px; height:16px; border-radius:50%; background:var(--bg-card); border:2px solid var(--border); box-sizing:border-box; z-index:1; transition:border-color .35s ease, background .35s ease, box-shadow .35s ease; }
+    .sf-stage:not(:last-child)::after { content:""; position:absolute; left:-29px; top:28px; width:2px; height:calc(100% + 1.1rem); background:var(--border); z-index:0; }
+    .sf-stage.active { border-color:color-mix(in srgb, var(--blue) 50%, var(--border)); box-shadow:0 0 0 1px color-mix(in srgb, var(--blue) 24%, transparent); }
+    .sf-stage.active::before { border-color:var(--blue); background:var(--blue); box-shadow:0 0 0 4px color-mix(in srgb, var(--blue) 16%, transparent); }
+    .sf-stage-text { display:flex; flex-direction:column; gap:.45rem; }
+    .sf-step { font-family:"72 Black",sans-serif; font-size:.72rem; font-weight:900; letter-spacing:.06em; color:var(--muted); }
+    .sf-stage.active .sf-step { color:var(--blue); }
+    .sf-title { font-family:"72 Black",sans-serif; font-size:1.2rem; color:var(--text); letter-spacing:-.015em; line-height:1.2; }
+    .sf-body { font-family:"72 Regular",sans-serif; font-size:1rem; color:var(--muted); line-height:1.55; margin:0; max-width:unset; }
+    .sf-tags { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.15rem; }
+    .sf-tag { font-family:"72 Regular",sans-serif; font-size:.72rem; color:var(--text); background:var(--bg-subtle); border:1px solid var(--border); border-radius:20px; padding:.2rem .55rem; white-space:nowrap; }
+    .sf-visual { width:100%; }
+    .sf-file { border:1px solid var(--border); border-radius:8px; overflow:hidden; background:var(--bg); }
+    .sf-file-bar { display:flex; align-items:center; gap:.4rem; padding:.4rem .6rem; border-bottom:1px solid var(--border); background:var(--bg-subtle); }
+    .sf-file-dot { width:8px; height:8px; border-radius:50%; background:var(--border); }
+    .sf-file-dot.r { background:#ff5f56; } .sf-file-dot.y { background:#ffbd2e; } .sf-file-dot.g { background:#27c93f; }
+    .sf-file-name { margin-left:.35rem; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.72rem; color:var(--muted); }
+    .sf-src { margin:0; padding:.7rem .85rem; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.78rem; line-height:1.7; color:var(--text); white-space:pre-wrap; word-break:break-word; }
+    .sf-k { color:var(--blue); } .sf-str { color:var(--green); } .sf-dim { color:var(--muted); }
+    .sf-stage.is-meta.active { border-color:color-mix(in srgb, var(--amber) 55%, var(--border)); box-shadow:0 0 0 1px color-mix(in srgb, var(--amber) 26%, transparent); }
+    .sf-stage.is-meta.active::before { border-color:var(--amber); background:var(--amber); box-shadow:0 0 0 4px color-mix(in srgb, var(--amber) 18%, transparent); }
+    .sf-stage.is-meta.active .sf-step { color:var(--amber); }
+    .sf-stage.is-meta .sf-k { color:var(--amber); }
+    @media (max-width:640px){ .sf-src { font-size:.72rem; } }
+    /* evidence beat: the process, measured */
+    .ev-measure { margin:2.1rem 0 1.3rem; max-width:640px; }
+    .ev-measure-cap { font-family:"72 Black",sans-serif; font-size:.68rem; font-weight:900; letter-spacing:.02em; color:var(--muted); margin-bottom:1.15rem; }
+    .ev-bars { display:flex; flex-direction:column; gap:1.2rem; }
+    .ev-bar-top { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; margin-bottom:.5rem; }
+    .ev-bar-label { font-family:"72 Bold",sans-serif; font-size:.98rem; color:var(--text); }
+    .ev-bar-label.base { color:var(--muted); }
+    .ev-delta { font-family:"72 Black",sans-serif; font-size:.82rem; color:var(--purple); margin-left:.45rem; letter-spacing:-.01em; }
+    .ev-bar-val { font-family:"72 Black",sans-serif; font-size:1.35rem; letter-spacing:-.025em; color:var(--text); font-variant-numeric:tabular-nums; }
+    .ev-bar-val.base { color:var(--muted); }
+    .ev-bar-track { position:relative; height:14px; border-radius:7px; background:var(--bg-subtle); border:1px solid var(--border); overflow:hidden; }
+    .ev-bar-fill { position:absolute; inset:0 auto 0 0; border-radius:7px; transform-origin:left center; }
+    .ev-bar-fill.base { background:var(--muted); opacity:.42; }
+    .ev-bar-fill.treat { background:var(--purple); }
+    .ev-bars.reveal .ev-bar-fill { animation:evGrow .95s cubic-bezier(.65,0,.35,1) both; }
+    .ev-bars.reveal .ev-bar-fill.treat { animation-delay:.16s; }
+    @keyframes evGrow { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+    @media (prefers-reduced-motion:reduce){ .ev-bars.reveal .ev-bar-fill { animation:none; } }
+    .ev-facts { font-family:"72 Regular",sans-serif; font-size:1.02rem; color:var(--muted); line-height:1.7; max-width:70ch; margin:0; }
+    .ev-facts b { color:var(--purple); font-family:"72 Black",sans-serif; letter-spacing:-.01em; }
+    .ev-note { font-family:"72 Regular",sans-serif; font-size:.98rem; color:var(--muted); line-height:1.7; max-width:72ch; margin:1.7rem 0 0; padding-top:1.15rem; border-top:1px solid var(--border); }
+    .ev-note b { color:var(--text); font-family:"72 Black",sans-serif; }
+    .ev-handoff { display:inline-flex; align-items:center; gap:.5rem; margin-top:1.8rem; font-family:"72 Black",sans-serif; font-size:1.08rem; letter-spacing:-.01em; color:var(--purple); }
+    .ev-handoff:hover { text-decoration:underline; text-underline-offset:3px; }
+    .ev-handoff svg { flex-shrink:0; transition:transform .15s ease; }
+    .ev-handoff:hover svg { transform:translateX(3px); }
+    /* two-tier hero headline + agent-review terminal (ported from the landing card) */
+    .cs-subtitle { font-family:"72 Regular",sans-serif; font-size:clamp(1.35rem,2.6vw,2rem); line-height:1.18; letter-spacing:-.02em; color:var(--text); margin:-.35rem 0 1.5rem; }
+    .cs-hero-term { position:relative; max-width:640px; margin:.4rem 0 0; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:#0d1117; box-shadow:0 1px 2px rgba(0,0,0,.2), 0 26px 52px -20px rgba(0,0,0,.62); }
+    html[data-theme="light"] .cs-hero-term { box-shadow:0 1px 3px rgba(34,53,72,.08), 0 26px 50px -22px rgba(34,53,72,.3); }
+    .cs-hero-term-cap { font-family:"72 Regular",sans-serif; font-size:.82rem; color:var(--muted); font-style:italic; line-height:1.5; margin:.9rem 0 0; max-width:62ch; }
+    .cli { position:relative; background:#0d1117; color:#c9d1d9; padding:1.1rem 1.35rem 1.3rem; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.9rem; line-height:1.8; }
+    .cli-bar { display:flex; gap:.4rem; margin-bottom:.95rem; }
+    .cli-dot { width:11px; height:11px; border-radius:50%; }
+    .cli-line { white-space:pre; opacity:0; transform:translateY(4px); transition:opacity .2s ease, transform .2s ease; }
+    .cli-line.on { opacity:1; transform:none; }
+    .cli-u { color:#7ee787; } .cli-ok { color:#7ee787; } .cli-muted { color:#8b949e; } .cli-warn { color:#e3b341; } .cli-info { color:#79c0ff; }
+    .cli-caret { display:inline-block; width:.5em; height:1em; vertical-align:-.1em; background:#c9d1d9; animation:cliBlink 1s steps(1) infinite; }
+    @keyframes cliBlink { 50% { opacity:0; } }
+    @media (prefers-reduced-motion: reduce) { .cli-line { opacity:1; transform:none; transition:none; } .cli-caret { animation:none; } }
+  </style>
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../detail.css">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='dark')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+</head>
+<body>
+<button class="theme-fab" id="themeFab" aria-label="Switch between light and dark theme" aria-pressed="false" title="Toggle light / dark">
+  <svg class="icon-sun" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm0-1.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM8 0a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 0Zm0 13a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 13Zm8-5a.75.75 0 0 1-.75.75h-1a.75.75 0 0 1 0-1.5h1A.75.75 0 0 1 16 8ZM3 8a.75.75 0 0 1-.75.75h-1a.75.75 0 0 1 0-1.5h1A.75.75 0 0 1 3 8Zm10.657-5.657a.75.75 0 0 1 0 1.061l-.708.708a.75.75 0 1 1-1.06-1.061l.707-.708a.75.75 0 0 1 1.06 0ZM4.111 11.889a.75.75 0 0 1 0 1.06l-.707.708a.75.75 0 0 1-1.061-1.06l.708-.708a.75.75 0 0 1 1.06 0Zm9.546 1.768a.75.75 0 0 1-1.06 0l-.708-.708a.75.75 0 0 1 1.06-1.06l.708.707a.75.75 0 0 1 0 1.06ZM4.111 4.111a.75.75 0 0 1-1.06 0l-.708-.707a.75.75 0 0 1 1.06-1.061l.708.708a.75.75 0 0 1 0 1.06Z"/></svg>
+  <svg class="icon-moon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9.598 1.591a.75.75 0 0 1 .785-.175 7 7 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.5 5.5 0 1 0 7.678-7.678Z"/></svg>
+</button>
+
+<header class="topbar" role="banner">
+  <div class="wrap topbar-inner">
+    <a href="../index.html" class="topbar-back" aria-label="Back to portfolio home">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06Z"/></svg>
+      Back
+    </a>
+    <span class="topbar-title">Agents · supervisable by design</span>
+  </div>
+</header>
+
+<main>
+
+<article>
+<section class="cs-hero">
+  <div class="wrap">
+    <div class="cs-tag"><span class="cs-tag-dot"></span>AI · interaction · design process</div>
+    <h1 class="cs-title">Agents</h1>
+    <p class="cs-subtitle">Designing the ones you can supervise</p>
+    <p class="cs-context">SAP · agent design · concept</p>
+    <div class="cs-summary-grid">
+      <div class="cs-summary-cell" data-beat="problem">
+        <div class="cs-summary-label">The problem</div>
+        <div class="cs-summary-value">Any agent can return a fast answer; the hard part is making its work something a person can trust and supervise, turn by turn</div>
+      </div>
+      <div class="cs-summary-cell" data-beat="approach">
+        <div class="cs-summary-label">The approach</div>
+        <div class="cs-summary-value">Four interaction decisions applied at every turn, enforced by a review loop I built as reusable UX skills</div>
+      </div>
+      <div class="cs-summary-cell" data-beat="build">
+        <div class="cs-summary-label">Shown on one agent</div>
+        <div class="cs-summary-value">A mock risk Q&amp;A agent: consequential actions wait for approval, uncertainty is stated plainly, and anything it does can be undone</div>
+      </div>
+    </div>
+    <figure class="cs-hero-term" aria-label="An agent-review terminal replaying one turn: the agent is asked what is at risk, drafts a grouped answer with sources; an audit catches a hedged line with a missing source and fixes it; a trust check confirms the claims are sourced and the confidence honest; one low-confidence item is handed back to the person; and a consequential action, reassign owner and set status at-risk, is held until you approve it and left reversible.">
+      <div class="cli" aria-hidden="true">
+        <div class="cli-bar"><span class="cli-dot" style="background:#ff5f56"></span><span class="cli-dot" style="background:#ffbd2e"></span><span class="cli-dot" style="background:#27c93f"></span></div>
+        <div class="cli-line"><span class="cli-u">$</span> agent ask "what is at risk here?"</div>
+        <div class="cli-line cli-muted">&#9656; pipeline: write &#8594; audit &#8594; trust check</div>
+        <div class="cli-line cli-ok">&#10003; write &#183; 3 risks grouped, sources linked</div>
+        <div class="cli-line cli-warn">&#9888; audit &#183; line 4 hedges, source missing</div>
+        <div class="cli-line cli-ok">&#10003; fix &#183; source linked, re-checked</div>
+        <div class="cli-line cli-ok">&#10003; trust check &#183; claims sourced, confidence honest</div>
+        <div class="cli-line cli-warn">&#9888; 1 item low-confidence &#183; handed back</div>
+        <div class="cli-line cli-muted">&#8227; proposed action &#183; approval required</div>
+        <div class="cli-line cli-warn">&#8250; reassign owner, set status: at-risk</div>
+        <div class="cli-line cli-ok">&#10003; approved by you</div>
+        <div class="cli-line cli-muted">&#8627; applied &#183; inspectable &#183; undoable <span class="cli-caret"></span></div>
+      </div>
+    </figure>
+    <p class="cs-hero-term-cap">One turn, end to end: the answer is drafted and audited, the thin item is handed back, and the one consequential action waits for your approval and stays reversible.</p>
+  </div>
+</section>
+
+<section class="cs-body">
+  <div class="wrap">
+
+    <div class="cs-section" data-beat="problem">
+      <div class="cs-section-label">The problem</div>
+      <h2>A fast answer isn't the hard part</h2>
+      <p>Any agent can return a tidy answer. The hard part is trust: can the person act on it without quietly re-deriving it themselves, and does the agent know when to stop short of acting for them? That question doesn't belong to one agent, so I treat it as a repeatable process: a small set of interaction decisions, plus a review loop that holds every reply to them. This case study walks that process on one worked example, a risk Q&amp;A agent for a delivery lead who asks "what is at risk in this project?" Everything here is mocked, with invented projects and no customer content.</p>
+    </div>
+
+    <div class="cs-section" data-beat="approach">
+      <div class="cs-section-label">The design decisions</div>
+      <h2>Four decisions, turn by turn</h2>
+      <p>It starts from one question asked at every turn, for any agent: how much does the person need to see and control right now? Four recurring decisions answer it.</p>
+      <div class="dim-grid">
+        <div class="dim-cell">
+          <div class="dim-num">01</div>
+          <div class="dim-head">Make the work visible</div>
+          <div class="dim-body">Every risk comes back with its drivers and a link to the source the agent read it from, so the lead is checking reasoning, not taking a verdict on faith.</div>
+        </div>
+        <div class="dim-cell">
+          <div class="dim-num">02</div>
+          <div class="dim-head">Gate control at the point of consequence</div>
+          <div class="dim-body">Asking is free. The moment it turns into an action, reassign, notify, change a status, the agent shows exactly what it will do and to whom, and waits for approval.</div>
+        </div>
+        <div class="dim-cell">
+          <div class="dim-num">03</div>
+          <div class="dim-head">Signal uncertainty</div>
+          <div class="dim-body">A risk grounded in a hard date reads differently from one inferred from thin signals; when the evidence is sparse the agent says so and hands the call back.</div>
+        </div>
+        <div class="dim-cell">
+          <div class="dim-num">04</div>
+          <div class="dim-head">Keep errors reversible</div>
+          <div class="dim-body">Everything the agent does through a gate is inspectable and undoable afterward, so approving is low-stakes and the lead stays in a fast loop with it.</div>
+        </div>
+      </div>
+      <p>Those four decisions aren't left to taste. The second half enforces them: a review loop I built as reusable UX skills that reads every reply before it ships.</p>
+    </div>
+
+    <div class="cs-section" data-beat="build">
+      <div class="cs-section-label">The review loop</div>
+      <h2>A review loop, built as skills</h2>
+      <p>Each reply passes through three skills in turn: one writes it, one audits it, one scores it. They carry the UX principles so I don't re-argue them turn by turn, and a weak reply is caught and rewritten before it ships, not judged by gut. The excerpts below are taken from the skill bodies themselves.</p>
+      <div class="skill-flow" aria-label="The review loop: three skills that write, audit, and score each reply">
+        <div class="sf-stage">
+          <div class="sf-stage-text">
+            <span class="sf-step">01 · Write</span>
+            <span class="sf-title">Write the reply</span>
+            <p class="sf-body">Drafts each answer summary-first: the answer, then grouped detail, then an explicit next action. The "how" stays out unless the person asks.</p>
+            <div class="sf-tags"><span class="sf-tag">Summary-first</span><span class="sf-tag">Grouped detail</span><span class="sf-tag">Next action</span></div>
+          </div>
+          <div class="sf-visual">
+            <div class="sf-file">
+              <div class="sf-file-bar"><span class="sf-file-dot r"></span><span class="sf-file-dot y"></span><span class="sf-file-dot g"></span><span class="sf-file-name">conversation-writing/SKILL.md</span></div>
+              <pre class="sf-src" aria-label="Excerpt of the conversation-writing skill"><span class="sf-dim">---</span>
+<span class="sf-k">name:</span> conversation-writing
+<span class="sf-k">description:</span> <span class="sf-dim">&gt;</span>
+  Writes agent replies summary-first:
+  the answer, grouped detail, then an
+  explicit next action.
+<span class="sf-dim">---</span>
+<span class="sf-dim"># structure, every reply</span>
+1 summary      2 grouped findings
+3 recommended  4 next action
+<span class="sf-dim">rule: lead with what, not how</span></pre>
+            </div>
+          </div>
+        </div>
+        <div class="sf-stage">
+          <div class="sf-stage-text">
+            <span class="sf-step">02 · Audit</span>
+            <span class="sf-title">Audit the turn</span>
+            <p class="sf-body">Checks the draft against those writing principles and reports findings with line-level fixes before anything is shown.</p>
+            <div class="sf-tags"><span class="sf-tag">Per-turn checks</span><span class="sf-tag">Line-level fixes</span></div>
+          </div>
+          <div class="sf-visual">
+            <div class="sf-file">
+              <div class="sf-file-bar"><span class="sf-file-dot r"></span><span class="sf-file-dot y"></span><span class="sf-file-dot g"></span><span class="sf-file-name">conversation-review/SKILL.md</span></div>
+              <pre class="sf-src" aria-label="Excerpt of the conversation-review skill"><span class="sf-dim">---</span>
+<span class="sf-k">name:</span> conversation-review
+<span class="sf-k">description:</span> <span class="sf-dim">&gt;</span>
+  Audits each turn against the writing
+  principles; reports findings with
+  line-level fixes before it ships.
+<span class="sf-dim">---</span>
+<span class="sf-dim"># per-turn checklist</span>
+<span class="sf-k">+</span> summary-first     <span class="sf-k">+</span> grouped lists
+<span class="sf-k">+</span> small tables      <span class="sf-k">+</span> no methodology
+<span class="sf-k">+</span> criticality-ordered + next action</pre>
+            </div>
+          </div>
+        </div>
+        <div class="sf-stage">
+          <div class="sf-stage-text">
+            <span class="sf-step">03 · Score</span>
+            <span class="sf-title">Hold it to the rubric</span>
+            <p class="sf-body">Holds every reply to a shared UX rubric with a trust hard-fail, so a weak reply is caught and rewritten before it ships, not judged by gut. Defining and scoring that rubric is its own case study: <a href="measuring-ai-output.html" style="color:var(--blue);text-decoration:underline;text-underline-offset:2px;">Making AI output quality measurable</a>.</p>
+            <div class="sf-tags"><span class="sf-tag">Shared rubric</span><span class="sf-tag">Trust hard-fail</span><span class="sf-tag">Caught before ship</span></div>
+          </div>
+          <div class="sf-visual">
+            <div class="sf-file">
+              <div class="sf-file-bar"><span class="sf-file-dot r"></span><span class="sf-file-dot y"></span><span class="sf-file-dot g"></span><span class="sf-file-name">ux-agent-eval/SKILL.md</span></div>
+              <pre class="sf-src" aria-label="Excerpt of the ux-agent-eval skill"><span class="sf-dim">---</span>
+<span class="sf-k">name:</span> ux-agent-eval
+<span class="sf-k">description:</span> <span class="sf-dim">&gt;</span>
+  Scores each reply against the
+  shared UX rubric; a trust
+  failure blocks the turn.
+<span class="sf-dim">---</span>
+<span class="sf-dim"># the six dimensions + method</span>
+<span class="sf-dim"># live in the measuring case study</span></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p>That loop, built as three reusable skills, is what makes the four decisions repeatable rather than a matter of taste each turn. I didn't hand-write those skills; my skill-creator did, which is its own story in <a href="scaling-design-practice.html" style="color:var(--blue);text-decoration:underline;text-underline-offset:2px;">A shared UX Skills Registry</a>. The runnable mock below is that whole loop applied to a single agent.</p>
+    </div>
+
+    <div class="cs-section" data-beat="build">
+      <div class="cs-section-label">See it run</div>
+      <h2>The risk Q&amp;A agent, running</h2>
+      <p>Here is that loop on one agent, playing the conversation turn by turn: the grouped risk answer with its sources, the uncertainty it refuses to paper over, and the approval gate that holds the consequential action until the lead says go, then leaves it reversible. Every reply you see was shaped by the three skills above.</p>
+      <div style="grid-column:1 / -1; width:100vw; margin-left:calc(50% - 50vw); margin-top:1.8rem;">
+        <iframe src="../lab/joule-cxs-risk-agent/index.html" title="Mock risk Q&amp;A agent, runnable" loading="lazy" style="display:block; width:100%; height:740px; border:0; background:transparent;"></iframe>
+      </div>
+      <p style="font-size:.9rem; color:var(--muted); margin-top:.7rem;">Runnable mock. Invented data, no customer content. It plays on load; use Replay in the panel to watch it again.</p>
+    </div>
+
+    <div class="cs-section" data-beat="outcome">
+      <div class="cs-section-label">A directional read</div>
+      <h2>Does it move real agents?</h2>
+      <p>The mock shows the shape of the approach on one invented agent. The harder question is whether the same four decisions improve agents already in production, so I ran a blind A/B on SAP Cloud ALM's deployed Services agents, the baseline as they answer today against the same answers with the UX skills applied. The average UX score rose by <strong>+3.71 of 18</strong>.</p>
+      <p>That is a directional read from a single in-session run, not a graded study, and the method behind it, the rubric, the baseline-vs-treatment design, the blind scorer, and the instrument generalised beyond CALM, is its own case study.</p>
+      <a class="ev-handoff" href="measuring-ai-output.html">Read the full method: Making AI output quality measurable <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L11.19 8.75H2.75a.75.75 0 0 1 0-1.5h8.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg></a>
+    </div>
+
+    <div class="cs-section" data-beat="outcome">
+      <div class="cs-section-label">What I learned</div>
+      <h2>Reflections</h2>
+      <div class="learning-box">
+        <div class="learning-box-label">What I took from it</div>
+        <ul class="learning-list">
+          <li>The point was never this one agent; it was a method I can carry to the next one.</li>
+          <li>Designing a supervisable agent turns out to be designing a conversation a human can supervise.</li>
+          <li>The four decisions (visible work, gating at consequence, honest uncertainty, reversible errors) all answer one recurring question: at this turn, how much does the person need to see and control?</li>
+          <li>Building the review loop as reusable skills is what makes the four decisions repeatable, not a matter of taste each turn.</li>
+          <li>An agent isn't exempt from UX; it's just UX with the turns made explicit.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<nav class="cs-nav" aria-label="Case study navigation">
+  <div class="wrap cs-nav-inner">
+    <a href="calm-ux-strategy.html" class="cs-nav-link">
+      <span class="cs-nav-direction">← Previous</span>
+      <span class="cs-nav-title">Working prototypes, not mockups</span>
+    </a>
+    <a href="measuring-ai-output.html" class="cs-nav-link right">
+      <span class="cs-nav-direction">Next →</span>
+      <span class="cs-nav-title">Making AI output quality measurable</span>
+    </a>
+  </div>
+</nav>
+</article>
+
+</main>
+<script src="../theme.js"></script>
+<script>
+(function () {
+  var flow = document.querySelector('.skill-flow');
+  if (!flow) return;
+  var stages = [].slice.call(flow.querySelectorAll('.sf-stage'));
+  if (!stages.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function nodeY(s) { return s.offsetTop + 28; }
+  function clearActive() { stages.forEach(function (s) { s.classList.remove('active'); }); }
+
+  if (reduce) {
+    stages[0].classList.add('active');
+    return;
+  }
+
+  var TRAVEL = 550, DWELL = 1150, GAP = 700;
+  var i = 0, timer = null, started = false;
+
+  function place(idx) {
+    flow.style.setProperty('--dot-y', nodeY(stages[idx]) + 'px');
+    clearActive();
+    stages[idx].classList.add('active');
+  }
+  function tick() {
+    place(i);
+    var last = (i === stages.length - 1);
+    i = (i + 1) % stages.length;
+    if (last) {
+      timer = setTimeout(function () {
+        flow.classList.remove('rail-on');
+        clearActive();
+        timer = setTimeout(function () {
+          flow.classList.add('rail-reset');
+          flow.style.setProperty('--dot-y', nodeY(stages[0]) + 'px');
+          void flow.offsetWidth;
+          flow.classList.remove('rail-reset');
+          flow.classList.add('rail-on');
+          timer = setTimeout(tick, GAP);
+        }, 320);
+      }, TRAVEL + DWELL);
+      return;
+    }
+    timer = setTimeout(tick, TRAVEL + DWELL);
+  }
+  function start() {
+    if (started) return;
+    started = true;
+    flow.style.setProperty('--dot-y', nodeY(stages[0]) + 'px');
+    flow.classList.add('rail-on');
+    timer = setTimeout(tick, 120);
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { start(); io.disconnect(); } });
+    }, { threshold: 0.35 });
+    io.observe(flow);
+  } else {
+    start();
+  }
+})();
+</script>
+<script>
+(function () {
+  var bars = document.querySelector('.ev-bars');
+  if (!bars) return;
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { bars.classList.add('reveal'); io.disconnect(); } });
+    }, { threshold: 0.4 });
+    io.observe(bars);
+  } else {
+    bars.classList.add('reveal');
+  }
+})();
+</script>
+<script>
+(function () {
+  var term = document.querySelector('.cs-hero-term');
+  if (!term) return;
+  var lines = [].slice.call(term.querySelectorAll('.cli-line'));
+  if (!lines.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { lines.forEach(function (l) { l.classList.add('on'); }); return; }
+  var timers = [], STEP = 330, HOLD = 3200;
+  function after(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  function run() {
+    timers.forEach(clearTimeout); timers = [];
+    lines.forEach(function (l) { l.classList.remove('on'); });
+    var t = 250;
+    lines.forEach(function (l, i) { after(t + i * STEP, function () { l.classList.add('on'); }); });
+    t += lines.length * STEP + HOLD;
+    after(t, run);
+  }
+  if ('IntersectionObserver' in window) {
+    var started = false;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && !started) { started = true; run(); io.disconnect(); } });
+    }, { threshold: 0.25 });
+    io.observe(term);
+  } else { run(); }
+})();
+</script>
+</body>
+</html>

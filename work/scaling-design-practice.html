@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A shared UX Skills Registry | Stephan Albrecht</title>
+  <meta name="description" content="A registry of AI-era UX skills for the Cloud ALM UX chapter: 28 runnable Claude Code skills organized by design phase, with a build/validate/auto-promote lifecycle and marketplace install, so AI-era UX practice is reusable across teams instead of re-invented.">
+  <style>
+    @font-face { font-family:"72 Black";   src:url("../fonts/72-Black-full.woff") format("woff"); font-weight:900; font-display:swap; }
+    @font-face { font-family:"72 Regular"; src:url("../fonts/72-Regular-full.woff") format("woff"); font-weight:400; font-display:swap; }
+    @font-face { font-family:"72 Bold";    src:url("../fonts/72-Bold-full.woff") format("woff"); font-weight:700; font-display:swap; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family:"72 Regular", system-ui, sans-serif; background:#0d1117; color:#e6edf3; line-height:1.5; }
+    a { color: inherit; text-decoration: none; }
+    img { display:block; max-width:100%; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } html { scroll-behavior:auto; } }
+    :root { --bg:#0d1117; --bg-card:#161b22; --bg-subtle:#21262d; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --faint:#6e7681; --blue:#58a6ff; --purple:#bc8cff; --green:#3fb950; --amber:#e3b341; }
+    :focus-visible { outline:2px solid var(--green); outline-offset:3px; border-radius:3px; }
+    .wrap { max-width:900px; margin:0 auto; padding:0 2.5rem; }
+    @media (max-width:640px){ .wrap{ padding:0 1.25rem; } }
+    .topbar { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(13,17,23,.88); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); height:56px; display:flex; align-items:center; border-bottom:1px solid rgba(48,54,61,.6); }
+    .topbar-inner { display:flex; align-items:center; justify-content:space-between; width:100%; }
+    .topbar-back { display:inline-flex; align-items:center; gap:.35rem; font-size:.78rem; color:var(--muted); padding:.3rem .55rem; border-radius:4px; transition:color .15s; }
+    .topbar-back:hover { color:var(--text); }
+    .topbar-title { font-family:"72 Black",sans-serif; font-size:.78rem; color:var(--muted); letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:50%; }
+    .cs-hero { padding:6.5rem 0 3.5rem; background: radial-gradient(65% 85% at 90% 4%, color-mix(in srgb, var(--green) 20%, transparent) 0%, transparent 70%), var(--bg); }
+    .cs-tag { display:inline-flex; align-items:center; gap:.4rem; font-family:"72 Black",sans-serif; font-size:.74rem; font-weight:900; letter-spacing:.01em; color:var(--green); margin-bottom:1rem; }
+    .cs-tag-dot { width:5px; height:5px; border-radius:50%; background:currentColor; }
+    .cs-title { font-family:"72 Black",sans-serif; font-size:clamp(2.4rem,5.5vw,4rem); line-height:1.02; letter-spacing:-.035em; margin-bottom:1.1rem; }
+    .cs-context { font-family:"72 Regular",sans-serif; font-size:1rem; color:var(--muted); margin-bottom:2.5rem; letter-spacing:.02em; }
+    .cs-summary-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:2.5rem; }
+    @media (max-width:640px){ .cs-summary-grid{ grid-template-columns:1fr; } }
+    .cs-summary-cell { background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:1rem 1.1rem; }
+    .cs-summary-label { font-family:"72 Black",sans-serif; font-size:.65rem; font-weight:900; color:var(--muted); margin-bottom:.35rem; }
+    .cs-summary-value { font-family:"72 Regular",sans-serif; font-size:.95rem; color:var(--text); line-height:1.5; }
+    .cs-body { padding:4.5rem 0 6rem; }
+    .cs-section { margin-bottom:4.75rem; }
+    .cs-section-label { font-family:"72 Black",sans-serif; font-size:.74rem; font-weight:900; color:var(--muted); margin-bottom:.8rem; display:flex; align-items:center; gap:.4rem; }
+    .cs-section-label::before { content:""; display:block; width:5px; height:5px; border-radius:50%; background:var(--green); flex-shrink:0; }
+    .cs-section h2 { font-family:"72 Black",sans-serif; font-size:clamp(1.75rem,2.8vw,2.4rem); line-height:1.12; letter-spacing:-.025em; margin-bottom:1.1rem; color:var(--text); }
+    .cs-section p { font-family:"72 Regular",sans-serif; font-size:1.18rem; color:var(--muted); line-height:1.75; margin-bottom:.8rem; max-width:70ch; }
+    .cs-section p:last-child { margin-bottom:0; }
+    .cs-visual { margin:2rem 0 0; border-radius:10px; overflow:hidden; border:1px solid var(--border); background:var(--bg-subtle); }
+    .cs-visual img { width:100%; height:auto; display:block; }
+    .cs-caption { font-family:"72 Regular",sans-serif; font-size:.8rem; color:var(--muted); padding:.65rem 1rem; border-top:1px solid var(--border); line-height:1.5; font-style:italic; }
+    .cs-hero-visual { margin-top:0; border-radius:10px; overflow:hidden; border:1px solid var(--border); background:#0a0e14; }
+    .cs-hero-visual img { width:100%; height:auto; display:block; }
+    .contribution-list { list-style:none; margin-top:.5rem; display:flex; flex-direction:column; gap:.75rem; }
+    .contribution-list li { display:flex; gap:.75rem; align-items:flex-start; }
+    .cont-num { flex-shrink:0; width:24px; height:24px; background:rgba(63,185,80,.15); color:var(--green); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:"72 Black",sans-serif; font-size:.7rem; font-weight:900; margin-top:.1rem; }
+    .cont-head { font-family:"72 Black",sans-serif; font-size:1.08rem; font-weight:900; color:var(--text); margin-bottom:.15rem; }
+    .cont-body { font-family:"72 Regular",sans-serif; font-size:1rem; color:var(--muted); line-height:1.65; }
+    .learning-box { background:var(--bg-card); border:1px solid rgba(63,185,80,.25); border-radius:8px; padding:1.9rem; margin-top:1rem; }
+    .learning-box-label { font-family:"72 Black",sans-serif; font-size:.74rem; font-weight:900; color:var(--green); margin-bottom:.5rem; }
+    .learning-box p { font-family:"72 Regular",sans-serif; font-size:1.08rem; color:var(--muted); line-height:1.75; max-width:unset; }
+    .status-note { font-family:"72 Regular",sans-serif; font-size:.92rem; color:var(--muted); background:var(--bg-subtle); border:1px solid var(--border); border-left:3px solid var(--green); border-radius:6px; padding:.8rem 1rem; line-height:1.6; margin-top:1rem; max-width:70ch; }
+    .status-note b { color:var(--text); font-family:"72 Black",sans-serif; }
+    .cs-nav { border-top:1px solid var(--bg-subtle); padding:2.5rem 0; }
+    .cs-nav-inner { display:flex; justify-content:space-between; gap:1rem; width:100%; }
+    .cs-nav-link { display:flex; flex-direction:column; gap:.2rem; }
+    .cs-nav-direction { font-family:"72 Black",sans-serif; font-size:.72rem; font-weight:900; color:var(--muted); }
+    .cs-nav-title { font-family:"72 Regular",sans-serif; font-size:1.1rem; color:var(--green); }
+    .cs-nav-link:hover .cs-nav-title { text-decoration:underline; }
+    .cs-nav-link.right { text-align:right; }
+    /* skill-creator terminal illustration */
+    .sc-term { margin:2rem 0 0; background:#0a0e14; border:1px solid #30363d; border-radius:10px; overflow:hidden; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+    .sc-term-bar { display:flex; align-items:center; gap:.4rem; padding:.7rem .9rem; background:#161b22; border-bottom:1px solid #30363d; }
+    .sc-term-dot { width:11px; height:11px; border-radius:50%; }
+    .sc-term-title { margin-left:.55rem; font-family:"72 Regular",sans-serif; font-size:.78rem; color:#8b949e; }
+    .sc-term-body { padding:1.1rem 1.25rem 1.35rem; font-size:.92rem; line-height:1.95; }
+    .sc-term-body .l { white-space:pre-wrap; color:#c9d4de; }
+    .sc-cmd { color:#e6edf3; } .sc-cmd .p { color:#3fb950; font-weight:700; }
+    .sc-step { color:#8b949e; } .sc-step .a { color:#58a6ff; }
+    .sc-ok { color:#3fb950; }
+    .sc-caret { display:inline-block; width:.55em; height:1.05em; vertical-align:-.15em; background:#3fb950; margin-left:.12em; animation:scBlink 1s steps(1) infinite; }
+    @keyframes scBlink { 50% { opacity:0; } }
+    @media (prefers-reduced-motion: reduce) { .sc-caret { animation:none; } }
+    @media (max-width:640px){ .sc-term-body { font-size:.78rem; line-height:1.8; } }
+    /* hero demo: router terminal + lifecycle drawn straight onto the page */
+    .hero-demo { margin-top:0; display:flex; flex-direction:column; gap:1.75rem; }
+    .sc-term--hero { margin:0; }
+    .sc-term--hero .sc-term-body { min-height:8.6rem; }
+    .sc-term--hero .sc-term-body { transition:opacity .4s ease, transform .4s ease; }
+    .sc-term--hero .sc-term-body.is-switching { opacity:0; transform:translateY(5px); }
+    .sc-term .r { color:var(--purple); font-weight:700; }
+    @media (prefers-reduced-motion: no-preference){
+      .sc-term--hero .l { transition:opacity .45s ease, transform .45s ease; }
+      .sc-term--hero.is-armed .l { opacity:0; transform:translateY(3px); }
+      .sc-term--hero.is-armed .l.show { opacity:1; transform:none; }
+    }
+    /* lifecycle diagram with no card: drawn directly on the hero background, theme-aware */
+    .usl { margin:0; --usl-box:#10210f; --usl-dia:#161b22; --usl-qbox:#1e1a10; }
+    html[data-theme="light"] .usl { --usl-box:#e9f4e9; --usl-dia:#eef1f6; --usl-qbox:#faf1db; }
+    .usl svg { width:100%; height:auto; display:block; overflow:visible; }
+    .usl .h { font-family:"72 Bold",sans-serif; font-weight:700; fill:var(--text); }
+    .usl .s { font-family:"72 Regular",sans-serif; fill:var(--muted); }
+    .usl .g-title { font-family:"72 Black",sans-serif; font-weight:600; fill:var(--green); }
+    .usl .box { fill:var(--usl-box); stroke:var(--green); stroke-opacity:.45; stroke-width:1; }
+    .usl .dia { fill:var(--usl-dia); stroke:var(--green); stroke-opacity:.6; stroke-width:1.2; }
+    .usl .q-box { fill:var(--usl-qbox); stroke:var(--amber); stroke-opacity:.6; stroke-width:1; }
+    .usl .q-h { font-family:"72 Bold",sans-serif; font-weight:700; fill:var(--amber); }
+    .usl .conn { stroke:var(--green); stroke-opacity:.55; stroke-width:1.4; stroke-dasharray:4 3; fill:none; }
+    .usl .arr { fill:var(--green); opacity:.6; }
+    .usl .q-conn { stroke:var(--amber); stroke-opacity:.55; stroke-width:1.4; stroke-dasharray:4 3; fill:none; }
+    .usl .q-arr { fill:var(--amber); opacity:.6; }
+    .usl .ret { stroke:var(--green); stroke-opacity:.3; stroke-width:1.2; stroke-dasharray:2 3; fill:none; }
+    .usl .ret-arr { fill:var(--green); opacity:.35; }
+    .usl .edge-lbl { font-family:"72 Regular",sans-serif; fill:var(--muted); opacity:.85; }
+    /* step highlight: active node brightens and glows while its conversation plays */
+    .usl [data-node] { transition:stroke-opacity .35s ease, filter .35s ease; }
+    .usl rect.box[data-node].active, .usl polygon.dia[data-node].active { stroke-opacity:1; filter:drop-shadow(0 0 5px color-mix(in srgb, var(--green) 65%, transparent)); }
+    .usl .q-box[data-node].active { stroke-opacity:1; filter:drop-shadow(0 0 5px color-mix(in srgb, var(--amber) 70%, transparent)); }
+    .usl .pulse { transition:transform .55s cubic-bezier(.4,0,.2,1); }
+    @media (prefers-reduced-motion: reduce){ .usl .pulse{ opacity:0; } }
+    .usl-cap { font-family:"72 Regular",sans-serif; font-size:.8rem; color:var(--muted); font-style:italic; margin-top:.85rem; line-height:1.5; max-width:70ch; }
+  </style>
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../detail.css">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='dark')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+</head>
+<body>
+<button class="theme-fab" id="themeFab" aria-label="Switch between light and dark theme" aria-pressed="false" title="Toggle light / dark">
+  <svg class="icon-sun" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm0-1.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM8 0a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 0Zm0 13a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 13Zm8-5a.75.75 0 0 1-.75.75h-1a.75.75 0 0 1 0-1.5h1A.75.75 0 0 1 16 8ZM3 8a.75.75 0 0 1-.75.75h-1a.75.75 0 0 1 0-1.5h1A.75.75 0 0 1 3 8Zm10.657-5.657a.75.75 0 0 1 0 1.061l-.708.708a.75.75 0 1 1-1.06-1.061l.707-.708a.75.75 0 0 1 1.06 0ZM4.111 11.889a.75.75 0 0 1 0 1.06l-.707.708a.75.75 0 0 1-1.061-1.06l.708-.708a.75.75 0 0 1 1.06 0Zm9.546 1.768a.75.75 0 0 1-1.06 0l-.708-.708a.75.75 0 0 1 1.06-1.06l.708.707a.75.75 0 0 1 0 1.06ZM4.111 4.111a.75.75 0 0 1-1.06 0l-.708-.707a.75.75 0 0 1 1.06-1.061l.708.708a.75.75 0 0 1 0 1.06Z"/></svg>
+  <svg class="icon-moon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9.598 1.591a.75.75 0 0 1 .785-.175 7 7 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.5 5.5 0 1 0 7.678-7.678Z"/></svg>
+</button>
+
+<header class="topbar" role="banner">
+  <div class="wrap topbar-inner">
+    <a href="../index.html" class="topbar-back" aria-label="Back to portfolio home">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06Z"/></svg>
+      Back
+    </a>
+    <span class="topbar-title">UX Skills Registry · Cloud ALM UX</span>
+  </div>
+</header>
+
+<main>
+<article>
+<section class="cs-hero">
+  <div class="wrap">
+    <div class="cs-tag"><span class="cs-tag-dot"></span>Design leadership · shared tooling</div>
+    <h1 class="cs-title">A shared UX Skills Registry</h1>
+    <p class="cs-context">SAP · Cloud ALM UX chapter · 2024–Present</p>
+    <div class="cs-summary-grid">
+      <div class="cs-summary-cell" data-beat="problem"><div class="cs-summary-label">What</div><div class="cs-summary-value">A registry of 28 AI-era UX skills, organized by design phase</div></div>
+      <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">Mechanism</div><div class="cs-summary-value">A build → validate → auto-promote lifecycle, installable as a Claude Code marketplace</div></div>
+      <div class="cs-summary-cell" data-beat="build"><div class="cs-summary-label">The move</div><div class="cs-summary-value">Scale judgment by making it reusable, not by reviewing everything</div></div>
+    </div>
+    <div class="hero-demo">
+      <div class="sc-term sc-term--hero" id="ccTerm" role="img" aria-label="Terminal demo: the /ux router matches a request across the 28-skill registry, routes it to ux-agent-eval and runs it; the skill was installed from the UX Skills Registry marketplace, where skills are built, validated, and auto-promoted.">
+        <div class="sc-term-bar"><span class="sc-term-dot" style="background:#ff5f56"></span><span class="sc-term-dot" style="background:#ffbd2e"></span><span class="sc-term-dot" style="background:#27c93f"></span><span class="sc-term-title">ux &middot; registry router</span></div>
+        <div class="sc-term-body">
+          <div class="l sc-cmd" data-cmd='/ux "score this agent reply for a planner persona"'><span class="p">$</span> <span class="t">/ux "score this agent reply for a planner persona"</span></div>
+          <div class="l sc-step">&#9656; <span class="r">router</span>: matching intent across 28 registry skills&#8230;</div>
+          <div class="l sc-step">&#9656; best match: <span class="a">ux-agent-eval</span> &middot; validate phase &middot; confidence 0.94</div>
+          <div class="l sc-step">&#9656; grounding against Cloud ALM personas &amp; workflows&#8230;</div>
+          <div class="l sc-ok">&#10003; routed &rarr; ux-agent-eval &middot; UX 15/18 &middot; D5 hard-fails 0</div>
+          <div class="l sc-cmd" data-cmd="where did that skill come from?"><span class="p">$</span> <span class="t">where did that skill come from?</span></div>
+          <div class="l sc-step">&#9656; installed from the <span class="r">UX Skills Registry</span> marketplace</div>
+          <div class="l sc-ok">&#10003; built &rarr; validated &rarr; auto-promoted &middot; see the lifecycle below &darr;<span class="sc-caret" id="ccCaret"></span></div>
+        </div>
+      </div>
+      <figure class="usl">
+        <svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="usl-title">
+          <title id="usl-title">UX Skills Registry lifecycle: a skill is built, validated, then either promoted to the registry or quarantined for rework; promoted skills are installed via the Claude Code marketplace and used across the chapter</title>
+          <text x="240" y="20" text-anchor="middle" font-size="9" class="g-title" opacity=".8">UX Skills Registry lifecycle</text>
+          <!-- Top row -->
+          <rect class="box" data-node="build" x="14" y="46" width="104" height="44" rx="6"/>
+          <text class="h" x="66" y="65" text-anchor="middle" font-size="8.5">Build skill</text>
+          <text class="s" x="66" y="78" text-anchor="middle" font-size="7.5">(skill-creator)</text>
+          <rect class="box" data-node="validate" x="136" y="46" width="72" height="44" rx="6"/>
+          <text class="h" x="172" y="71" text-anchor="middle" font-size="8.5">Validate</text>
+          <!-- Decision diamond -->
+          <polygon class="dia" data-node="decide" points="248,44 272,68 248,92 224,68"/>
+          <text class="s" x="248" y="71" text-anchor="middle" font-size="6.5" fill="#3fb950">pass?</text>
+          <rect class="box" data-node="promote" x="316" y="46" width="112" height="44" rx="6"/>
+          <text class="h" x="372" y="65" text-anchor="middle" font-size="8.5">Promote</text>
+          <text class="s" x="372" y="78" text-anchor="middle" font-size="7.5">to Registry</text>
+          <!-- Top connectors -->
+          <line class="conn" x1="118" y1="68" x2="136" y2="68"/>
+          <polygon class="arr" points="130,65 136,68 130,71"/>
+          <line class="conn" x1="208" y1="68" x2="224" y2="68"/>
+          <polygon class="arr" points="218,65 224,68 218,71"/>
+          <line class="conn" x1="272" y1="68" x2="316" y2="68"/>
+          <polygon class="arr" points="310,65 316,68 310,71"/>
+          <text class="edge-lbl" x="294" y="63" text-anchor="middle" font-size="6.5">pass</text>
+          <!-- Promote down to Install -->
+          <line class="conn" x1="372" y1="90" x2="372" y2="178"/>
+          <polygon class="arr" points="369,172 372,178 375,172"/>
+          <text class="edge-lbl" x="382" y="136" font-size="6.5">published</text>
+          <!-- Bottom row -->
+          <rect class="box" data-node="install" x="316" y="178" width="112" height="44" rx="6"/>
+          <text class="h" x="372" y="197" text-anchor="middle" font-size="8">Install via</text>
+          <text class="s" x="372" y="210" text-anchor="middle" font-size="7.5">Claude Code marketplace</text>
+          <rect class="box" data-node="used" x="150" y="178" width="130" height="44" rx="6"/>
+          <text class="h" x="215" y="197" text-anchor="middle" font-size="8.5">Used across</text>
+          <text class="s" x="215" y="210" text-anchor="middle" font-size="7.5">the chapter</text>
+          <line class="conn" x1="316" y1="200" x2="280" y2="200"/>
+          <polygon class="arr" points="286,197 280,200 286,203"/>
+          <!-- Quarantine branch -->
+          <line class="q-conn" x1="248" y1="92" x2="248" y2="120"/>
+          <polygon class="q-arr" points="245,114 248,120 251,114"/>
+          <text class="edge-lbl" x="258" y="108" font-size="6.5" fill="#e3b341">fail</text>
+          <rect class="q-box" data-node="quarantine" x="196" y="120" width="104" height="40" rx="6"/>
+          <text class="q-h" x="248" y="138" text-anchor="middle" font-size="8.5">Quarantine</text>
+          <text class="s" x="248" y="150" text-anchor="middle" font-size="7.5">needs rework</text>
+          <!-- Quarantine loops back to Build -->
+          <line class="q-conn" x1="196" y1="140" x2="66" y2="140"/>
+          <line class="q-conn" x1="66" y1="140" x2="66" y2="90"/>
+          <polygon class="q-arr" points="63,96 66,90 69,96"/>
+          <text class="edge-lbl" x="110" y="135" text-anchor="middle" font-size="6.5" fill="#e3b341">loop back</text>
+          <!-- Traveling pulse along the happy path -->
+          <circle class="pulse" cx="66" cy="68" r="3.2" fill="#56d364"/>
+        </svg>
+        <figcaption class="usl-cap">Build, validate, then promote to the registry (or quarantine for rework). Promoted skills install via the Claude Code marketplace and get used across the chapter.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="cs-body">
+  <div class="wrap">
+
+    <div class="cs-section" data-beat="problem">
+      <div class="cs-section-label">The challenge</div>
+      <h2>AI changed UX practice faster than any one designer could keep up</h2>
+      <p>Across the chapter, every designer was working out how to do UX for AI at once: how to write an agent's replies, how to judge its output, how to check a UI against Fiori guidelines, how to run an AI ethics pass. The good methods lived in individual heads and private docs, re-invented team by team.</p>
+      <p>The Staff-level version of the problem isn't "write more guidelines." It's: how do you make AI-era UX practice <em>reusable</em> across a whole chapter, so a designer can pick up a vetted method on demand, without routing every question through one person?</p>
+    </div>
+
+    <div class="cs-section" data-beat="approach">
+      <div class="cs-section-label">What I built</div>
+      <h2>A registry of runnable UX skills</h2>
+      <p>The UX Skills Registry is a catalogue of 28 <em>runnable</em> Claude Code skills, not documents, across nine design phases: assess a story for UX readiness, evaluate an agent's output on six dimensions, audit a UI5 view against Fiori guidelines, run an AI ethics check. It installs as a Claude Code marketplace, so any designer gets the whole set from a slash command.</p>
+      <ul class="contribution-list">
+        <li><span class="cont-num" aria-hidden="true">1</span><div>
+          <p class="cont-head">Organized by design phase</p>
+          <p class="cont-body">Skills are grouped the way the work actually happens, from problem definition and research through synthesis, prototype, validate, test, and deploy, so a designer finds the right one at the moment they need it.</p>
+        </div></li>
+        <li><span class="cont-num" aria-hidden="true">2</span><div>
+          <p class="cont-head">Grounded in the product, not generic</p>
+          <p class="cont-body">Skills don't give generic advice. Context-dependent ones ground against real Cloud ALM material, around 35 personas, the use cases and per-pillar workflows, and an entity bridge, served by a shared grounding engine (<code>ux-advisor</code>) and nudged in by an ambient hook. So a skill's output cites real roles and real features instead of invented ones.</p>
+        </div></li>
+        <li><span class="cont-num" aria-hidden="true">3</span><div>
+          <p class="cont-head">Authored and gated by the skill-creator</p>
+          <p class="cont-body">A skill is authored with the <code>ux-skill-creator</code>: it drafts the skill, writes eval scenarios, runs them with-skill against a no-skill baseline, scores UX quality on the six dimensions, and writes a <code>validated:</code> block. A CI gate then auto-merges and promotes skills that clear the bar (task pass-rate 0.75 or higher, no D5 hard fail); the rest go to quarantine. What ships is gated on evidence, not on who wrote it.</p>
+        </div></li>
+        <li><span class="cont-num" aria-hidden="true">4</span><div>
+          <p class="cont-head">Maintained as a repo, with updates that propagate on their own</p>
+          <p class="cont-body">The whole registry lives in a skill-registry repo I maintain. As a marketplace plugin, a change published once reaches everyone on the next background refresh, and automation I set up posts to a Microsoft Teams channel whenever a new skill is published, so the chapter hears about it without me announcing it. The structural decisions are captured as Architecture Decision Records, so the governance stays legible and reversible.</p>
+        </div></li>
+      </ul>
+      <p style="margin-top:1.6rem;">Authoring a skill with the <code>ux-skill-creator</code> looks like this, a guided loop that grounds, evaluates, and gates before anything reaches the registry:</p>
+      <div class="sc-term" role="img" aria-label="Terminal illustration of the ux-skill-creator grounding, evaluating, and gating a new skill before it is promoted to the registry">
+        <div class="sc-term-bar"><span class="sc-term-dot" style="background:#ff5f56"></span><span class="sc-term-dot" style="background:#ffbd2e"></span><span class="sc-term-dot" style="background:#27c93f"></span><span class="sc-term-title">ux-skill-creator</span></div>
+        <div class="sc-term-body">
+          <div class="l sc-cmd"><span class="p">$</span> /ux-skill-creator "turn my story-triage flow into a skill"</div>
+          <div class="l sc-step">&#9656; scanning registry for duplicates&#8230; no close match</div>
+          <div class="l sc-step">&#9656; drafting SKILL.md + schema check&#8230; PASS</div>
+          <div class="l sc-step">&#9656; grounding against Cloud ALM <span class="a">personas, use cases &amp; workflows</span>&#8230;</div>
+          <div class="l sc-step">&#9656; writing 5 eval scenarios (happy &middot; edge &middot; hallucination trap)&#8230;</div>
+          <div class="l sc-step">&#9656; running evals: 10 agents (5&times; with-skill vs. baseline)&#8230;</div>
+          <div class="l sc-step">&#9656; scoring UX quality &middot; ux-agent-eval (D1&#8211;D6)&#8230;</div>
+          <div class="l sc-ok">&#10003; pass-rate 0.92 &middot; UX 16/18 &middot; D5 hard-fails 0</div>
+          <div class="l sc-step">&#9656; writing validated: block &rarr; opening PR to submissions/</div>
+          <div class="l sc-ok">&#10003; gate passed (&ge; 0.75) &rarr; auto-merged, promoted to registry<span class="sc-caret"></span></div>
+        </div>
+      </div>
+      <div class="proto-row pc-green">
+        <div class="proto-text">
+          <div class="proto-eyebrow">Dependency graph</div>
+          <h3>The skills as an ecosystem</h3>
+          <p>Each node is a runnable skill, coloured by phase, with edges showing where one skill declares, infers, or is ambiently grounded by another.</p>
+        </div>
+        <div class="proto-stack">
+          <img class="solo" src="../img/proto/proto-11.png" alt="Dependency graph of the registry: skills as nodes grouped by phase, linked by declared, inferred, and hook-injected relationships" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section" data-beat="build">
+      <div class="cs-section-label">How it scales</div>
+      <h2>The leverage is a method you can hand someone, not a meeting</h2>
+      <p>The clearest signal it works is subtractive: a designer runs the agent-evaluation skill instead of asking me how to judge an agent; a story gets a UX-readiness pass without a review call; a UI5 view gets a Fiori audit from the <code>ux-fiori-compliance</code> skill instead of waiting for my eyes. Each is one fewer decision that needs me in the room, which is exactly the point.</p>
+      <div class="proto-row reverse pc-purple">
+        <div class="proto-text">
+          <div class="proto-eyebrow">Live catalogue</div>
+          <h3>Every skill, filterable</h3>
+          <p>Every published skill with its trigger, phase, and tags, filterable and searchable, each row linking to the skill's source. Author and system identifiers omitted here.</p>
+        </div>
+        <div class="proto-stack">
+          <img class="solo" src="../img/proto/proto-12.png" alt="The registry's List-Report catalogue: skills with name, description, trigger, phase, phase reasoning, and tags, filterable by phase and tag and searchable across all columns" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section" data-beat="outcome">
+      <div class="cs-section-label">Outcome &amp; status</div>
+      <h2>Where it stands</h2>
+      <p>The registry is live for the Cloud ALM UX chapter with an interactive catalogue and marketplace install, and it's the backbone of the agent-evaluation work shown in the other case studies. It's ongoing, lived practice that grows as new skills are validated.</p>
+      <p class="status-note"><b>Honest framing:</b> the impact is organisational and qualitative, adoption across the chapter, methods reused instead of re-invented, a single place the practice lives. I haven't attached a headline metric because I wouldn't want to invent one. The strongest evidence on request is the registry itself, its catalogue, and the skills in it.</p>
+    </div>
+
+    <div class="cs-section" data-beat="outcome">
+      <div class="cs-section-label">What I learned</div>
+      <h2>Reflections</h2>
+      <div class="learning-box">
+        <div class="learning-box-label">Encode judgment into tools, don't gatekeep it</div>
+        <ul class="learning-list">
+          <li>The instinct at this scale is to review more and attend more. That doesn't scale, and it makes the team depend on one person.</li>
+          <li>The more durable move was to turn methods into runnable, validated skills anyone can pick up, so the quality holds when I'm not in the room.</li>
+          <li>The best outcome of design leadership is that fewer decisions need me, not more.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<nav class="cs-nav" aria-label="Case study navigation">
+  <div class="wrap cs-nav-inner">
+    <a href="n8n-embedded.html" class="cs-nav-link">
+      <span class="cs-nav-direction">← Previous</span>
+      <span class="cs-nav-title">n8n: designing the SAP experience around it</span>
+    </a>
+    <a href="scaling-across-ux-teams.html" class="cs-nav-link right">
+      <span class="cs-nav-direction">Next →</span>
+      <span class="cs-nav-title">Scaling UX across teams</span>
+    </a>
+  </div>
+</nav>
+</article>
+</main>
+<script>
+(function(){
+  var term = document.getElementById('ccTerm');
+  if (!term) return;
+  var body = term.querySelector('.sc-term-body');
+  var titleEl = term.querySelector('.sc-term-title');
+  var svg = document.querySelector('.usl svg');
+  var pulse = svg ? svg.querySelector('.pulse') : null;
+  if (!body || !titleEl) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;                 // keep the static fallback conversation + static diagram
+
+  // node centres for the moving cursor, in SVG user units (pulse base is 66,68)
+  var NODE = {
+    build:{x:66,y:68}, validate:{x:172,y:68}, decide:{x:248,y:68},
+    promote:{x:372,y:68}, install:{x:372,y:200}, used:{x:215,y:200}
+  };
+  var R='<span class="r">', A='<span class="a">', E='</span>';
+  // each step highlights one lifecycle node and plays a short Claude Code conversation
+  var STEPS = [
+    { node:'build', title:'ux-skill-creator', lines:[
+      { cmd:'/ux-skill-creator "turn my story-triage flow into a skill"' },
+      { html:'&#9656; drafting SKILL.md + schema check&#8230; PASS', cls:'sc-step' },
+      { html:'&#9656; grounding against '+A+'Cloud ALM personas &amp; workflows'+E+'&#8230;', cls:'sc-step' }
+    ]},
+    { node:'validate', title:'ux-skill-creator &middot; evals', lines:[
+      { cmd:'run the eval scenarios' },
+      { html:'&#9656; 10 agents &middot; 5&times; with-skill vs. baseline&#8230;', cls:'sc-step' },
+      { html:'&#9656; scoring UX quality &middot; '+A+'ux-agent-eval'+E+' (D1&#8211;D6)&#8230;', cls:'sc-step' }
+    ]},
+    { node:'decide', title:'ci &middot; gate', lines:[
+      { html:'&#10003; pass-rate 0.92 &middot; UX 16/18 &middot; D5 hard-fails 0', cls:'sc-ok' },
+      { html:'&#9656; gate: 0.92 &ge; 0.75 &rarr; '+R+'pass'+E, cls:'sc-step' }
+    ]},
+    { node:'promote', title:'ci &middot; promote', lines:[
+      { html:'&#10003; auto-merged &rarr; promoted to the '+R+'UX Skills Registry'+E, cls:'sc-ok' },
+      { html:'&#9656; notifying the chapter via '+R+'Microsoft Teams'+E+'&#8230;', cls:'sc-step' }
+    ]},
+    { node:'install', title:'claude &middot; marketplace', lines:[
+      { cmd:'/plugin marketplace add ux-skills' },
+      { html:'&#10003; installed &middot; 28 skills available chapter-wide', cls:'sc-ok' }
+    ]},
+    { node:'used', title:'ux &middot; registry router', lines:[
+      { cmd:'/ux "score this agent reply for a planner persona"' },
+      { html:'&#9656; '+R+'router'+E+': matching intent across 28 skills&#8230;', cls:'sc-step' },
+      { html:'&#9656; best match: '+A+'ux-agent-eval'+E+' &middot; confidence 0.94', cls:'sc-step' },
+      { html:'&#10003; routed &rarr; ux-agent-eval &middot; UX 15/18', cls:'sc-ok' }
+    ]}
+  ];
+
+  var CHAR=36, LINE=440, HOLD=1600, SWITCH=520, LOOP_GAP=700;
+  var timers=[];
+  function after(ms,fn){ timers.push(setTimeout(fn,ms)); }
+  function wait(ms){ return new Promise(function(r){ after(ms,r); }); }
+  var caret=document.createElement('span'); caret.className='sc-caret';
+
+  function moveCursor(node){ if(pulse&&NODE[node]) pulse.style.transform='translate('+(NODE[node].x-66)+'px,'+(NODE[node].y-68)+'px)'; }
+  function highlight(node){
+    if(!svg) return;
+    [].slice.call(svg.querySelectorAll('[data-node]')).forEach(function(el){
+      el.classList.toggle('active', el.getAttribute('data-node')===node);
+    });
+  }
+  function typeCmd(div, text){
+    return new Promise(function(res){
+      div.innerHTML='<span class="p">$</span> ';
+      var tx=document.createElement('span'); div.appendChild(tx); div.appendChild(caret);
+      var i=0;
+      (function tick(){ if(i>=text.length) return res(); tx.textContent+=text.charAt(i++); after(CHAR,tick); })();
+    });
+  }
+  async function playStep(step){
+    highlight(step.node); moveCursor(step.node);
+    titleEl.innerHTML=step.title;
+    body.classList.remove('is-switching');
+    body.innerHTML='';
+    for(var i=0;i<step.lines.length;i++){
+      var spec=step.lines[i];
+      var div=document.createElement('div');
+      div.className='l '+(spec.cmd?'sc-cmd':(spec.cls||'sc-step'));
+      body.appendChild(div);
+      if(spec.cmd){ await typeCmd(div, spec.cmd); await wait(Math.round(LINE*0.5)); }
+      else { div.innerHTML=spec.html; div.appendChild(caret); await wait(LINE); }
+    }
+    await wait(HOLD);
+    body.classList.add('is-switching');   // close the step before the next one opens
+    await wait(SWITCH);
+  }
+  async function run(){
+    for(var i=0;i<STEPS.length;i++){ await playStep(STEPS[i]); }
+    await wait(LOOP_GAP);
+    run();
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { io.disconnect(); run(); } }, { threshold: .15 });
+    io.observe(term);
+  } else { run(); }
+})();
+</script>
+<script src="../theme.js"></script>
+</body>
+</html>

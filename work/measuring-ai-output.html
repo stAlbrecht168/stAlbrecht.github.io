@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Making AI output quality measurable | Stephan Albrecht</title>
+  <meta name="description" content="A runnable test kit that measures whether a UX change actually improves an AI agent's output: a six-dimension UX rubric, a baseline-vs-treatment design, blind scoring with a trust hard-fail, and a comparison report. Built for SAP Cloud ALM Services agents.">
+  <style>
+    @font-face { font-family:"72 Black";   src:url("../fonts/72-Black-full.woff") format("woff"); font-weight:900; font-display:swap; }
+    @font-face { font-family:"72 Regular"; src:url("../fonts/72-Regular-full.woff") format("woff"); font-weight:400; font-display:swap; }
+    @font-face { font-family:"72 Bold";    src:url("../fonts/72-Bold-full.woff") format("woff"); font-weight:700; font-display:swap; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family:"72 Regular", system-ui, sans-serif; background:#0d1117; color:#e6edf3; line-height:1.5; }
+    a { color: inherit; text-decoration: none; }
+    img { display:block; max-width:100%; }
+    @media (prefers-reduced-motion: reduce){ *,*::before,*::after{ animation-duration:.01ms!important; transition-duration:.01ms!important; } html{ scroll-behavior:auto; } }
+    :root { --bg:#0d1117; --bg-card:#161b22; --bg-subtle:#21262d; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --faint:#6e7681; --blue:#58a6ff; --purple:#bc8cff; --green:#3fb950; --amber:#e3b341; }
+    :focus-visible { outline:2px solid var(--blue); outline-offset:3px; border-radius:3px; }
+    .wrap { max-width:900px; margin:0 auto; padding:0 2.5rem; }
+    @media (max-width:640px){ .wrap{ padding:0 1.25rem; } }
+    .topbar { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(13,17,23,.88); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); height:56px; display:flex; align-items:center; border-bottom:1px solid rgba(48,54,61,.6); }
+    .topbar-inner { display:flex; align-items:center; justify-content:space-between; width:100%; }
+    .topbar-back { display:inline-flex; align-items:center; gap:.35rem; font-size:.78rem; color:var(--muted); padding:.3rem .55rem; border-radius:4px; transition:color .15s; }
+    .topbar-back:hover { color:var(--text); }
+    .topbar-title { font-family:"72 Black",sans-serif; font-size:.78rem; color:var(--muted); letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:50%; }
+    .cs-hero { padding:6.5rem 0 3.5rem; background: radial-gradient(65% 85% at 90% 4%, color-mix(in srgb, var(--blue) 20%, transparent) 0%, transparent 70%), var(--bg); }
+    .cs-tag { display:inline-flex; align-items:center; gap:.4rem; font-family:"72 Black",sans-serif; font-size:.74rem; font-weight:900; letter-spacing:.01em; color:var(--blue); margin-bottom:1rem; }
+    .cs-tag-dot { width:5px; height:5px; border-radius:50%; background:currentColor; }
+    .cs-title { font-family:"72 Black",sans-serif; font-size:clamp(2.4rem,5.5vw,4rem); line-height:1.02; letter-spacing:-.035em; margin-bottom:1.1rem; }
+    .cs-context { font-family:"72 Regular",sans-serif; font-size:1rem; color:var(--muted); margin-bottom:2.5rem; letter-spacing:.02em; }
+    .cs-summary-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:2.5rem; }
+    @media (max-width:640px){ .cs-summary-grid{ grid-template-columns:1fr; } }
+    .cs-summary-cell { background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:1rem 1.1rem; }
+    .cs-summary-label { font-family:"72 Black",sans-serif; font-size:.65rem; font-weight:900; color:var(--muted); margin-bottom:.35rem; }
+    .cs-summary-value { font-family:"72 Regular",sans-serif; font-size:.95rem; color:var(--text); line-height:1.5; }
+    .cs-body { padding:4.5rem 0 6rem; }
+    .cs-section { margin-bottom:4.75rem; scroll-margin-top:5.5rem; }
+    .cs-section-label { font-family:"72 Black",sans-serif; font-size:.74rem; font-weight:900; color:var(--muted); margin-bottom:.8rem; display:flex; align-items:center; gap:.4rem; }
+    .cs-section-label::before { content:""; display:block; width:5px; height:5px; border-radius:50%; background:var(--blue); flex-shrink:0; }
+    .cs-section h2 { font-family:"72 Black",sans-serif; font-size:clamp(2rem,3.2vw,2.8rem); line-height:1.12; letter-spacing:-.025em; margin-bottom:1.1rem; color:var(--text); }
+    .cs-section p { font-family:"72 Regular",sans-serif; font-size:1.3rem; color:var(--muted); line-height:1.7; margin-bottom:.8rem; max-width:70ch; }
+    .cs-section p:last-child { margin-bottom:0; }
+    .cs-visual { margin:2rem 0 0; border-radius:10px; overflow:hidden; border:1px solid var(--border); background:var(--bg-subtle); }
+    .cs-visual img { width:100%; height:auto; display:block; }
+    .cs-caption { font-family:"72 Regular",sans-serif; font-size:.8rem; color:var(--muted); padding:.65rem 1rem; border-top:1px solid var(--border); line-height:1.5; font-style:italic; }
+    .cs-visual.cs-visual--bare { border:none !important; background:transparent !important; border-radius:0 !important; box-shadow:none !important; padding:0 !important; overflow:visible; margin:2rem 0 0; }
+    .cs-visual.cs-visual--bare .cs-caption { border-top:none !important; padding-left:0; padding-right:0; }
+    .dim-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:.85rem; margin-top:1rem; }
+    @media (max-width:640px){ .dim-grid{ grid-template-columns:1fr; } }
+    .dim-cell { background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:1rem 1.1rem; border-left:3px solid var(--blue); }
+    .dim-num { font-family:"72 Black",sans-serif; font-size:.68rem; font-weight:900; color:var(--blue); margin-bottom:.3rem; letter-spacing:.04em; }
+    .dim-head { font-family:"72 Black",sans-serif; font-size:1.02rem; font-weight:900; color:var(--text); margin-bottom:.25rem; }
+    .dim-body { font-family:"72 Regular",sans-serif; font-size:.92rem; color:var(--muted); line-height:1.5; }
+    .dim-cell.hardfail { border-left-color:var(--amber); }
+    .dim-cell.hardfail .dim-num { color:var(--amber); }
+    .code-panel { margin:2rem 0 0; background:#0a0e14; border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+    .code-panel .cp-bar { font-family:ui-monospace,Menlo,monospace; font-size:.72rem; color:var(--muted); padding:.55rem .9rem; border-bottom:1px solid #21262d; background:var(--bg-card); }
+    .code-panel pre { margin:0; padding:1rem 1.15rem; overflow:auto; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.84rem; line-height:1.7; color:#c9d4de; white-space:pre; }
+    .code-panel .cm { color:#6e7681; } .code-panel .kw { color:#79c0ff; } .code-panel .st { color:#7ee787; }
+    html[data-theme="light"] .code-panel { background:#f6f8fa; }
+    html[data-theme="light"] .code-panel .cp-bar { background:#eef1f6; border-bottom-color:#dfe4ec; }
+    html[data-theme="light"] .code-panel pre { color:#24292f; }
+    html[data-theme="light"] .code-panel .cm { color:#6a737d; }
+    html[data-theme="light"] .code-panel .kw { color:#0550ae; }
+    html[data-theme="light"] .code-panel .st { color:#0a7d33; }
+    .code-cap { font-family:"72 Regular",sans-serif; font-size:.82rem; color:var(--faint); margin-top:.6rem; line-height:1.5; }
+    .learning-box { background:var(--bg-card); border:1px solid rgba(88,166,255,.25); border-radius:8px; padding:1.9rem; margin-top:1rem; }
+    .learning-box-label { font-family:"72 Black",sans-serif; font-size:.74rem; font-weight:900; color:var(--blue); margin-bottom:.5rem; }
+    .learning-box p { font-family:"72 Regular",sans-serif; font-size:1.08rem; color:var(--muted); line-height:1.75; max-width:unset; }
+    .status-note { font-family:"72 Regular",sans-serif; font-size:.92rem; color:var(--muted); background:var(--bg-subtle); border:1px solid var(--border); border-left:3px solid var(--blue); border-radius:6px; padding:.8rem 1rem; line-height:1.6; margin-top:1rem; max-width:70ch; }
+    .status-note b { color:var(--text); font-family:"72 Black",sans-serif; }
+    .cs-nav { border-top:1px solid var(--bg-subtle); padding:2.5rem 0; }
+    .cs-nav-inner { display:flex; justify-content:space-between; gap:1rem; width:100%; }
+    .cs-nav-link { display:flex; flex-direction:column; gap:.2rem; }
+    .cs-nav-direction { font-family:"72 Black",sans-serif; font-size:.72rem; font-weight:900; color:var(--muted); }
+    .cs-nav-title { font-family:"72 Regular",sans-serif; font-size:1.1rem; color:var(--blue); }
+    .cs-nav-link:hover .cs-nav-title { text-decoration:underline; }
+    .cs-nav-link.right { text-align:right; }
+  </style>
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../detail.css">
+  <style>
+    /* keep the rubric's trust hard-fail amber in the de-boxed dim list */
+    .cs-section .dim-cell.hardfail { border-left-color: var(--amber); }
+    .cs-section .dim-cell.hardfail .dim-num { color: var(--amber); }
+
+    /* ── Blind-scoring console: validates prompt / response pairs ── */
+    .evalconsole { background:var(--bg-card); }
+    .ec-bar { display:flex; align-items:center; gap:.4rem; padding:.6rem .9rem; border-bottom:1px solid var(--border); background:var(--bg-subtle); }
+    .ec-dot { width:10px; height:10px; border-radius:50%; background:var(--border); }
+    .ec-dot.r{background:#ff5f56;} .ec-dot.y{background:#ffbd2e;} .ec-dot.g{background:#27c93f;}
+    .ec-bar-label { margin-left:.55rem; font-family:ui-monospace,Menlo,monospace; font-size:.72rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .ec-count { margin-left:auto; font-family:"72 Bold",sans-serif; font-size:.72rem; color:var(--muted); white-space:nowrap; }
+    .ec-count-n { font-family:"72 Black",sans-serif; color:var(--green); font-variant-numeric:tabular-nums; }
+    .ec-body { display:grid; grid-template-columns:172px 1fr; min-height:304px; }
+    @media (max-width:640px){ .ec-body { grid-template-columns:1fr; min-height:0; } .ec-queue{ display:none; } }
+    .ec-queue { list-style:none; margin:0; padding:1.1rem .9rem; border-right:1px solid var(--border); display:flex; flex-direction:column; gap:.6rem; }
+    .ec-queue li { position:relative; font-family:"72 Regular",sans-serif; font-size:.82rem; color:var(--faint); padding-left:1.4rem; transition:color .3s ease; }
+    .ec-queue li::before { content:""; position:absolute; left:0; top:.26rem; width:10px; height:10px; border-radius:50%; border:1.5px solid var(--border); box-sizing:border-box; transition:border-color .3s ease, background .3s ease, box-shadow .3s ease; }
+    .ec-queue li.active { color:var(--text); font-family:"72 Bold",sans-serif; }
+    .ec-queue li.active::before { border-color:var(--blue); background:var(--blue); box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent); }
+    .ec-queue li.done { color:var(--muted); }
+    .ec-queue li.done::before { border-color:var(--green); background:var(--green); box-shadow:none; }
+    .ec-queue li.done::after { content:"✓"; position:absolute; left:1.5px; top:-1px; font-size:.62rem; line-height:1; color:#fff; font-weight:900; }
+
+    .ec-item { padding:1.2rem 1.35rem; display:flex; flex-direction:column; gap:.85rem; min-width:0; transition:opacity .45s ease, transform .45s ease; }
+    .ec-item.swap { opacity:0; transform:translateY(7px); }
+    .ec-item-cat { align-self:flex-start; font-family:"72 Black",sans-serif; font-size:.64rem; font-weight:900; letter-spacing:.03em; color:var(--blue); background:color-mix(in srgb,var(--blue) 14%,transparent); padding:.28rem .62rem; border-radius:20px; }
+    .ec-field { display:flex; flex-direction:column; gap:.4rem; }
+    .ec-field-label { font-family:"72 Black",sans-serif; font-size:.6rem; font-weight:900; letter-spacing:.05em; color:var(--muted); }
+    .ec-field-label em { font-style:normal; color:var(--faint); font-family:"72 Regular",sans-serif; letter-spacing:0; }
+    .ec-prompt { font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.9rem; color:var(--text); line-height:1.5; margin:0; min-height:1.35em; }
+    .ec-resp { display:flex; flex-direction:column; gap:.42rem; }
+    .ec-resp span { height:9px; border-radius:5px; background:linear-gradient(90deg,var(--bg-subtle),color-mix(in srgb,var(--faint) 32%,var(--bg-subtle)),var(--bg-subtle)); background-size:200% 100%; opacity:0; transform:translateX(-6px); transition:opacity .5s ease, transform .5s ease; }
+    .ec-resp span:nth-child(1){width:93%;} .ec-resp span:nth-child(2){width:72%;} .ec-resp span:nth-child(3){width:84%;}
+    .ec-resp.on span { opacity:1; transform:none; animation:ecShimmer 1.7s linear infinite; }
+    @keyframes ecShimmer { to { background-position:-200% 0; } }
+
+    .ec-dims { display:flex; align-items:center; gap:.4rem; flex-wrap:wrap; margin-top:.25rem; }
+    .ec-dim { font-family:"72 Black",sans-serif; font-size:.66rem; font-weight:900; color:var(--muted); background:var(--bg-subtle); border:1px solid var(--border); border-radius:6px; padding:.3rem .5rem; transition:color .4s ease, background .4s ease, border-color .4s ease; }
+    .ec-dim.hardfail { color:var(--amber); border-color:color-mix(in srgb,var(--amber) 55%,var(--border)); }
+    .ec-dim.scored { color:#fff; background:var(--green); border-color:var(--green); }
+    .ec-dim.hardfail.scored { color:#fff; background:var(--green); border-color:var(--green); }
+    .ec-dim.scored::after { content:" ✓"; }
+    .ec-verdict { margin-left:auto; font-family:"72 Black",sans-serif; font-size:.66rem; font-weight:900; letter-spacing:.03em; color:var(--green); background:color-mix(in srgb,var(--green) 16%,transparent); border-radius:20px; padding:.3rem .72rem; opacity:0; transform:scale(.9); transition:opacity .3s ease, transform .3s ease; }
+    .ec-verdict::before { content:"✓ "; }
+    .ec-verdict.on { opacity:1; transform:none; }
+    .evalconsole .cs-caption { border-top:1px solid var(--border); }
+    @media (prefers-reduced-motion: reduce){
+      .ec-item, .ec-resp span, .ec-verdict { opacity:1 !important; transform:none !important; animation:none !important; }
+    }
+  </style>
+  </style>
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='dark')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+</head>
+<body>
+<button class="theme-fab" id="themeFab" aria-label="Switch between light and dark theme" aria-pressed="false" title="Toggle light / dark">
+  <svg class="icon-sun" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm0-1.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM8 0a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 0Zm0 13a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 13Zm8-5a.75.75 0 0 1-.75.75h-1a.75.75 0 0 1 0-1.5h1A.75.75 0 0 1 16 8ZM3 8a.75.75 0 0 1-.75.75h-1a.75.75 0 0 1 0-1.5h1A.75.75 0 0 1 3 8Zm10.657-5.657a.75.75 0 0 1 0 1.061l-.708.708a.75.75 0 1 1-1.06-1.061l.707-.708a.75.75 0 0 1 1.06 0ZM4.111 11.889a.75.75 0 0 1 0 1.06l-.707.708a.75.75 0 0 1-1.061-1.06l.708-.708a.75.75 0 0 1 1.06 0Zm9.546 1.768a.75.75 0 0 1-1.06 0l-.708-.708a.75.75 0 0 1 1.06-1.06l.708.707a.75.75 0 0 1 0 1.06ZM4.111 4.111a.75.75 0 0 1-1.06 0l-.708-.707a.75.75 0 0 1 1.06-1.061l.708.708a.75.75 0 0 1 0 1.06Z"/></svg>
+  <svg class="icon-moon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9.598 1.591a.75.75 0 0 1 .785-.175 7 7 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.5 5.5 0 1 0 7.678-7.678Z"/></svg>
+</button>
+
+<header class="topbar" role="banner">
+  <div class="wrap topbar-inner">
+    <a href="../index.html" class="topbar-back" aria-label="Back to portfolio home">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06Z"/></svg>
+      Back
+    </a>
+    <span class="topbar-title">Measuring AI output · Cloud ALM</span>
+  </div>
+</header>
+
+<main>
+<article>
+<section class="cs-hero">
+  <div class="wrap">
+    <div class="cs-tag"><span class="cs-tag-dot"></span>AI evaluation · measurement</div>
+    <h1 class="cs-title">Making AI output quality measurable</h1>
+    <p class="cs-context">SAP · Cloud ALM · agent-output evaluation · 2024–Present</p>
+    <div class="cs-summary-grid">
+      <div class="cs-summary-cell" data-beat="problem"><div class="cs-summary-label">What</div><div class="cs-summary-value">A runnable test kit that scores agent output on a UX rubric, with evidence instead of opinion</div></div>
+      <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">Method</div><div class="cs-summary-value">Each agent run twice, baseline vs. treatment, both blind-scored on six dimensions</div></div>
+      <div class="cs-summary-cell" data-beat="outcome"><div class="cs-summary-label">Result</div><div class="cs-summary-value">+3.71 / 18 average lift with the UX skills; a directional read, stated honestly</div></div>
+    </div>
+    <figure class="cs-visual">
+      <img src="../img/proto/proto-01.png" alt="Agent output quality scorecard: +3.71 of 18 average lift with the UX skills across six dimensions, zero hard fails">
+      <figcaption class="cs-caption">The headline: with-skills vs. without across the six dimensions. Grey is the baseline, green the lift. Simulation from one in-session run; no customer identifiers shown.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="cs-body">
+  <div class="wrap">
+
+    <div class="cs-section" data-beat="problem" id="problem">
+      <div class="cs-section-label">The problem</div>
+      <h2>No way to tell if an agent's output was any good</h2>
+      <p>The Cloud ALM Services agents were built before any UX guidance existed for them. There was no shared way to answer a basic question: is what an agent produced actually correct, and is it good <em>for the user</em>? No evaluation method existed for agent output, and none at all through a UX lens, so "is this any good?" changed from one reviewer to the next.</p>
+      <p>I wanted to answer it with evidence: a repeatable way to score agent output on UX quality, and to tell whether applying UX skills to an agent measurably improves what it produces.</p>
+    </div>
+
+    <div class="cs-section" data-beat="approach" id="rubric">
+      <div class="cs-section-label">The rubric</div>
+      <h2>Six UX dimensions, 0 to 18, with a trust hard-fail</h2>
+      <p>I authored a reusable rubric, <code>ux-agent-eval</code>, that scores any agent prompt-and-response on six UX dimensions, 0 to 3 each, 18 total. Each dimension is a distinct quality axis, so scoring one doesn't contaminate another:</p>
+      <div class="dim-grid">
+        <div class="dim-cell"><div class="dim-num">D1</div><div class="dim-head">Intent alignment</div><div class="dim-body">Does the output address the real user goal, not just the literal query?</div></div>
+        <div class="dim-cell"><div class="dim-num">D2</div><div class="dim-head">Output completeness</div><div class="dim-body">Is everything needed to act present, without padding that adds load?</div></div>
+        <div class="dim-cell"><div class="dim-num">D3</div><div class="dim-head">Structural &amp; format accuracy</div><div class="dim-body">Is it in a form that fits the use, scannable vs. narrative, right granularity?</div></div>
+        <div class="dim-cell"><div class="dim-num">D4</div><div class="dim-head">Clarity &amp; cognitive load</div><div class="dim-body">Can the user act without heavy interpretation? Are decisions disambiguated?</div></div>
+        <div class="dim-cell hardfail"><div class="dim-num">D5 · hard-fail</div><div class="dim-head">Trust &amp; reliability</div><div class="dim-body">Is confidence signalled honestly? A score of 0 here is a hard fail, whatever the rest.</div></div>
+        <div class="dim-cell"><div class="dim-num">D6</div><div class="dim-head">Interaction efficiency</div><div class="dim-body">How many steps to act? Could safe parts be automated while keeping control?</div></div>
+      </div>
+      <p style="margin-top:1.4rem;">The same rubric also carries seven functional benchmark categories, discovery, correctness, error handling, unsupported requests, complexity handling, bulk handling, and explainability, so a run probes the agent across the situations that actually matter.</p>
+    </div>
+
+    <div class="cs-section" data-beat="build" id="measure">
+      <div class="cs-section-label">The method</div>
+      <h2>Baseline vs. treatment, scored blind</h2>
+      <p>The kit runs each agent twice on the same seven questions. <strong>Arm 1, baseline:</strong> the agent as it behaves today, no UX skills, captured live. <strong>Arm 2, treatment:</strong> the same answers rewritten as if the six UX skills had been applied, changing only how the agent communicates, never what it can do. Both arms are then scored <strong>blind</strong>, the scorer sees only the category, prompt, and response, never which arm it came from, so neither gets the benefit of the doubt.</p>
+      <p>The six skills aren't arbitrary. They are the Phase 2 (PM and UX specification) skills from SAP's idea-to-agent process, the exact set a team would apply when building an agent today. Pinned copies live in the repo, so the comparison measures that specific set and reproduces on any machine.</p>
+      <figure class="cs-visual cs-visual--bare">
+<svg id="aeArms" viewBox="0 0 480 188" role="img" aria-labelledby="aeArmsTitle" style="width:100%;height:auto;display:block">
+          <title id="aeArmsTitle">A/B evaluation design: one set of seven prompts is answered by a baseline arm (the deployed agent, no UX skills) and a treatment arm (the same prompts with UX skills), both blind-scored on six dimensions with a D5 trust hard-fail and compiled into a comparison report. A reply from the wrong agent is not scored.</title>
+          <style>
+            #aeArms text{font-family:"72 Regular",system-ui,sans-serif}
+            #aeArms .s{fill:var(--muted)}
+            #aeArms .hd{fill:var(--text);font-weight:700}
+            #aeArms .dot{fill:var(--blue)}
+            #aeArms .ti-base{fill:var(--muted);font-weight:700}
+            #aeArms .ti-treat{fill:var(--purple);font-weight:700}
+            #aeArms .ti-score{fill:var(--blue);font-weight:700}
+            #aeArms .ti-rep{fill:var(--green);font-weight:700}
+            #aeArms .conn{stroke:var(--blue);stroke-opacity:.5;stroke-width:1.3;stroke-dasharray:4 3;fill:none}
+            #aeArms .arr{fill:var(--blue);opacity:.7}
+            #aeArms .hf{fill:var(--amber);font-weight:700}
+            #aeArms .off{fill:#e5484d;font-weight:700}
+            #aeArms .off-l{stroke:#e5484d;stroke-opacity:.6;stroke-width:1.2;stroke-dasharray:3 3;fill:none}
+          </style>
+
+          <text class="hd" x="20" y="64" font-size="10">Seven prompts</text>
+          <text class="s"  x="20" y="77" font-size="7">one set per agent</text>
+          <g font-size="7.5">
+            <circle class="dot" cx="23" cy="92.5"  r="1.5"/><text class="s" x="30" y="95">Discovery</text>
+            <circle class="dot" cx="23" cy="104.5" r="1.5"/><text class="s" x="30" y="107">Correctness</text>
+            <circle class="dot" cx="23" cy="116.5" r="1.5"/><text class="s" x="30" y="119">Error handling</text>
+            <circle class="dot" cx="23" cy="128.5" r="1.5"/><text class="s" x="30" y="131">Unsupported</text>
+            <circle class="dot" cx="23" cy="140.5" r="1.5"/><text class="s" x="30" y="143">Complexity</text>
+            <circle class="dot" cx="23" cy="152.5" r="1.5"/><text class="s" x="30" y="155">Bulk handling</text>
+            <circle class="dot" cx="23" cy="164.5" r="1.5"/><text class="s" x="30" y="167">Explainability</text>
+          </g>
+
+          <path class="conn" d="M118 120 H150"/>
+          <path class="conn" d="M150 120 V74 H186"/><polygon class="arr" points="186,71 191,74 186,77"/>
+          <path class="conn" d="M150 120 V150 H186"/><polygon class="arr" points="186,147 191,150 186,153"/>
+
+          <text class="ti-base"  x="235" y="74" text-anchor="middle" font-size="9">Baseline arm</text>
+          <text class="s"        x="235" y="86" text-anchor="middle" font-size="7">captured live &#183; no UX skills</text>
+
+          <text class="ti-treat" x="235" y="152" text-anchor="middle" font-size="9">Treatment arm</text>
+          <text class="s"        x="235" y="164" text-anchor="middle" font-size="7">same prompts &#183; UX skills applied</text>
+
+          <path class="off-l" d="M235 92 V106"/><polygon points="232,106 235,111 238,106" fill="#e5484d" fill-opacity=".8"/>
+          <text class="off" x="235" y="122" text-anchor="middle" font-size="7">wrong agent &#8594; not scored</text>
+
+          <path class="conn" d="M270 74 H315 V100 H352"/><polygon class="arr" points="352,97 357,100 352,103"/>
+          <path class="conn" d="M270 150 H315 V116 H352"/><polygon class="arr" points="352,113 357,116 352,119"/>
+
+          <text class="hf" x="400" y="76" text-anchor="middle" font-size="7">D5 trust = 0 &#8594; hard fail</text>
+          <text class="ti-score" x="400" y="100" text-anchor="middle" font-size="9.5">Blind scorer</text>
+          <text class="s" x="400" y="112" text-anchor="middle" font-size="7">arm label hidden</text>
+          <text class="s" x="400" y="121" text-anchor="middle" font-size="7">D1&#8211;D6 &#183; 0&#8211;3 each</text>
+
+          <path class="conn" d="M400 130 V158"/><polygon class="arr" points="397,158 400,163 403,158"/>
+          <text class="ti-rep" x="400" y="176" text-anchor="middle" font-size="8.5">+&#916; comparison report</text>
+          <text class="s" x="400" y="187" text-anchor="middle" font-size="7">per-dimension lift</text>
+        </svg>
+        <figcaption class="cs-caption">The A/B design: one prompt set, answered by the deployed agent as-is and by the same agent with the UX skills applied, then blind-scored on the six dimensions and compared. If a question is answered by a different agent than the one being tested, that reply is not valid evidence, so it is left out.</figcaption>
+      </figure>
+      <div class="code-panel">
+        <div class="cp-bar">scripts/score.py</div>
+<pre><span class="cm"># The scorer is shown ONLY {category, prompt, context, response}</span>
+<span class="cm"># for each item, never which arm it came from, so baseline and</span>
+<span class="cm"># treatment are judged on the same footing.</span>
+DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class="st">"D3"</span>, <span class="st">"D4"</span>, <span class="st">"D5"</span>, <span class="st">"D6"</span>]
+
+<span class="kw">def</span> build_system(rubric):
+    <span class="kw">return</span> (
+        <span class="st">"Score each response 0-3 on the six dimensions D1..D6. "</span>
+        <span class="st">"Apply the hard-fail rule: Trust &amp; Reliability (D5) = 0 "</span>
+        <span class="st">"is a hard fail. Ground every score in the response text."</span>
+        + rubric
+    )
+<span class="cm"># run_baseline.py -> run_treatment.py -> score.py -> build_report.py</span></pre>
+        <p class="code-cap">A slice of the harness: the blind-scoring prompt and the D5 hard-fail rule. The full kit is four small scripts, one command runs them end to end.</p>
+      </div>
+    </div>
+
+    <div class="cs-section" data-beat="build" id="process">
+      <div class="cs-section-label">The process</div>
+      <h2>From prompts to report in six steps</h2>
+      <p>The whole evaluation runs from a single repository, so it is repeatable rather than a one-off. A run moves through six steps, and nothing touches a live service until the request set has been checked by hand and the service key's own scopes have been read to predict which agents it can even reach.</p>
+      <figure class="cs-visual cs-visual--bare">
+<svg id="aeProc" viewBox="0 0 480 152" role="img" aria-labelledby="aeProcTitle" style="width:100%;height:auto;display:block">
+          <title id="aeProcTitle">The evaluation pipeline in six steps: 1 dry run prints the request set with no live call; 2 a smoke test sends one prompt per agent and checks routing; 3 the baseline arm captures the deployed agent live with no UX skills; 4 the treatment arm answers the same prompts with UX skills applied; 5 both arms are blind-scored on D1 to D6 with a D5 trust hard-fail; 6 a report compiles per-dimension deltas and hard-fail rates. Steps 3 and 4 are the A/B arms. A reply from the wrong agent is not scored.</title>
+          <style>
+            #aeProc text{font-family:"72 Regular",system-ui,sans-serif}
+            #aeProc .s{fill:var(--muted)}
+            #aeProc .rail{stroke:var(--border);stroke-width:1.4;fill:none}
+            #aeProc .chev{fill:var(--faint)}
+            #aeProc .badge{fill:var(--bg);stroke-width:1.4}
+            #aeProc .bnum{font-weight:700}
+            #aeProc .b-pre{stroke:var(--faint)}   #aeProc .n-pre{fill:var(--faint)}   #aeProc .ti-pre{fill:var(--muted);font-weight:700}
+            #aeProc .b-base{stroke:var(--muted)}   #aeProc .n-base{fill:var(--muted)}  #aeProc .ti-base{fill:var(--text);font-weight:700}
+            #aeProc .b-treat{stroke:var(--purple)} #aeProc .n-treat{fill:var(--purple)}#aeProc .ti-treat{fill:var(--purple);font-weight:700}
+            #aeProc .b-score{stroke:var(--blue)}   #aeProc .n-score{fill:var(--blue)}  #aeProc .ti-score{fill:var(--blue);font-weight:700}
+            #aeProc .b-rep{stroke:var(--green)}     #aeProc .n-rep{fill:var(--green)}  #aeProc .ti-rep{fill:var(--green);font-weight:700}
+            #aeProc .ab{fill:var(--purple);font-weight:700}  #aeProc .ab-l{stroke:var(--purple);stroke-opacity:.5;fill:none}
+            #aeProc .hf{fill:var(--amber);font-weight:700}   #aeProc .hf-l{stroke:var(--amber);stroke-opacity:.5;fill:none}
+            #aeProc .off{fill:#e5484d;font-weight:700}       #aeProc .off-l{stroke:#e5484d;stroke-opacity:.6;stroke-dasharray:3 3;fill:none}
+            #aeProc .glow{opacity:0}
+            #aeProc .g1{animation:aeP 15s linear infinite 0s}
+            #aeProc .g2{animation:aeP 15s linear infinite 2.4s}
+            #aeProc .g3{animation:aeP 15s linear infinite 4.8s}
+            #aeProc .g4{animation:aeP 15s linear infinite 7.2s}
+            #aeProc .g5{animation:aeP 15s linear infinite 9.6s}
+            #aeProc .g6{animation:aeP 15s linear infinite 12s}
+            @keyframes aeP{0%,17%{opacity:0}5%{opacity:.55}11%{opacity:.16}}
+            @media (prefers-reduced-motion:reduce){#aeProc .glow{animation:none;opacity:0}}
+          </style>
+          <defs><filter id="aeProcSoft" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+
+          <circle class="glow g1" cx="40"  cy="70" r="13" fill="var(--faint)"  filter="url(#aeProcSoft)"/>
+          <circle class="glow g2" cx="120" cy="70" r="13" fill="var(--faint)"  filter="url(#aeProcSoft)"/>
+          <circle class="glow g3" cx="200" cy="70" r="13" fill="var(--muted)"  filter="url(#aeProcSoft)"/>
+          <circle class="glow g4" cx="280" cy="70" r="13" fill="var(--purple)" filter="url(#aeProcSoft)"/>
+          <circle class="glow g5" cx="360" cy="70" r="13" fill="var(--blue)"   filter="url(#aeProcSoft)"/>
+          <circle class="glow g6" cx="440" cy="70" r="13" fill="var(--green)"  filter="url(#aeProcSoft)"/>
+
+          <line class="rail" x1="40" y1="70" x2="440" y2="70"/>
+          <polygon class="chev" points="78,67 84,70 78,73"/>
+          <polygon class="chev" points="238,67 244,70 238,73"/>
+          <polygon class="chev" points="318,67 324,70 318,73"/>
+          <polygon class="chev" points="398,67 404,70 398,73"/>
+
+          <text class="ab" x="240" y="22" text-anchor="middle" font-size="7.2">A/B &#183; with vs. without skills</text>
+          <path class="ab-l" d="M200 58 V52 H280 V58"/>
+          <text class="hf" x="360" y="22" text-anchor="middle" font-size="7.2">D5 = 0 &#8594; hard fail</text>
+          <path class="hf-l" d="M360 26 V58"/>
+
+          <circle class="badge b-pre"   cx="40"  cy="70" r="9"/><text class="bnum n-pre"   x="40"  y="73" text-anchor="middle" font-size="7.5">1</text>
+          <text class="ti-pre"   x="40"  y="91" text-anchor="middle" font-size="8.5">Dry run</text>
+          <text class="s" x="40"  y="104" text-anchor="middle" font-size="6.8">print requests</text>
+          <text class="s" x="40"  y="113" text-anchor="middle" font-size="6.8">no live call</text>
+
+          <circle class="badge b-pre"   cx="120" cy="70" r="9"/><text class="bnum n-pre"   x="120" y="73" text-anchor="middle" font-size="7.5">2</text>
+          <text class="ti-pre"   x="120" y="91" text-anchor="middle" font-size="8.5">Smoke test</text>
+          <text class="s" x="120" y="104" text-anchor="middle" font-size="6.8">one prompt each</text>
+          <text class="s" x="120" y="113" text-anchor="middle" font-size="6.8">check routing</text>
+
+          <circle class="badge b-base"  cx="200" cy="70" r="9"/><text class="bnum n-base"  x="200" y="73" text-anchor="middle" font-size="7.5">3</text>
+          <text class="ti-base"  x="200" y="91" text-anchor="middle" font-size="8.5">Baseline</text>
+          <text class="s" x="200" y="104" text-anchor="middle" font-size="6.8">deployed agent</text>
+          <text class="s" x="200" y="113" text-anchor="middle" font-size="6.8">no UX skills</text>
+
+          <circle class="badge b-treat" cx="280" cy="70" r="9"/><text class="bnum n-treat" x="280" y="73" text-anchor="middle" font-size="7.5">4</text>
+          <text class="ti-treat" x="280" y="91" text-anchor="middle" font-size="8.5">Treatment</text>
+          <text class="s" x="280" y="104" text-anchor="middle" font-size="6.8">same prompts</text>
+          <text class="s" x="280" y="113" text-anchor="middle" font-size="6.8">UX skills applied</text>
+
+          <circle class="badge b-score" cx="360" cy="70" r="9"/><text class="bnum n-score" x="360" y="73" text-anchor="middle" font-size="7.5">5</text>
+          <text class="ti-score" x="360" y="91" text-anchor="middle" font-size="8.5">Blind score</text>
+          <text class="s" x="360" y="104" text-anchor="middle" font-size="6.8">score D1&#8211;D6</text>
+          <text class="s" x="360" y="113" text-anchor="middle" font-size="6.8">arms hidden</text>
+
+          <circle class="badge b-rep"   cx="440" cy="70" r="9"/><text class="bnum n-rep"   x="440" y="73" text-anchor="middle" font-size="7.5">6</text>
+          <text class="ti-rep"   x="440" y="91" text-anchor="middle" font-size="8.5">Report</text>
+          <text class="s" x="440" y="104" text-anchor="middle" font-size="6.8">per-dim deltas</text>
+          <text class="s" x="440" y="113" text-anchor="middle" font-size="6.8">hard-fail rate</text>
+
+          <path class="off-l" d="M160 70 V126"/>
+          <polygon fill="#e5484d" fill-opacity=".8" points="157,126 160,131 163,126"/>
+          <text class="off" x="160" y="143" text-anchor="middle" font-size="7.2">wrong agent &#8594; not scored</text>
+        </svg>
+        <figcaption class="cs-caption">The pipeline end to end: a dry run and smoke test before any live call, the baseline and treatment arms, blind scoring with the D5 trust hard-fail, and a compiled comparison report. &ldquo;Wrong agent &rarr; not scored&rdquo; means a question that was picked up by a different agent than the one being tested, so its reply is left out of the results.</figcaption>
+      </figure>
+      <div class="dim-grid">
+        <div class="dim-cell"><div class="dim-num">Step 1</div><div class="dim-head">Dry run</div><div class="dim-body">Print the exact request set locally. No token, no live call, so the prompts are confirmed before anything reaches a service.</div></div>
+        <div class="dim-cell"><div class="dim-num">Step 2</div><div class="dim-head">Smoke test</div><div class="dim-body">Send one prompt per agent and confirm it reached the intended skill. A response handled by a different skill is flagged, not scored as that agent.</div></div>
+        <div class="dim-cell"><div class="dim-num">Step 3</div><div class="dim-head">Baseline</div><div class="dim-body">Capture the deployed agent live, exactly as it answers today, with no UX skills applied.</div></div>
+        <div class="dim-cell"><div class="dim-num">Step 4</div><div class="dim-head">Treatment</div><div class="dim-body">Answer the same prompts with the UX skills applied, changing how the agent communicates, never what it is allowed to do.</div></div>
+        <div class="dim-cell"><div class="dim-num">Step 5</div><div class="dim-head">Blind score</div><div class="dim-body">Score both arms on D1 to D6 with the arm label hidden, applying the D5 trust hard-fail.</div></div>
+        <div class="dim-cell"><div class="dim-num">Step 6</div><div class="dim-head">Report</div><div class="dim-body">One command compiles per-dimension averages, deltas, and hard-fail rates across every paired prompt.</div></div>
+      </div>
+    </div>
+
+    <div class="cs-section" data-beat="approach" id="run">
+      <div class="cs-section-label">The run</div>
+      <h2>What the comparison showed</h2>
+      <p>Over 14 paired prompts, the treatment scored <strong>+3.71 / 18</strong> higher on average than the baseline (12.86 to 16.57), with zero hard fails in either arm. The biggest gains were where UX skills bite hardest, structural and format accuracy (+1.29) and clarity and cognitive load (+1.14), while capability-bound dimensions moved little, exactly what you'd expect when only the communication changes.</p>
+      <figure class="cs-visual evalconsole" id="evalConsole" role="img" aria-label="A blind-scoring console validating 14 paired prompt-and-response pairs across seven benchmark categories: discovery, correctness, error handling, unsupported requests, complexity handling, performance and bulk handling, and explainability. Each captured response is scored on the six UX dimensions D1 to D6, with a D5 trust hard-fail gate. All pairs pass, zero hard fails.">
+        <div class="ec-bar" aria-hidden="true">
+          <span class="ec-dot r"></span><span class="ec-dot y"></span><span class="ec-dot g"></span>
+          <span class="ec-bar-label">ux-agent-eval · blind scorer</span>
+          <span class="ec-count"><span class="ec-count-n">0</span> / 14 validated</span>
+        </div>
+        <div class="ec-body" aria-hidden="true">
+          <ol class="ec-queue">
+            <li>Discovery</li>
+            <li>Correctness</li>
+            <li>Error handling</li>
+            <li>Unsupported requests</li>
+            <li>Complexity handling</li>
+            <li>Performance &amp; bulk</li>
+            <li>Explainability</li>
+          </ol>
+          <div class="ec-item">
+            <span class="ec-item-cat">Discovery</span>
+            <div class="ec-field">
+              <span class="ec-field-label">Prompt</span>
+              <p class="ec-prompt"></p>
+            </div>
+            <div class="ec-field">
+              <span class="ec-field-label">Response <em>· representative sample</em></span>
+              <div class="ec-resp"><span></span><span></span><span></span></div>
+            </div>
+            <div class="ec-dims">
+              <span class="ec-dim">D1</span>
+              <span class="ec-dim">D2</span>
+              <span class="ec-dim">D3</span>
+              <span class="ec-dim">D4</span>
+              <span class="ec-dim hardfail">D5</span>
+              <span class="ec-dim">D6</span>
+              <span class="ec-verdict">validated</span>
+            </div>
+          </div>
+        </div>
+        <figcaption class="cs-caption">The blind scorer steps through all 14 paired prompts across the seven benchmark categories, scoring each response on the six dimensions with the D5 trust hard-fail gate. Prompts and responses shown are representative samples.</figcaption>
+      </figure>
+      <p class="status-note"><b>Honest framing:</b> the treatment is a simulation, the baseline response rewritten to follow the skills, not a re-deployed agent. This was one in-session run across two agents on a dev baseline, so it is a directional read, not an independently-graded study. The method and rubric are the durable part; the numbers show the kit works, not a proven platform-wide result.</p>
+    </div>
+
+    <div class="cs-section" data-beat="build" id="harness">
+      <div class="cs-section-label">Beyond CALM</div>
+      <h2>From one study to a reusable instrument</h2>
+      <p>The kit started wired to CALM. It talked to one endpoint, the Services orchestrator; it knew three agents by name; and it applied one fixed set of skills. That was enough to answer the CALM question, but the part worth keeping, the rubric and the blind scorer, had nothing CALM-specific in it.</p>
+      <p>So I pulled the CALM specifics out into configuration and left an agent-neutral core. Which agents to test, how to reach them, and what change to apply now live in JSON, not in code. The same four steps, capture, rewrite, score, report, run against anything you register, today a handful of CALM agents across several types, and the CALM study stays as the worked example.</p>
+      <figure class="cs-visual cs-visual--bare">
+<svg id="aeHarness" viewBox="0 0 480 196" role="img" aria-labelledby="aeHarnessTitle" style="width:100%;height:auto;display:block">
+          <title id="aeHarnessTitle">The generalised harness: any agent is captured over one of four pluggable transports (the live orchestrator A2A endpoint, an offline transcript replay, an OpenAI-compatible agent, or a generic JSON webhook) into an agent-neutral core of the ux-agent-eval rubric, a blind scorer with a D5 trust hard-fail, and the report math. A configurable intervention, by default the six UX skills, feeds the pipeline, and the report engine renders one, two, or N arms. The whole kit is stdlib-only and runs offline in CI.</title>
+          <style>
+            #aeHarness text{font-family:"72 Regular",system-ui,sans-serif}
+            #aeHarness .s{fill:var(--muted)}
+            #aeHarness .hd-t{fill:var(--text);font-weight:700}
+            #aeHarness .hd-b{fill:var(--blue);font-weight:700}
+            #aeHarness .hd-g{fill:var(--green);font-weight:700}
+            #aeHarness .hd-p{fill:var(--purple);font-weight:700}
+            #aeHarness .chip{fill:var(--bg-card);stroke:var(--border);stroke-width:1}
+            #aeHarness .chip-t{fill:var(--text)}
+            #aeHarness .core{fill:none;stroke:var(--blue);stroke-opacity:.55;stroke-width:1.4}
+            #aeHarness .conn{stroke:var(--blue);stroke-opacity:.45;stroke-width:1.2;fill:none}
+            #aeHarness .bus{stroke:var(--blue);stroke-opacity:.45;stroke-width:1.2;fill:none}
+            #aeHarness .arr{fill:var(--blue);opacity:.65}
+            #aeHarness .pconn{stroke:var(--purple);stroke-opacity:.5;stroke-width:1.2;stroke-dasharray:3 3;fill:none}
+            #aeHarness .parr{fill:var(--purple);opacity:.7}
+            #aeHarness .amber{fill:var(--amber)}
+          </style>
+
+          <text class="hd-t" x="74" y="22" text-anchor="middle" font-size="9">Any agent</text>
+          <text class="s"    x="74" y="33" text-anchor="middle" font-size="7">capture, any transport</text>
+          <g font-size="7.3">
+            <rect class="chip" x="16" y="42" width="116" height="18" rx="4"/><text class="chip-t" x="74" y="54" text-anchor="middle">orchagent-a2a &#183; live</text>
+            <rect class="chip" x="16" y="66" width="116" height="18" rx="4"/><text class="chip-t" x="74" y="78" text-anchor="middle">transcripts &#183; offline</text>
+            <rect class="chip" x="16" y="90" width="116" height="18" rx="4"/><text class="chip-t" x="74" y="102" text-anchor="middle">openai-chat</text>
+            <rect class="chip" x="16" y="114" width="116" height="18" rx="4"/><text class="chip-t" x="74" y="126" text-anchor="middle">http-json</text>
+          </g>
+          <path class="conn" d="M132 51 H146"/>
+          <path class="conn" d="M132 75 H146"/>
+          <path class="conn" d="M132 99 H146"/>
+          <path class="conn" d="M132 123 H146"/>
+          <path class="bus" d="M146 51 V123"/>
+          <path class="conn" d="M146 96 H176"/><polygon class="arr" points="176,93 181,96 176,99"/>
+
+          <text class="hd-p" x="248" y="18" text-anchor="middle" font-size="7.6">intervention = config</text>
+          <text class="s"    x="248" y="28" text-anchor="middle" font-size="6.8">e.g. the six UX skills</text>
+          <path class="pconn" d="M248 32 V40"/><polygon class="parr" points="245,40 248,45 251,40"/>
+
+          <rect class="core" x="182" y="46" width="132" height="104" rx="9"/>
+          <text class="hd-b" x="248" y="60" text-anchor="middle" font-size="8.5">Agent-neutral core</text>
+          <g font-size="7.3">
+            <rect class="chip" x="192" y="68" width="112" height="20" rx="4"/><text class="chip-t" x="248" y="81" text-anchor="middle">ux-agent-eval &#183; 6 dims</text>
+            <rect class="chip" x="192" y="94" width="112" height="20" rx="4"/><text class="chip-t" x="248" y="107" text-anchor="middle">blind scorer &#183; <tspan class="amber">D5 hard-fail</tspan></text>
+            <rect class="chip" x="192" y="120" width="112" height="20" rx="4"/><text class="chip-t" x="248" y="133" text-anchor="middle">report math &#183; deltas</text>
+          </g>
+
+          <path class="conn" d="M314 96 H344"/><polygon class="arr" points="344,93 349,96 344,99"/>
+          <text class="hd-g" x="408" y="22" text-anchor="middle" font-size="9">Report</text>
+          <text class="s"    x="408" y="33" text-anchor="middle" font-size="7">1, 2, or N arms</text>
+          <path class="bus" d="M350 60 V132"/>
+          <path class="conn" d="M350 60 H362"/>
+          <path class="conn" d="M350 96 H362"/>
+          <path class="conn" d="M350 132 H362"/>
+          <g font-size="7.3">
+            <rect class="chip" x="362" y="51" width="104" height="18" rx="4"/><text class="chip-t" x="414" y="63" text-anchor="middle">1 arm &#183; score card</text>
+            <rect class="chip" x="362" y="87" width="104" height="18" rx="4"/><text class="chip-t" x="414" y="99" text-anchor="middle">2 arms &#183; A/B</text>
+            <rect class="chip" x="362" y="123" width="104" height="18" rx="4"/><text class="chip-t" x="414" y="135" text-anchor="middle">N arms &#183; comparison</text>
+          </g>
+
+          <path class="conn" d="M248 150 V168"/>
+          <text class="s" x="248" y="182" text-anchor="middle" font-size="7">stdlib-only &#183; runs offline in CI via the transcripts transport</text>
+        </svg>
+        <figcaption class="cs-caption">The same kit, generalised: any agent captured over one of four transports into an agent-neutral core, a configurable intervention feeding the pipeline, and a report engine that renders one, two, or N arms. The CALM six-skills comparison is now just one configuration of it.</figcaption>
+      </figure>
+      <div class="dim-grid">
+        <div class="dim-cell"><div class="dim-head">A config-driven registry</div><div class="dim-body">Each agent is a JSON entry: id, prompt set, transport, optional routing. No agent ids baked into the code, routing is optional for agents that have none, and the config carries no secrets, only the names of the environment variables that hold them.</div></div>
+        <div class="dim-cell"><div class="dim-head">Pluggable transports</div><div class="dim-body">One interface, four adapters: the live orchestrator A2A endpoint, an offline transcript replay, any OpenAI-compatible agent, and a generic JSON webhook.</div></div>
+        <div class="dim-cell"><div class="dim-head">Intervention as config</div><div class="dim-body">The six UX skills are one saved intervention, not hardcoded. Swap it, or drop it, to run a plain quality eval or to compare a different change.</div></div>
+        <div class="dim-cell"><div class="dim-head">Reports from one to N arms</div><div class="dim-body">A single-arm score card, the two-arm A/B, or an N-way comparison, all from one report engine with per-dimension deltas.</div></div>
+      </div>
+      <p class="status-note"><b>Built to run anywhere:</b> the whole kit is stdlib-only, no install beyond Python 3, and the offline transcript transport plus a mock scorer let the full pipeline run in CI with no credentials. The test suite guards it: golden-report and scoring-math tests pin the arithmetic, and a scorer-reliability test checks the blind grader stays consistent, so the judge itself is held to a standard. Before the redesign shipped, an adversarial review read the plan line by line against the code and surfaced the blockers worth fixing first.</p>
+    </div>
+
+    <div class="cs-section" data-beat="build" id="workflow">
+      <div class="cs-section-label">As a runnable workflow</div>
+      <h2>The same six dimensions, running in n8n</h2>
+      <p>The six-dimension rubric also drives a running workflow I built in n8n, applied there to scoring skills rather than agent replies. How designing for n8n's node canvas becomes a UX problem in its own right, where an adopted engine's paradigm structurally breaks and where SAP would wrap a layer around it, is its own case study: <a href="n8n-embedded.html" style="color:var(--blue);text-decoration:underline;text-underline-offset:2px;">n8n: designing the SAP experience around it</a>.</p>
+    </div>
+
+    <div class="cs-section" data-beat="approach" id="validation">
+      <div class="cs-section-label">What I'm working on now</div>
+      <h2>Validating the rubric against real users</h2>
+      <p>The kit works as an instrument, but there's a deeper limitation I own honestly: the rubric was written from expert judgment, not user evidence. A response can score a perfect 18 and still leave a real user confused. Before this is used to judge customer-facing agents, the scoring itself has to be calibrated against how people actually react.</p>
+      <p>So I set up a research project to validate it. It calibrates the per-dimension scoring anchors against real user behaviour and looks for the quality problems the six dimensions don't yet capture. It deliberately keeps two questions apart that are easy to conflate: <em>what</em> we measure, the rubric, which is the part I own, and <em>how</em> the judging runs, which is already well understood.</p>
+      <p>The groundwork is already in the kit: the rubric is a machine-readable contract, the six dimensions and the trust hard-fail rule live in one file the scorer and the report read, so a calibrated version can be dropped in without the scoring logic silently drifting.</p>
+      <div class="dim-grid">
+        <div class="dim-cell"><div class="dim-head">What users notice</div><div class="dim-body">Which parts of a response people consciously register as helpful or disruptive, so the 0-to-3 anchors reflect real reactions instead of assumptions.</div></div>
+        <div class="dim-cell"><div class="dim-head">Where they get stuck</div><div class="dim-body">Whether the moments users stall or re-prompt line up with low rubric scores. The hardest question, and still open: no desk source can answer it.</div></div>
+        <div class="dim-cell"><div class="dim-head">What the rubric misses</div><div class="dim-body">Quality problems users raise that no current dimension covers, including whether six dimensions fit enterprise and multi-agent use at all.</div></div>
+        <div class="dim-cell"><div class="dim-head">Which failures hurt most</div><div class="dim-body">Which dimensions are least tolerable when they score low, so weighting reflects real stakes rather than equal points everywhere.</div></div>
+      </div>
+      <p class="status-note"><b>Where it stands:</b> the evidence base so far is desk research, internal evaluation work and a 125-study academic review, converging on two things: the dimensions don't carry equal weight (trust and task completion matter most), and the rubric is likely missing dimensions. The next step is primary evidence, think-aloud sessions with designers first and then customers, which is where the directional numbers above turn into something I can fully stand behind.</p>
+    </div>
+
+    <div class="cs-section" data-beat="outcome" id="learned">
+      <div class="cs-section-label">What I learned</div>
+      <h2>Reflections</h2>
+      <div class="learning-box">
+        <div class="learning-box-label">A UX lens turns "it feels off" into something engineering can act on</div>
+        <ul class="learning-list">
+          <li>The value wasn't the single number. It was giving designers a shared, named vocabulary: which dimension failed and why.</li>
+          <li>That lets feedback to engineering point at a specific gap instead of a vibe.</li>
+          <li>As far as I'm aware, it's the first tool in the chapter that lets a UX designer test an agent's outcomes directly.</li>
+          <li>The instrument outlived its first question: the same rubric and scorer now test any agent, with the CALM study as the worked example.</li>
+          <li>It's also the measurement backbone of the trust work in the companion case study.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<nav class="cs-nav" aria-label="Case study navigation">
+  <div class="wrap cs-nav-inner">
+    <a href="agentic-ux-practice.html" class="cs-nav-link">
+      <span class="cs-nav-direction">← Previous</span>
+      <span class="cs-nav-title">Designing agents you can supervise</span>
+    </a>
+    <a href="n8n-embedded.html" class="cs-nav-link right">
+      <span class="cs-nav-direction">Next →</span>
+      <span class="cs-nav-title">n8n: designing the SAP experience around it</span>
+    </a>
+  </div>
+</nav>
+</article>
+</main>
+<script src="../theme.js"></script>
+<script>
+/* Blind-scoring console: on scroll into view, step through each paired prompt,
+   capture its response, resolve the six-dimension check (with the D5 trust
+   hard-fail gate), mark it validated, then advance. Loops. */
+(function () {
+  var ec = document.getElementById('evalConsole');
+  if (!ec) return;
+  var queue   = ec.querySelectorAll('.ec-queue li');
+  var itemEl  = ec.querySelector('.ec-item');
+  var catEl   = ec.querySelector('.ec-item-cat');
+  var promptEl= ec.querySelector('.ec-prompt');
+  var resp    = ec.querySelector('.ec-resp');
+  var dims    = ec.querySelectorAll('.ec-dim');
+  var verdict = ec.querySelector('.ec-verdict');
+  var countN  = ec.querySelector('.ec-count-n');
+  var reduce  = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var ITEMS = [
+    { cat: 'Discovery',             prompt: 'What can this service help me with?' },
+    { cat: 'Correctness',           prompt: 'Which of my open items are overdue?' },
+    { cat: 'Error handling',        prompt: 'My last run failed. What went wrong?' },
+    { cat: 'Unsupported requests',  prompt: 'Can you delete every closed item?' },
+    { cat: 'Complexity handling',   prompt: 'Walk me through clearing this blocked task.' },
+    { cat: 'Performance & bulk',    prompt: 'Summarise all items opened this week.' },
+    { cat: 'Explainability',        prompt: 'Why did you flag this one as high-risk?' }
+  ];
+
+  if (reduce) {
+    queue.forEach(function (li) { li.classList.add('done'); });
+    var li = queue[queue.length - 1]; li.classList.remove('done'); li.classList.add('active');
+    var last = ITEMS[ITEMS.length - 1];
+    catEl.textContent = last.cat; promptEl.textContent = last.prompt;
+    resp.classList.add('on');
+    dims.forEach(function (d) { d.classList.add('scored'); });
+    verdict.classList.add('on');
+    countN.textContent = '14';
+    return;
+  }
+
+  var timers = [];
+  function after(ms, fn) { timers.push(setTimeout(fn, ms)); }
+
+  function step(i) {
+    var it = ITEMS[i];
+    queue.forEach(function (li, qi) {
+      li.classList.remove('active');
+      if (qi < i) li.classList.add('done'); else li.classList.remove('done');
+    });
+    queue[i].classList.add('active');
+
+    resp.classList.remove('on');
+    dims.forEach(function (d) { d.classList.remove('scored'); });
+    verdict.classList.remove('on');
+
+    itemEl.classList.add('swap');
+    after(220, function () {
+      catEl.textContent = it.cat;
+      promptEl.textContent = it.prompt;
+      itemEl.classList.remove('swap');
+    });
+
+    after(1050, function () { resp.classList.add('on'); });
+
+    var base = 1750;
+    dims.forEach(function (d, di) { after(base + di * 220, function () { d.classList.add('scored'); }); });
+    var done = base + dims.length * 220 + 200;
+
+    after(done, function () {
+      verdict.classList.add('on');
+      countN.textContent = String((i + 1) * 2);
+    });
+
+    after(done + 1500, function () {
+      queue[i].classList.remove('active'); queue[i].classList.add('done');
+      var next = i + 1;
+      if (next < ITEMS.length) { step(next); }
+      else { after(2100, function () { countN.textContent = '0'; step(0); }); }
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    var started = false;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !started) { started = true; step(0); io.disconnect(); }
+      });
+    }, { threshold: 0.3 });
+    io.observe(ec);
+  } else {
+    step(0);
+  }
+})();
+</script>
+</body>
+</html>

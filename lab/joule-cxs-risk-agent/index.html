@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Joule · Cloud ALM assistant (mock)</title>
+<style>
+  /* ---- 72 font (optional, system-ui fallback) ---- */
+  @font-face {
+    font-family: "72";
+    src: url("../../fonts/72-Regular-full.woff") format("woff");
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "72";
+    src: url("../../fonts/72-Bold-full.woff") format("woff");
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "72";
+    src: url("../../fonts/72-Black-full.woff") format("woff");
+    font-weight: 900; font-style: normal; font-display: swap;
+  }
+
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --inset: #21262d;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --blue: #58a6ff;
+    --purple: #bc8cff;
+    --green: #3fb950;
+    --amber: #e3b341;
+    --radius: 14px;
+    --radius-sm: 9px;
+    --font: "72", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: transparent;
+    color: #223548;
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px 20px;
+    gap: 16px;
+    background: transparent;
+  }
+
+  /* ---- Panel ---- */
+  .panel {
+    width: 500px;
+    max-width: 92vw;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 18px 50px rgba(1, 4, 9, 0.6), 0 2px 8px rgba(1, 4, 9, 0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ---- Header ---- */
+  .panel-head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  }
+  .mark {
+    width: 30px; height: 30px;
+    border-radius: 9px;
+    flex: 0 0 auto;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    position: relative;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.08) inset, 0 2px 10px rgba(124, 92, 255, 0.4);
+  }
+  .mark::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.95), rgba(255,255,255,0.15) 60%, transparent 70%);
+  }
+  .head-text { display: flex; flex-direction: column; line-height: 1.2; }
+  .head-title { font-weight: 700; font-size: 14px; letter-spacing: 0.1px; }
+  .head-sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+  .head-spacer { flex: 1; }
+  .replay {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--inset);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease, transform .05s ease;
+  }
+  .replay:hover { border-color: var(--blue); }
+  .replay:active { transform: translateY(1px); }
+  .replay:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  /* ---- Thread ---- */
+  .thread {
+    padding: 18px 16px 8px;
+    height: 520px;
+    max-height: 62vh;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .thread::-webkit-scrollbar { width: 9px; }
+  .thread::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+  .thread::-webkit-scrollbar-track { background: transparent; }
+
+  /* ---- Message rows ---- */
+  .row { display: flex; gap: 9px; align-items: flex-end; }
+  .row.user { justify-content: flex-end; }
+  .row.joule { justify-content: flex-start; }
+
+  .avatar {
+    width: 24px; height: 24px; border-radius: 50%;
+    flex: 0 0 auto;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.08) inset;
+    margin-bottom: 2px;
+  }
+
+  .bubble {
+    max-width: 85%;
+    border-radius: var(--radius-sm);
+    padding: 10px 13px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    border: 1px solid var(--border);
+  }
+  .row.user .bubble {
+    background: var(--inset);
+    border-color: #3a4150;
+    border-bottom-right-radius: 3px;
+  }
+  .row.joule .bubble {
+    background: #1b2230;
+    border-bottom-left-radius: 3px;
+    max-width: 100%;
+  }
+
+  .bubble p { margin: 0 0 8px; }
+  .bubble p:last-child { margin-bottom: 0; }
+  .bubble strong { font-weight: 700; color: var(--text); }
+  .bubble ul { margin: 2px 0 10px; padding-left: 18px; }
+  .bubble ul:last-child { margin-bottom: 0; }
+  .bubble li { margin: 0 0 5px; }
+  .bubble li:last-child { margin-bottom: 0; }
+
+  /* ---- Sources ---- */
+  .sources {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: 11px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  .src-label {
+    width: 100%;
+    font-size: 10.5px;
+    letter-spacing: 0.4px;
+    color: var(--muted);
+    margin-bottom: 1px;
+  }
+  .src {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--inset);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 10px 4px 8px;
+  }
+  .src .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--blue);
+    flex: 0 0 auto;
+  }
+
+  /* ---- Uncertainty hedge ---- */
+  .uncertainty {
+    display: flex; gap: 8px; align-items: flex-start;
+    margin-top: 11px;
+    padding: 9px 11px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #f0d492;
+    background: rgba(227, 179, 65, 0.09);
+    border: 1px solid rgba(227, 179, 65, 0.38);
+    border-radius: var(--radius-sm);
+  }
+  .uncertainty .u-ico {
+    flex: 0 0 auto;
+    font-weight: 900;
+    color: var(--amber);
+    line-height: 1.3;
+  }
+
+  /* ---- Chips ---- */
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+  .chip {
+    appearance: none;
+    font-family: var(--font);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--blue);
+    background: rgba(88, 166, 255, 0.08);
+    border: 1px solid rgba(88, 166, 255, 0.35);
+    border-radius: 999px;
+    padding: 6px 13px;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, transform .05s ease;
+  }
+  .chip:hover { background: rgba(88, 166, 255, 0.16); }
+  .chip:active { transform: translateY(1px); }
+  .chip:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .chip[aria-pressed="true"] {
+    background: var(--blue);
+    color: #0b1220;
+    border-color: var(--blue);
+  }
+
+  /* ---- Approval gate ---- */
+  .gate {
+    margin-top: 12px;
+    border: 1px solid rgba(188, 140, 255, 0.45);
+    background: linear-gradient(180deg, rgba(188,140,255,0.10), rgba(188,140,255,0.04));
+    border-radius: var(--radius-sm);
+    padding: 12px 13px;
+  }
+  .gate-head {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    color: var(--purple);
+    margin-bottom: 9px;
+  }
+  .gate-head .lock { font-size: 12px; }
+  .gate-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gate-btn {
+    appearance: none;
+    font-family: var(--font);
+    font-size: 12.5px;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 8px 15px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    transition: background .15s ease, border-color .15s ease, transform .05s ease, opacity .15s ease;
+  }
+  .gate-btn.approve {
+    background: var(--green);
+    color: #0b1220;
+    border-color: var(--green);
+  }
+  .gate-btn.approve:hover { background: #4ad15f; }
+  .gate-btn.secondary {
+    background: var(--inset);
+    color: var(--text);
+  }
+  .gate-btn.secondary:hover { border-color: var(--purple); }
+  .gate-btn:active { transform: translateY(1px); }
+  .gate-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .gate-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .gate-done {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+  }
+  .gate-done .check {
+    width: 20px; height: 20px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--green); color: #0b1220;
+    font-size: 12px; font-weight: 900;
+    flex: 0 0 auto;
+  }
+  .gate-done .sep { color: var(--border); font-weight: 400; }
+  .gate-undo {
+    appearance: none;
+    font-family: var(--font);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--blue);
+    background: transparent;
+    border: none;
+    padding: 2px 4px;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .gate-undo:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+
+  /* ---- Typing indicator ---- */
+  .typing { display: flex; gap: 9px; align-items: flex-end; }
+  .typing .tbubble {
+    background: #1b2230;
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 3px;
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    display: flex; gap: 5px; align-items: center;
+  }
+  .typing .tdot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--muted);
+    animation: blink 1.3s infinite ease-in-out;
+  }
+  .typing .tdot:nth-child(2) { animation-delay: 0.18s; }
+  .typing .tdot:nth-child(3) { animation-delay: 0.36s; }
+  @keyframes blink {
+    0%, 70%, 100% { opacity: 0.25; transform: translateY(0); }
+    35% { opacity: 1; transform: translateY(-2px); }
+  }
+
+  /* ---- Reveal animation ---- */
+  .row, .typing {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .42s ease, transform .42s ease;
+  }
+  .row.in, .typing.in { opacity: 1; transform: none; }
+
+  /* ---- Footer ---- */
+  .caption {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .thread { scroll-behavior: auto; }
+    .row, .typing { opacity: 1; transform: none; transition: none; }
+    .typing .tdot { animation: none; }
+  }
+
+  /* ---- Conversation-design annotation layer ---- */
+  .toggle-design {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--inset);
+    color: var(--muted);
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    margin-right: 8px;
+    transition: border-color .15s ease, color .15s ease, background .15s ease, transform .05s ease;
+  }
+  .toggle-design:hover { border-color: var(--purple); color: var(--purple); }
+  .toggle-design:active { transform: translateY(1px); }
+  .toggle-design:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+  .toggle-design[aria-pressed="true"] {
+    border-color: var(--purple);
+    color: var(--purple);
+    background: rgba(188, 140, 255, 0.12);
+  }
+  /* ---- Annotated teardown: callouts flank the panel, pointer lines to the turns ---- */
+  .stage {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+    position: relative;
+  }
+  .stage.teardown { flex-wrap: nowrap; }
+  .stage.teardown .panel { align-self: flex-start; }
+  .stage.teardown .thread { height: 600px; max-height: none; overflow-y: auto; }
+  .annot-lines {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    display: none;
+    z-index: 4;
+  }
+  .annot-layer { display: none; }
+  .stage.teardown .annot-lines { display: block; }
+  .stage.teardown .annot-layer {
+    display: block;
+    position: absolute; inset: 0;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .annot {
+    position: absolute;
+    width: 300px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .annot.in { opacity: 1; transform: none; }
+  .annot.left { text-align: right; }
+  .annot-head {
+    font-size: 14px; font-weight: 700; color: #5d36ff;
+    line-height: 1.3; margin-bottom: 16px;
+  }
+  .annot-head .sub { display: block; font-weight: 400; color: #556b82; font-size: 12px; margin-top: 4px; line-height: 1.5; }
+  .annot-turn {
+    font-size: 11px; letter-spacing: .4px; font-weight: 700;
+    color: #7a8793; margin-bottom: 10px;
+  }
+  .annot-item { margin-bottom: 11px; font-size: 13.5px; line-height: 1.5; }
+  .annot-item:last-child { margin-bottom: 0; }
+  .annot-item .d-name { color: #5d36ff; font-weight: 700; }
+  .annot-item .d-note { color: #556b82; }
+  .annot-line { stroke: #5d36ff; stroke-width: 1.5; fill: none; opacity: .85; }
+  .annot-dot { fill: #5d36ff; }
+  @media (prefers-reduced-motion: reduce) {
+    .annot { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="stage" id="stage">
+  <main class="panel" id="joule-panel" aria-label="Joule assistant">
+    <div class="panel-head">
+      <div class="mark" aria-hidden="true"></div>
+      <div class="head-text">
+        <span class="head-title">Joule</span>
+        <span class="head-sub">Cloud ALM assistant</span>
+      </div>
+      <div class="head-spacer"></div>
+      <button class="toggle-design" id="design-btn" type="button" aria-pressed="false">Show the design</button>
+      <button class="replay" id="replay-btn" type="button">Replay</button>
+    </div>
+
+    <div class="thread" id="thread" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation with Joule"></div>
+  </main>
+  <svg class="annot-lines" id="annot-lines" aria-hidden="true"></svg>
+  <div class="annot-layer" id="annot-layer" aria-label="Conversation design annotations"></div>
+  </div>
+
+  <p class="caption">Mock agent · invented data · no customer content.</p>
+
+<script>
+(function () {
+  "use strict";
+
+  var DATA = {
+    "title": "Joule project-risk Q&A — Meridian rollout (mock)",
+    "turns": [
+      {
+        "role": "user",
+        "text": "What's at risk in the Meridian rollout right now?"
+      },
+      {
+        "role": "joule",
+        "text": "3 risks flagged for the Meridian rollout, go-live December 5, 2026.\n\n**High (1)**\n- Data migration behind schedule, Workstream B. 4 tasks overdue, dry-run 1 slipped 6 days.\n\n**Medium (2)**\n- Integration test coverage at 61%, below the 80% gate.\n- 3 critical defects aging past 10 days, no owner assigned.\n\nI recommend starting with Workstream B. It is the only risk that moves the go-live date.\n\nOpen Workstream B, or see what changed this week?",
+        "chips": ["Open Workstream B", "What changed this week", "Group by owner"],
+        "sources": [
+          "4 overdue tasks · Workstream B",
+          "Test coverage report · Nov 9, 2026",
+          "3 critical defects · unassigned"
+        ],
+        "design": [
+          { "name": "Summary first.", "note": "Opens with the headline, 3 risks and the go-live date, before any detail." },
+          { "name": "Grouped by severity.", "note": "Risks collapsed into High and Medium with counts, not an exhaustive list." },
+          { "name": "Grounded in named signals.", "note": "Every claim carries the source it was read from." },
+          { "name": "Criticality-driven recommendation.", "note": "Points to the one risk that moves the date, not a quick win." },
+          { "name": "Next-best action.", "note": "Ends with a clear choice, never a dead end." }
+        ]
+      },
+      {
+        "role": "user",
+        "text": "Open Workstream B. Why is it slipping?"
+      },
+      {
+        "role": "joule",
+        "text": "Workstream B, data migration. 3 drivers behind the slip:\n- Dry-run 1 finished 6 days late, blocked on a mapping fix.\n- 4 of 9 tasks overdue, all owned by Marco Oliveira.\n- Dry-run 2 sits 2 days before go-live, leaving no buffer.\n\nRecommended action: set 'Dry-run 2' to at-risk and notify Marco so he can re-plan.\n\nApprove this? I will:\n1. Change the task status to at-risk.\n2. Send Marco Oliveira a notification to re-plan.\n\nNothing happens until you approve, and you can undo both from the activity log.",
+        "chips": ["Approve", "Just flag, skip the notification", "Cancel"],
+        "sources": [
+          "Dry-run 1 log · 6-day slip",
+          "4 of 9 tasks overdue · owner Marco Oliveira",
+          "Go-live schedule · Dec 5, 2026"
+        ],
+        "uncertainty": "I can confirm the dry-run slipped, but not whether the mapping fix is closed. Marco can verify that.",
+        "approvalGate": true,
+        "design": [
+          { "name": "Progressive disclosure.", "note": "The drivers appear only after the lead drills in, not up front." },
+          { "name": "Uncertainty, owned.", "note": "Flags the one thing it cannot verify and hands the call back to a person." },
+          { "name": "Gate at the point of consequence.", "note": "Names exactly what it will do, to whom, and waits for approval." },
+          { "name": "Reversible by design.", "note": "States the undo path before the action ever runs." }
+        ]
+      },
+      {
+        "role": "user",
+        "text": "Approve. Flag it and notify Marco."
+      },
+      {
+        "role": "joule",
+        "text": "Done.\n- 'Dry-run 2' is now marked at-risk.\n- Marco Oliveira notified, with a link to re-plan.\n\nBoth are reversible. Undo from the activity log, or I can revert them for you.\n\nThe 2 medium risks are still open: test coverage at 61% and 3 unassigned critical defects. Assign owners to the defects next?",
+        "chips": ["Assign defect owners", "Review test coverage", "Not now"],
+        "sources": [
+          "Status change · Dry-run 2",
+          "Notification sent · Marco Oliveira"
+        ],
+        "design": [
+          { "name": "Action-by-action confirmation.", "note": "Each change is reported as a discrete, checkable result." },
+          { "name": "Reversibility reaffirmed.", "note": "Repeats the undo path and offers to revert for the lead." },
+          { "name": "Explicit next action.", "note": "Routes straight to the still-open medium risks." }
+        ]
+      }
+    ]
+  };
+
+  // --- timing (full run ~17-18s) ---
+  var T = { userPreFirst: 400, userPre: 650, userPost: 820, typing: 2200, joulePost: 1200 };
+
+  var thread = document.getElementById("thread");
+  var replayBtn = document.getElementById("replay-btn");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var staticMode = reduceMotion || new URLSearchParams(location.search).has("static");
+
+  var runToken = 0; // invalidates an in-flight animated run on replay
+
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function inline(s) {
+    return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  }
+
+  // Lightweight markdown-ish body: paragraphs, "- " bullets, "1." ordered, inline bold.
+  function renderBody(text) {
+    var lines = text.split("\n");
+    var html = "";
+    var ul = [], ol = [];
+    function flush() {
+      if (ul.length) { html += "<ul>" + ul.map(function (l) { return "<li>" + inline(l) + "</li>"; }).join("") + "</ul>"; ul = []; }
+      if (ol.length) { html += "<ol>" + ol.map(function (l) { return "<li>" + inline(l) + "</li>"; }).join("") + "</ol>"; ol = []; }
+    }
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      var bullet = /^-\s+(.*)$/.exec(line);
+      var ordered = /^\d+\.\s+(.*)$/.exec(line);
+      if (bullet) { if (ol.length) flush(); ul.push(bullet[1]); }
+      else if (ordered) { if (ul.length) flush(); ol.push(ordered[1]); }
+      else {
+        flush();
+        if (line.trim() !== "") html += "<p>" + inline(line) + "</p>";
+      }
+    }
+    flush();
+    return html;
+  }
+
+  function buildUser(turn, idx) {
+    var row = document.createElement("div");
+    row.className = "row user";
+    row.id = "msg-" + idx;
+    var bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.innerHTML = "<p>" + inline(turn.text) + "</p>";
+    row.appendChild(bubble);
+    return row;
+  }
+
+  function buildJoule(turn, idx) {
+    var row = document.createElement("div");
+    row.className = "row joule";
+    row.id = "msg-" + idx;
+
+    var avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.setAttribute("aria-hidden", "true");
+    row.appendChild(avatar);
+
+    var bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.innerHTML = renderBody(turn.text);
+
+    // sources
+    if (turn.sources && turn.sources.length) {
+      var src = document.createElement("div");
+      src.className = "sources";
+      var lbl = document.createElement("span");
+      lbl.className = "src-label";
+      lbl.textContent = "Sources";
+      src.appendChild(lbl);
+      turn.sources.forEach(function (s) {
+        var pill = document.createElement("span");
+        pill.className = "src";
+        pill.innerHTML = '<span class="dot" aria-hidden="true"></span>' + esc(s);
+        src.appendChild(pill);
+      });
+      bubble.appendChild(src);
+    }
+
+    // uncertainty hedge
+    if (turn.uncertainty) {
+      var u = document.createElement("div");
+      u.className = "uncertainty";
+      u.innerHTML = '<span class="u-ico" aria-hidden="true">!</span><span>' + esc(turn.uncertainty) + "</span>";
+      bubble.appendChild(u);
+    }
+
+    // approval gate OR chips
+    if (turn.approvalGate) {
+      bubble.appendChild(buildGate());
+    } else if (turn.chips && turn.chips.length) {
+      bubble.appendChild(buildChips(turn.chips));
+    }
+
+    // conversation-design annotations are surfaced in the external rail, not in the bubble
+
+    row.appendChild(bubble);
+    return row;
+  }
+
+  function buildChips(chips) {
+    var wrap = document.createElement("div");
+    wrap.className = "chips";
+    chips.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = c;
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () {
+        var pressed = b.getAttribute("aria-pressed") === "true";
+        Array.prototype.forEach.call(wrap.querySelectorAll(".chip"), function (o) {
+          o.setAttribute("aria-pressed", "false");
+        });
+        b.setAttribute("aria-pressed", pressed ? "false" : "true");
+      });
+      wrap.appendChild(b);
+    });
+    return wrap;
+  }
+
+  function buildGate() {
+    var gate = document.createElement("div");
+    gate.className = "gate";
+    gate.id = "approval-gate";
+
+    var head = document.createElement("div");
+    head.className = "gate-head";
+    head.innerHTML = '<span class="lock" aria-hidden="true">&#128274;</span><span>Approval required</span>';
+    gate.appendChild(head);
+
+    var actions = document.createElement("div");
+    actions.className = "gate-actions";
+    actions.id = "gate-actions";
+
+    var approve = document.createElement("button");
+    approve.type = "button";
+    approve.className = "gate-btn approve";
+    approve.id = "gate-approve";
+    approve.textContent = "Approve";
+
+    var adjust = document.createElement("button");
+    adjust.type = "button";
+    adjust.className = "gate-btn secondary";
+    adjust.id = "gate-adjust";
+    adjust.textContent = "Adjust";
+
+    var dismiss = document.createElement("button");
+    dismiss.type = "button";
+    dismiss.className = "gate-btn secondary";
+    dismiss.id = "gate-dismiss";
+    dismiss.textContent = "Dismiss";
+
+    actions.appendChild(approve);
+    actions.appendChild(adjust);
+    actions.appendChild(dismiss);
+    gate.appendChild(actions);
+
+    var done = document.createElement("div");
+    done.className = "gate-done";
+    done.id = "gate-done";
+    done.hidden = true;
+    done.setAttribute("role", "status");
+    done.innerHTML =
+      '<span class="check" aria-hidden="true">&#10003;</span>' +
+      '<span>Done</span>' +
+      '<span class="sep" aria-hidden="true">·</span>' +
+      '<button type="button" class="gate-undo" id="gate-undo">Undo</button>';
+    gate.appendChild(done);
+
+    approve.addEventListener("click", function () {
+      actions.hidden = true;
+      adjust.disabled = true;
+      dismiss.disabled = true;
+      done.hidden = false;
+      done.querySelector("span:nth-child(2)").textContent = "Done";
+      scrollToEnd();
+    });
+    dismiss.addEventListener("click", function () {
+      actions.hidden = true;
+      approve.disabled = true;
+      adjust.disabled = true;
+      done.hidden = false;
+      done.querySelector(".check").innerHTML = "&#215;";
+      done.querySelector("span:nth-child(2)").textContent = "Dismissed";
+    });
+    adjust.addEventListener("click", function () {
+      adjust.setAttribute("aria-pressed", "true");
+    });
+    done.addEventListener("click", function (e) {
+      if (e.target && e.target.id === "gate-undo") {
+        actions.hidden = false;
+        approve.disabled = false;
+        adjust.disabled = false;
+        dismiss.disabled = false;
+        done.hidden = true;
+        // reset the completed-state glyph/label back to the approved default
+        done.querySelector(".check").innerHTML = "&#10003;";
+        done.querySelector("span:nth-child(2)").textContent = "Done";
+      }
+    });
+
+    return gate;
+  }
+
+  function scrollToEnd() { thread.scrollTop = thread.scrollHeight; }
+
+  function reveal(el) {
+    // force layout so the transition fires
+    void el.offsetHeight;
+    el.classList.add("in");
+  }
+
+  function renderStatic() {
+    runToken++; // cancel any in-flight animated run
+    clearAnnot();
+    thread.innerHTML = "";
+    DATA.turns.forEach(function (t, i) {
+      var row = t.role === "user" ? buildUser(t, i) : buildJoule(t, i);
+      row.classList.add("in");
+      thread.appendChild(row);
+    });
+    if (teardownOn) placeAllCallouts();
+    else scrollToEnd();
+  }
+
+  async function renderAnimated() {
+    var token = ++runToken;
+    clearAnnot();
+    thread.innerHTML = "";
+    if (!teardownOn) thread.scrollTop = 0;
+    var gi = 0;
+
+    for (var i = 0; i < DATA.turns.length; i++) {
+      if (token !== runToken) return;
+      var t = DATA.turns[i];
+
+      if (t.role === "user") {
+        await sleep(i === 0 ? T.userPreFirst : T.userPre);
+        if (token !== runToken) return;
+        var urow = buildUser(t, i);
+        thread.appendChild(urow);
+        reveal(urow);
+        scrollRowIntoView(urow);
+        await sleep(T.userPost);
+      } else {
+        // typing indicator
+        var typing = document.createElement("div");
+        typing.className = "typing";
+        typing.id = "typing";
+        typing.setAttribute("aria-label", "Joule is thinking");
+        typing.innerHTML =
+          '<div class="avatar" aria-hidden="true"></div>' +
+          '<div class="tbubble"><span class="tdot"></span><span class="tdot"></span><span class="tdot"></span></div>';
+        thread.appendChild(typing);
+        reveal(typing);
+        scrollRowIntoView(typing);
+
+        await sleep(T.typing);
+        if (token !== runToken) return;
+        typing.remove();
+
+        var jrow = buildJoule(t, i);
+        thread.appendChild(jrow);
+        reveal(jrow);
+        scrollRowIntoView(jrow);
+
+        // in teardown, the turn's callout animates in right beside it
+        if (teardownOn && t.design && t.design.length) {
+          await sleep(240); // let the row settle before measuring
+          if (token !== runToken) return;
+          placeCallout(t, jrow, gi);
+          gi++;
+        }
+        await sleep(T.joulePost);
+      }
+    }
+  }
+
+  function run() {
+    if (staticMode) renderStatic();
+    else renderAnimated();
+  }
+
+  replayBtn.addEventListener("click", run);
+
+  // Surface the conversation design as callouts that flank the panel left and
+  // right, each with a pointer line to the turn it describes. Animated, no boxes.
+  var stage = document.getElementById("stage");
+  var annotLayer = document.getElementById("annot-layer");
+  var svg = document.getElementById("annot-lines");
+  var panel = document.getElementById("joule-panel");
+  var designBtn = document.getElementById("design-btn");
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var railTitles = ["Turn 1 · risk summary", "Turn 2 · drill-down + approval gate", "Turn 3 · confirmation"];
+  var SIDES = ["right", "left", "right"];
+  var teardownOn = false;
+
+  function clearAnnot() {
+    annotLayer.innerHTML = "";
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+  }
+
+  // Place one callout beside the Joule turn it annotates, with a pointer line, and reveal it.
+  function placeCallout(t, jrow, gi) {
+    // layout coords (offsetParent is the positioned stage) so a scale transform on the stage doesn't skew them
+    var gap = 60, aW = 300;
+    var panelL = panel.offsetLeft;
+    var panelR = panel.offsetLeft + panel.offsetWidth;
+    var side = SIDES[gi] || (gi % 2 ? "left" : "right");
+    var slotY = panel.offsetTop + 78 + gi * 196; // fixed slot beside the window, not tied to the scrolling thread
+
+    var a = document.createElement("div");
+    a.className = "annot " + side;
+    var head = gi === 0
+      ? '<div class="annot-head">How the conversation is designed<span class="sub">Each turn is shaped by two UX passes: a conversation-design pass for tone, structure, and formatting, and a writing pass for a summary-first answer, grouped detail, and a clear next step. Each note points to where a principle shows up in the reply.</span></div>'
+      : "";
+    var items = t.design.map(function (d) {
+      return '<div class="annot-item"><span class="d-name">' + esc(d.name) + "</span> <span class=\"d-note\">" + esc(d.note) + "</span></div>";
+    }).join("");
+    a.innerHTML = head + '<div class="annot-turn">' + esc(railTitles[gi] || ("Turn " + (gi + 1))) + "</div>" + items;
+    a.style.width = aW + "px";
+    a.style.top = slotY + "px";
+    a.style.left = (side === "right" ? (panelR + gap) : (panelL - gap - aW)) + "px";
+    annotLayer.appendChild(a);
+
+    // pointer: short line from the conversation edge out to the callout, dot on the conversation
+    var y = slotY + 14;
+    var x1 = side === "right" ? panelR : panelL;
+    var x2 = side === "right" ? (panelR + gap - 8) : (panelL - gap + 8);
+    var ln = document.createElementNS(SVGNS, "line");
+    ln.setAttribute("x1", x1); ln.setAttribute("y1", y);
+    ln.setAttribute("x2", x2); ln.setAttribute("y2", y);
+    ln.setAttribute("class", "annot-line");
+    var len = Math.abs(x2 - x1);
+    ln.style.strokeDasharray = len;
+    ln.style.strokeDashoffset = reduceMotion ? 0 : len;
+    ln.style.transition = "stroke-dashoffset .5s ease";
+    svg.appendChild(ln);
+
+    var dot = document.createElementNS(SVGNS, "circle");
+    dot.setAttribute("cx", x1); dot.setAttribute("cy", y); dot.setAttribute("r", 3.2);
+    dot.setAttribute("class", "annot-dot");
+    dot.style.opacity = reduceMotion ? 1 : 0;
+    dot.style.transition = "opacity .3s ease";
+    svg.appendChild(dot);
+
+    requestAnimationFrame(function () {
+      void a.offsetHeight;
+      a.classList.add("in");
+      ln.style.strokeDashoffset = 0;
+      dot.style.opacity = 1;
+    });
+  }
+
+  // Reposition every callout for turns already in the thread (static render / resize).
+  function placeAllCallouts() {
+    clearAnnot();
+    var gi = 0;
+    DATA.turns.forEach(function (t, i) {
+      if (t.role !== "joule" || !t.design || !t.design.length) return;
+      var jrow = document.getElementById("msg-" + i);
+      if (jrow) placeCallout(t, jrow, gi);
+      gi++;
+    });
+  }
+
+  function scrollRowIntoView(row) {
+    scrollToEnd(); // fixed-height window: the chat scrolls internally to the newest message
+  }
+
+  // The chat window keeps its natural size; the design callouts bleed outside it rather than scaling it down.
+  function fitStage() {
+    stage.style.transform = "";
+  }
+
+  function setDesign(on) {
+    teardownOn = on;
+    designBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    designBtn.textContent = on ? "Hide the design" : "Show the design";
+    stage.classList.toggle("teardown", on);
+    fitStage();
+    run(); // replay the conversation; in teardown each callout animates in with its turn
+  }
+  designBtn.addEventListener("click", function () { setDesign(!teardownOn); });
+
+  var rzT;
+  window.addEventListener("resize", function () {
+    if (!teardownOn) return;
+    clearTimeout(rzT);
+    rzT = setTimeout(function () { fitStage(); placeAllCallouts(); }, 150);
+  });
+
+  // design layer is on by default; open with ?plain for the bare chat
+  setDesign(!new URLSearchParams(location.search).has("plain"));
+})();
+</script>
+</body>
+</html>
