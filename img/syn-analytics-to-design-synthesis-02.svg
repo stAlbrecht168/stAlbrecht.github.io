@@ -84,9 +84,9 @@
 <text x="64" y="456" font-family="Arial,Helvetica,sans-serif" font-size="9" fill="#0a6ed1" text-anchor="middle">Feature List</text>
 <line x1="36" y1="458" x2="92" y2="458" stroke="#0a6ed1" stroke-width="0.5"/>
 
-<!-- ── Chart 1: Total Customers with AI Feature Usage — Trend ── -->
+<!-- ── Chart 1: Total Customers with AI Feature Usage: Trend ── -->
 <rect x="126" y="210" width="400" height="264" rx="4" fill="white" stroke="#e5e7eb" stroke-width="1"/>
-<text x="142" y="234" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="600" fill="#374151">Total Customers with AI Feature Usage — Trend</text>
+<text x="142" y="234" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="600" fill="#374151">Total Customers with AI Feature Usage: Trend</text>
 <text x="142" y="250" font-family="Arial,Helvetica,sans-serif" font-size="9" fill="#9ca3af">Jan '25 – Jun '25</text>
 
 <!-- Y-axis ticks -->
@@ -122,9 +122,9 @@
 <circle cx="409" cy="295" r="3" fill="#0a6ed1"/>
 <circle cx="496" cy="260" r="4" fill="#0a6ed1" stroke="white" stroke-width="1.5"/>
 
-<!-- ── Chart 2: Active Premium AI Customers — Trend ── -->
+<!-- ── Chart 2: Active Premium AI Customers: Trend ── -->
 <rect x="540" y="210" width="408" height="264" rx="4" fill="white" stroke="#e5e7eb" stroke-width="1"/>
-<text x="556" y="234" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="600" fill="#374151">Active Premium AI Customers — Trend</text>
+<text x="556" y="234" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="600" fill="#374151">Active Premium AI Customers: Trend</text>
 <text x="556" y="250" font-family="Arial,Helvetica,sans-serif" font-size="9" fill="#9ca3af">Jan '25 – Jun '25</text>
 
 <!-- Y-axis ticks -->

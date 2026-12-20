@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Making AI output quality measurable | Stephan Albrecht</title>
   <meta name="description" content="A runnable test kit that measures whether a UX change actually improves an AI agent's output: a six-dimension UX rubric, a baseline-vs-treatment design, blind scoring with a trust hard-fail, and a comparison report. Built for SAP Cloud ALM Services agents.">
+  <link rel="canonical" href="https://stalbrecht168.github.io/stAlbrecht.github.io/work/measuring-ai-output.html">
   <style>
     @font-face { font-family:"72 Black";   src:url("../fonts/72-Black-full.woff") format("woff"); font-weight:900; font-display:swap; }
     @font-face { font-family:"72 Regular"; src:url("../fonts/72-Regular-full.woff") format("woff"); font-weight:400; font-display:swap; }
@@ -80,6 +81,7 @@
   </style>
   <link rel="stylesheet" href="../theme.css">
   <link rel="stylesheet" href="../detail.css">
+  <link rel="stylesheet" href="../case.css">
   <style>
     /* keep the rubric's trust hard-fail amber in the de-boxed dim list */
     .cs-section .dim-cell.hardfail { border-left-color: var(--amber); }
@@ -127,30 +129,81 @@
     .ec-verdict::before { content:"✓ "; }
     .ec-verdict.on { opacity:1; transform:none; }
     .evalconsole .cs-caption { border-top:1px solid var(--border); }
+    /* Light editorial look: flat hairline console, no tints, glows, shimmer or shadows */
+    html[data-theme="light"] .cs-section .cs-visual, html[data-theme="light"] .cs-hero .wrap > .cs-visual { box-shadow:none; border:1px solid var(--line); border-radius:6px; }
+    html[data-theme="light"] .cs-visual.cs-visual--bare { border:0; box-shadow:none; }
+    html[data-theme="light"] .evalconsole { background:#fff; }
+    html[data-theme="light"] .ec-bar { background:var(--band); border-bottom-color:var(--line); }
+    html[data-theme="light"] .ec-dot, html[data-theme="light"] .ec-dot.r, html[data-theme="light"] .ec-dot.y, html[data-theme="light"] .ec-dot.g { background:var(--line); }
+    html[data-theme="light"] .ec-bar-label { font-family:var(--mono); }
+    html[data-theme="light"] .ec-count { font-family:var(--mono); font-weight:400; }
+    html[data-theme="light"] .ec-count-n { font-family:var(--mono); font-weight:400; color:var(--ink); }
+    html[data-theme="light"] .ec-queue { border-right-color:var(--line); }
+    html[data-theme="light"] .ec-queue li { color:var(--muted); }
+    html[data-theme="light"] .ec-queue li.active { color:var(--ink); font-family:"72",system-ui,sans-serif; font-weight:600; }
+    html[data-theme="light"] .ec-queue li.active::before { box-shadow:none; }
+    html[data-theme="light"] .ec-item-cat { font-family:var(--mono); font-weight:400; font-size:.8125rem; letter-spacing:.02em; color:var(--muted); background:none; padding:0; border-radius:0; }
+    html[data-theme="light"] .ec-field-label { font-family:var(--mono); font-weight:400; font-size:.75rem; letter-spacing:.02em; color:var(--muted); }
+    html[data-theme="light"] .ec-field-label em { font-family:var(--mono); color:var(--muted); }
+    html[data-theme="light"] .ec-prompt { color:var(--ink); }
+    html[data-theme="light"] .ec-resp span { background:var(--line); animation:none; }
+    html[data-theme="light"] .ec-resp.on span { animation:none; }
+    html[data-theme="light"] .ec-dim { font-family:var(--mono); font-weight:400; color:var(--muted); background:#fff; border-color:var(--line); border-radius:3px; }
+    html[data-theme="light"] .ec-dim.hardfail { color:var(--amber); border-color:var(--line); }
+    html[data-theme="light"] .ec-dim.scored, html[data-theme="light"] .ec-dim.hardfail.scored { color:var(--green); background:#fff; border-color:var(--green); }
+    html[data-theme="light"] .ec-verdict { font-family:var(--mono); font-weight:400; font-size:.75rem; letter-spacing:.02em; color:var(--green); background:none; padding:.3rem 0; border-radius:0; }
+    html[data-theme="light"] .code-panel { border-color:var(--line); border-radius:6px; background:var(--band); }
+    html[data-theme="light"] .code-panel .cp-bar { font-family:var(--mono); background:#fff; border-bottom-color:var(--line); color:var(--muted); }
+    html[data-theme="light"] .code-panel pre { font-family:var(--mono); color:var(--ink); }
+    html[data-theme="light"] .code-panel .cm { color:var(--muted); }
+    html[data-theme="light"] .code-panel .kw { color:var(--accent); }
+    html[data-theme="light"] .code-panel .st { color:var(--green); }
+    html[data-theme="light"] .code-cap { color:var(--muted); }
+    html[data-theme="light"] .learning-box { background:none; border:0; border-left:1px solid var(--ink); border-radius:0; }
+    html[data-theme="light"] .code-panel .code-cap, html[data-theme="light"] .cs-section .code-panel p.code-cap { font-size:.8125rem; line-height:1.5; color:var(--muted); margin:0; padding:.7rem 1.15rem .85rem; background:#fff; border-top:1px solid var(--line); max-width:none; letter-spacing:0; }
+    html[data-theme="light"] .cs-section { scroll-margin-top:80px; }
     @media (prefers-reduced-motion: reduce){
       .ec-item, .ec-resp span, .ec-verdict { opacity:1 !important; transform:none !important; animation:none !important; }
     }
   </style>
+
+  <style>
+    /* Shorter case layout: summary grid and details */
+    html[data-theme="light"] .cs-hero .cs-summary-grid { grid-template-columns:repeat(4,1fr); }
+    @media (max-width:900px){ html[data-theme="light"] .cs-hero .cs-summary-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:640px){ html[data-theme="light"] .cs-hero .cs-summary-grid { grid-template-columns:1fr; } }
+    .cs-more { margin-top:1.5rem; }
+    .cs-more .cs-section-label { margin-bottom:.4rem; }
+    .cs-details { border-top:1px solid var(--line); }
+    .cs-more > .cs-details:last-child, .cs-section > .cs-details:last-child { border-bottom:1px solid var(--line); }
+    .cs-details > summary { list-style:none; cursor:pointer; display:block; position:relative; padding:1.15rem 2.5rem 1.15rem 0; }
+    .cs-details > summary::-webkit-details-marker { display:none; }
+    .cs-details > summary::after { content:""; position:absolute; right:.35rem; top:1.6rem; width:.6rem; height:.6rem; border-right:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(45deg); transition:transform .2s ease; }
+    .cs-details[open] > summary::after { transform:rotate(-135deg); top:1.9rem; }
+    .cs-details > summary:hover .sum-title { color:var(--accent); }
+    .sum-label { display:block; font-family:var(--mono); font-size:.8125rem; letter-spacing:.02em; color:var(--muted); margin-bottom:.3rem; }
+    .cs-section .cs-details > summary .sum-title { display:block; font-family:"72",system-ui,sans-serif; font-weight:600; font-size:clamp(1.25rem,2vw,1.5rem); line-height:1.25; letter-spacing:-.015em; color:var(--ink); margin:0 0 .3rem; transition:color .15s ease; }
+    .sum-teaser { display:block; font-size:1rem; line-height:1.55; color:var(--body); max-width:70ch; }
+    .cs-details-body { padding:.25rem 0 2rem; }
+    .cs-details-body > .cs-visual:first-child { margin-top:.5rem; }
+    @media (prefers-reduced-motion: reduce){ .cs-details > summary::after, .sum-title { transition:none; } }
   </style>
-  <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='dark')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
 </head>
 <body>
-<button class="theme-fab" id="themeFab" aria-label="Switch between light and dark theme" aria-pressed="false" title="Toggle light / dark">
-  <svg class="icon-sun" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm0-1.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM8 0a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 0Zm0 13a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 13Zm8-5a.75.75 0 0 1-.75.75h-1a.75.75 0 0 1 0-1.5h1A.75.75 0 0 1 16 8ZM3 8a.75.75 0 0 1-.75.75h-1a.75.75 0 0 1 0-1.5h1A.75.75 0 0 1 3 8Zm10.657-5.657a.75.75 0 0 1 0 1.061l-.708.708a.75.75 0 1 1-1.06-1.061l.707-.708a.75.75 0 0 1 1.06 0ZM4.111 11.889a.75.75 0 0 1 0 1.06l-.707.708a.75.75 0 0 1-1.061-1.06l.708-.708a.75.75 0 0 1 1.06 0Zm9.546 1.768a.75.75 0 0 1-1.06 0l-.708-.708a.75.75 0 0 1 1.06-1.06l.708.707a.75.75 0 0 1 0 1.06ZM4.111 4.111a.75.75 0 0 1-1.06 0l-.708-.707a.75.75 0 0 1 1.06-1.061l.708.708a.75.75 0 0 1 0 1.06Z"/></svg>
-  <svg class="icon-moon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9.598 1.591a.75.75 0 0 1 .785-.175 7 7 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.5 5.5 0 1 0 7.678-7.678Z"/></svg>
-</button>
-
-<header class="topbar" role="banner">
-  <div class="wrap topbar-inner">
-    <a href="../index.html" class="topbar-back" aria-label="Back to portfolio home">
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06Z"/></svg>
-      Back
-    </a>
-    <span class="topbar-title">Measuring AI output · Cloud ALM</span>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="wordmark" href="../index.html">Stephan<br>Albrecht</a>
+    <ul>
+      <li><a href="../index.html#work" aria-current="page">Work</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#more">More work</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
 </header>
 
-<main>
+<main id="main">
 <article>
 <section class="cs-hero">
   <div class="wrap">
@@ -161,9 +214,10 @@
       <div class="cs-summary-cell" data-beat="problem"><div class="cs-summary-label">What</div><div class="cs-summary-value">A runnable test kit that scores agent output on a UX rubric, with evidence instead of opinion</div></div>
       <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">Method</div><div class="cs-summary-value">Each agent run twice, baseline vs. treatment, both blind-scored on six dimensions</div></div>
       <div class="cs-summary-cell" data-beat="outcome"><div class="cs-summary-label">Result</div><div class="cs-summary-value">+3.71 / 18 average lift with the UX skills; a directional read, stated honestly</div></div>
+      <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">My role</div><div class="cs-summary-value">Authored the ux-agent-eval rubric, generalised the kit beyond CALM, set up the validation research</div></div>
     </div>
     <figure class="cs-visual">
-      <img src="../img/proto/proto-01.png" alt="Agent output quality scorecard: +3.71 of 18 average lift with the UX skills across six dimensions, zero hard fails">
+      <img src="../img/proto/agent-eval-card.png?v=2" alt="Agent output quality scorecard: +3.71 of 18 average lift with the UX skills across six dimensions, zero hard fails">
       <figcaption class="cs-caption">The headline: with-skills vs. without across the six dimensions. Grey is the baseline, green the lift. Simulation from one in-session run; no customer identifiers shown.</figcaption>
     </figure>
   </div>
@@ -174,15 +228,15 @@
 
     <div class="cs-section" data-beat="problem" id="problem">
       <div class="cs-section-label">The problem</div>
-      <h2>No way to tell if an agent's output was any good</h2>
+      <h2>There was no shared way to tell if an agent's output was any good</h2>
       <p>The Cloud ALM Services agents were built before any UX guidance existed for them. There was no shared way to answer a basic question: is what an agent produced actually correct, and is it good <em>for the user</em>? No evaluation method existed for agent output, and none at all through a UX lens, so "is this any good?" changed from one reviewer to the next.</p>
       <p>I wanted to answer it with evidence: a repeatable way to score agent output on UX quality, and to tell whether applying UX skills to an agent measurably improves what it produces.</p>
     </div>
 
     <div class="cs-section" data-beat="approach" id="rubric">
       <div class="cs-section-label">The rubric</div>
-      <h2>Six UX dimensions, 0 to 18, with a trust hard-fail</h2>
-      <p>I authored a reusable rubric, <code>ux-agent-eval</code>, that scores any agent prompt-and-response on six UX dimensions, 0 to 3 each, 18 total. Each dimension is a distinct quality axis, so scoring one doesn't contaminate another:</p>
+      <h2>Six UX dimensions, 18 points, and a trust score of 0 fails the response</h2>
+      <p>I authored a reusable rubric, <code>ux-agent-eval</code>, that scores any agent prompt-and-response on six dimensions, 0 to 3 each. Each is a distinct quality axis, so scoring one doesn't contaminate another:</p>
       <div class="dim-grid">
         <div class="dim-cell"><div class="dim-num">D1</div><div class="dim-head">Intent alignment</div><div class="dim-body">Does the output address the real user goal, not just the literal query?</div></div>
         <div class="dim-cell"><div class="dim-num">D2</div><div class="dim-head">Output completeness</div><div class="dim-body">Is everything needed to act present, without padding that adds load?</div></div>
@@ -191,14 +245,14 @@
         <div class="dim-cell hardfail"><div class="dim-num">D5 · hard-fail</div><div class="dim-head">Trust &amp; reliability</div><div class="dim-body">Is confidence signalled honestly? A score of 0 here is a hard fail, whatever the rest.</div></div>
         <div class="dim-cell"><div class="dim-num">D6</div><div class="dim-head">Interaction efficiency</div><div class="dim-body">How many steps to act? Could safe parts be automated while keeping control?</div></div>
       </div>
-      <p style="margin-top:1.4rem;">The same rubric also carries seven functional benchmark categories, discovery, correctness, error handling, unsupported requests, complexity handling, bulk handling, and explainability, so a run probes the agent across the situations that actually matter.</p>
+      <p style="margin-top:1.4rem;">It also carries seven functional benchmark categories (discovery, correctness, error handling, unsupported requests, complexity handling, bulk handling, explainability), so a run probes the agent across the situations that actually matter.</p>
     </div>
 
     <div class="cs-section" data-beat="build" id="measure">
       <div class="cs-section-label">The method</div>
-      <h2>Baseline vs. treatment, scored blind</h2>
-      <p>The kit runs each agent twice on the same seven questions. <strong>Arm 1, baseline:</strong> the agent as it behaves today, no UX skills, captured live. <strong>Arm 2, treatment:</strong> the same answers rewritten as if the six UX skills had been applied, changing only how the agent communicates, never what it can do. Both arms are then scored <strong>blind</strong>, the scorer sees only the category, prompt, and response, never which arm it came from, so neither gets the benefit of the doubt.</p>
-      <p>The six skills aren't arbitrary. They are the Phase 2 (PM and UX specification) skills from SAP's idea-to-agent process, the exact set a team would apply when building an agent today. Pinned copies live in the repo, so the comparison measures that specific set and reproduces on any machine.</p>
+      <h2>Both arms answer the same seven questions and are scored blind</h2>
+      <p>The kit runs each agent twice on the same seven questions. <strong>Baseline:</strong> the agent as it behaves today, no UX skills, captured live. <strong>Treatment:</strong> the same answers rewritten as if the six UX skills had been applied, changing only how the agent communicates, never what it can do. The scorer sees only category, prompt and response, never the arm, so neither gets the benefit of the doubt.</p>
+      <p>The six skills aren't arbitrary. They are the Phase 2 (PM and UX specification) skills from SAP's idea-to-agent process, the exact set a team would apply when building an agent today. Pinned copies live in the repo, so the comparison measures that specific set and reproduces on any machine. The whole evaluation runs from a single repository, so it is repeatable rather than a one-off.</p>
       <figure class="cs-visual cs-visual--bare">
 <svg id="aeArms" viewBox="0 0 480 188" role="img" aria-labelledby="aeArmsTitle" style="width:100%;height:auto;display:block">
           <title id="aeArmsTitle">A/B evaluation design: one set of seven prompts is answered by a baseline arm (the deployed agent, no UX skills) and a treatment arm (the same prompts with UX skills), both blind-scored on six dimensions with a D5 trust hard-fail and compiled into a comparison report. A reply from the wrong agent is not scored.</title>
@@ -214,8 +268,8 @@
             #aeArms .conn{stroke:var(--blue);stroke-opacity:.5;stroke-width:1.3;stroke-dasharray:4 3;fill:none}
             #aeArms .arr{fill:var(--blue);opacity:.7}
             #aeArms .hf{fill:var(--amber);font-weight:700}
-            #aeArms .off{fill:#e5484d;font-weight:700}
-            #aeArms .off-l{stroke:#e5484d;stroke-opacity:.6;stroke-width:1.2;stroke-dasharray:3 3;fill:none}
+            #aeArms .off{fill:var(--muted);font-weight:700}
+            #aeArms .off-l{stroke:var(--muted);stroke-opacity:.6;stroke-width:1.2;stroke-dasharray:3 3;fill:none}
           </style>
 
           <text class="hd" x="20" y="64" font-size="10">Seven prompts</text>
@@ -240,7 +294,7 @@
           <text class="ti-treat" x="235" y="152" text-anchor="middle" font-size="9">Treatment arm</text>
           <text class="s"        x="235" y="164" text-anchor="middle" font-size="7">same prompts &#183; UX skills applied</text>
 
-          <path class="off-l" d="M235 92 V106"/><polygon points="232,106 235,111 238,106" fill="#e5484d" fill-opacity=".8"/>
+          <path class="off-l" d="M235 92 V106"/><polygon points="232,106 235,111 238,106" fill="var(--muted)" fill-opacity=".8"/>
           <text class="off" x="235" y="122" text-anchor="middle" font-size="7">wrong agent &#8594; not scored</text>
 
           <path class="conn" d="M270 74 H315 V100 H352"/><polygon class="arr" points="352,97 357,100 352,103"/>
@@ -259,7 +313,7 @@
       </figure>
       <div class="code-panel">
         <div class="cp-bar">scripts/score.py</div>
-<pre><span class="cm"># The scorer is shown ONLY {category, prompt, context, response}</span>
+<pre><span class="cm"># The scorer is shown only {category, prompt, context, response}</span>
 <span class="cm"># for each item, never which arm it came from, so baseline and</span>
 <span class="cm"># treatment are judged on the same footing.</span>
 DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class="st">"D3"</span>, <span class="st">"D4"</span>, <span class="st">"D5"</span>, <span class="st">"D6"</span>]
@@ -274,12 +328,9 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
 <span class="cm"># run_baseline.py -> run_treatment.py -> score.py -> build_report.py</span></pre>
         <p class="code-cap">A slice of the harness: the blind-scoring prompt and the D5 hard-fail rule. The full kit is four small scripts, one command runs them end to end.</p>
       </div>
-    </div>
-
-    <div class="cs-section" data-beat="build" id="process">
-      <div class="cs-section-label">The process</div>
-      <h2>From prompts to report in six steps</h2>
-      <p>The whole evaluation runs from a single repository, so it is repeatable rather than a one-off. A run moves through six steps, and nothing touches a live service until the request set has been checked by hand and the service key's own scopes have been read to predict which agents it can even reach.</p>
+      <details class="cs-details" id="process">
+        <summary><span class="sum-label">The process</span><span class="sum-title">From prompts to report in six steps</span><span class="sum-teaser">Nothing touches a live service until the request set is checked by hand and the service key's own scopes have been read to predict which agents it can reach.</span></summary>
+        <div class="cs-details-body">
       <figure class="cs-visual cs-visual--bare">
 <svg id="aeProc" viewBox="0 0 480 152" role="img" aria-labelledby="aeProcTitle" style="width:100%;height:auto;display:block">
           <title id="aeProcTitle">The evaluation pipeline in six steps: 1 dry run prints the request set with no live call; 2 a smoke test sends one prompt per agent and checks routing; 3 the baseline arm captures the deployed agent live with no UX skills; 4 the treatment arm answers the same prompts with UX skills applied; 5 both arms are blind-scored on D1 to D6 with a D5 trust hard-fail; 6 a report compiles per-dimension deltas and hard-fail rates. Steps 3 and 4 are the A/B arms. A reply from the wrong agent is not scored.</title>
@@ -297,8 +348,9 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
             #aeProc .b-rep{stroke:var(--green)}     #aeProc .n-rep{fill:var(--green)}  #aeProc .ti-rep{fill:var(--green);font-weight:700}
             #aeProc .ab{fill:var(--purple);font-weight:700}  #aeProc .ab-l{stroke:var(--purple);stroke-opacity:.5;fill:none}
             #aeProc .hf{fill:var(--amber);font-weight:700}   #aeProc .hf-l{stroke:var(--amber);stroke-opacity:.5;fill:none}
-            #aeProc .off{fill:#e5484d;font-weight:700}       #aeProc .off-l{stroke:#e5484d;stroke-opacity:.6;stroke-dasharray:3 3;fill:none}
-            #aeProc .glow{opacity:0}
+            #aeProc .off{fill:var(--muted);font-weight:700}       #aeProc .off-l{stroke:var(--muted);stroke-opacity:.6;stroke-dasharray:3 3;fill:none}
+            #aeProc .glow{opacity:0;animation-play-state:paused !important}
+            .cs-details[open] #aeProc .glow{animation-play-state:running !important}
             #aeProc .g1{animation:aeP 15s linear infinite 0s}
             #aeProc .g2{animation:aeP 15s linear infinite 2.4s}
             #aeProc .g3{animation:aeP 15s linear infinite 4.8s}
@@ -359,7 +411,7 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
           <text class="s" x="440" y="113" text-anchor="middle" font-size="6.8">hard-fail rate</text>
 
           <path class="off-l" d="M160 70 V126"/>
-          <polygon fill="#e5484d" fill-opacity=".8" points="157,126 160,131 163,126"/>
+          <polygon fill="var(--muted)" fill-opacity=".8" points="157,126 160,131 163,126"/>
           <text class="off" x="160" y="143" text-anchor="middle" font-size="7.2">wrong agent &#8594; not scored</text>
         </svg>
         <figcaption class="cs-caption">The pipeline end to end: a dry run and smoke test before any live call, the baseline and treatment arms, blind scoring with the D5 trust hard-fail, and a compiled comparison report. &ldquo;Wrong agent &rarr; not scored&rdquo; means a question that was picked up by a different agent than the one being tested, so its reply is left out of the results.</figcaption>
@@ -372,12 +424,14 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
         <div class="dim-cell"><div class="dim-num">Step 5</div><div class="dim-head">Blind score</div><div class="dim-body">Score both arms on D1 to D6 with the arm label hidden, applying the D5 trust hard-fail.</div></div>
         <div class="dim-cell"><div class="dim-num">Step 6</div><div class="dim-head">Report</div><div class="dim-body">One command compiles per-dimension averages, deltas, and hard-fail rates across every paired prompt.</div></div>
       </div>
+        </div>
+      </details>
     </div>
 
     <div class="cs-section" data-beat="approach" id="run">
       <div class="cs-section-label">The run</div>
-      <h2>What the comparison showed</h2>
-      <p>Over 14 paired prompts, the treatment scored <strong>+3.71 / 18</strong> higher on average than the baseline (12.86 to 16.57), with zero hard fails in either arm. The biggest gains were where UX skills bite hardest, structural and format accuracy (+1.29) and clarity and cognitive load (+1.14), while capability-bound dimensions moved little, exactly what you'd expect when only the communication changes.</p>
+      <h2>UX skills lifted average quality by 3.71 of 18, with zero hard fails</h2>
+      <p>Over 14 paired prompts, the treatment averaged 16.57 against the baseline's 12.86, with zero hard fails in either arm. The biggest gains were where UX skills bite hardest: structural and format accuracy (+1.29) and clarity and cognitive load (+1.14). Capability-bound dimensions moved little, as expected when only the communication changes.</p>
       <figure class="cs-visual evalconsole" id="evalConsole" role="img" aria-label="A blind-scoring console validating 14 paired prompt-and-response pairs across seven benchmark categories: discovery, correctness, error handling, unsupported requests, complexity handling, performance and bulk handling, and explainability. Each captured response is scored on the six UX dimensions D1 to D6, with a D5 trust hard-fail gate. All pairs pass, zero hard fails.">
         <div class="ec-bar" aria-hidden="true">
           <span class="ec-dot r"></span><span class="ec-dot y"></span><span class="ec-dot g"></span>
@@ -417,13 +471,29 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
         </div>
         <figcaption class="cs-caption">The blind scorer steps through all 14 paired prompts across the seven benchmark categories, scoring each response on the six dimensions with the D5 trust hard-fail gate. Prompts and responses shown are representative samples.</figcaption>
       </figure>
-      <p class="status-note"><b>Honest framing:</b> the treatment is a simulation, the baseline response rewritten to follow the skills, not a re-deployed agent. This was one in-session run across two agents on a dev baseline, so it is a directional read, not an independently-graded study. The method and rubric are the durable part; the numbers show the kit works, not a proven platform-wide result.</p>
+      <p class="status-note"><b>Honest framing:</b> the treatment is a simulation, the baseline response rewritten to follow the skills, not a re-deployed agent. One in-session run across two agents on a dev baseline: a directional read, not an independently-graded study. The method and rubric are the durable part; the numbers show the kit works, not a proven platform-wide result.</p>
     </div>
 
-    <div class="cs-section" data-beat="build" id="harness">
-      <div class="cs-section-label">Beyond CALM</div>
-      <h2>From one study to a reusable instrument</h2>
-      <p>The kit started wired to CALM. It talked to one endpoint, the Services orchestrator; it knew three agents by name; and it applied one fixed set of skills. That was enough to answer the CALM question, but the part worth keeping, the rubric and the blind scorer, had nothing CALM-specific in it.</p>
+    <div class="cs-section" data-beat="outcome" id="learned">
+      <div class="cs-section-label">What I learned</div>
+      <h2>The value was a shared vocabulary, not the single number</h2>
+      <div class="learning-box">
+        <div class="learning-box-label">A UX lens turns "it feels off" into something engineering can act on</div>
+        <ul class="learning-list">
+          <li>It gave designers a shared, named vocabulary: which dimension failed and why.</li>
+          <li>That lets feedback to engineering point at a specific gap instead of a vibe.</li>
+          <li>As far as I'm aware, it's the first tool in the chapter that lets a UX designer test an agent's outcomes directly.</li>
+          <li>The instrument outlived its first question: the same rubric and scorer now test any agent, with the CALM study as the worked example.</li>
+          <li>It's also the measurement backbone of the trust work in the companion case study.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cs-section cs-more" data-beat="build" id="more">
+      <div class="cs-section-label">Go deeper</div>
+      <details class="cs-details" id="harness">
+        <summary><span class="sum-label">Beyond CALM</span><span class="sum-title">From one study to a reusable instrument</span><span class="sum-teaser">The kit started wired to CALM: one endpoint, the Services orchestrator; three agents known by name; one fixed set of skills. That answered the CALM question, but the part worth keeping, the rubric and the blind scorer, had nothing CALM-specific in it.</span></summary>
+        <div class="cs-details-body">
       <p>So I pulled the CALM specifics out into configuration and left an agent-neutral core. Which agents to test, how to reach them, and what change to apply now live in JSON, not in code. The same four steps, capture, rewrite, score, report, run against anything you register, today a handful of CALM agents across several types, and the CALM study stays as the worked example.</p>
       <figure class="cs-visual cs-visual--bare">
 <svg id="aeHarness" viewBox="0 0 480 196" role="img" aria-labelledby="aeHarnessTitle" style="width:100%;height:auto;display:block">
@@ -449,7 +519,7 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
           <text class="hd-t" x="74" y="22" text-anchor="middle" font-size="9">Any agent</text>
           <text class="s"    x="74" y="33" text-anchor="middle" font-size="7">capture, any transport</text>
           <g font-size="7.3">
-            <rect class="chip" x="16" y="42" width="116" height="18" rx="4"/><text class="chip-t" x="74" y="54" text-anchor="middle">orchagent-a2a &#183; live</text>
+            <rect class="chip" x="16" y="42" width="116" height="18" rx="4"/><text class="chip-t" x="74" y="54" text-anchor="middle">a2a agent &#183; live</text>
             <rect class="chip" x="16" y="66" width="116" height="18" rx="4"/><text class="chip-t" x="74" y="78" text-anchor="middle">transcripts &#183; offline</text>
             <rect class="chip" x="16" y="90" width="116" height="18" rx="4"/><text class="chip-t" x="74" y="102" text-anchor="middle">openai-chat</text>
             <rect class="chip" x="16" y="114" width="116" height="18" rx="4"/><text class="chip-t" x="74" y="126" text-anchor="middle">http-json</text>
@@ -498,18 +568,11 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
         <div class="dim-cell"><div class="dim-head">Reports from one to N arms</div><div class="dim-body">A single-arm score card, the two-arm A/B, or an N-way comparison, all from one report engine with per-dimension deltas.</div></div>
       </div>
       <p class="status-note"><b>Built to run anywhere:</b> the whole kit is stdlib-only, no install beyond Python 3, and the offline transcript transport plus a mock scorer let the full pipeline run in CI with no credentials. The test suite guards it: golden-report and scoring-math tests pin the arithmetic, and a scorer-reliability test checks the blind grader stays consistent, so the judge itself is held to a standard. Before the redesign shipped, an adversarial review read the plan line by line against the code and surfaced the blockers worth fixing first.</p>
-    </div>
-
-    <div class="cs-section" data-beat="build" id="workflow">
-      <div class="cs-section-label">As a runnable workflow</div>
-      <h2>The same six dimensions, running in n8n</h2>
-      <p>The six-dimension rubric also drives a running workflow I built in n8n, applied there to scoring skills rather than agent replies. How designing for n8n's node canvas becomes a UX problem in its own right, where an adopted engine's paradigm structurally breaks and where SAP would wrap a layer around it, is its own case study: <a href="n8n-embedded.html" style="color:var(--blue);text-decoration:underline;text-underline-offset:2px;">n8n: designing the SAP experience around it</a>.</p>
-    </div>
-
-    <div class="cs-section" data-beat="approach" id="validation">
-      <div class="cs-section-label">What I'm working on now</div>
-      <h2>Validating the rubric against real users</h2>
-      <p>The kit works as an instrument, but there's a deeper limitation I own honestly: the rubric was written from expert judgment, not user evidence. A response can score a perfect 18 and still leave a real user confused. Before this is used to judge customer-facing agents, the scoring itself has to be calibrated against how people actually react.</p>
+        </div>
+      </details>
+      <details class="cs-details" id="validation">
+        <summary><span class="sum-label">What I'm working on now</span><span class="sum-title">Validating the rubric against real users</span><span class="sum-teaser">The kit works as an instrument, but the rubric was written from expert judgment, not user evidence. A response can score a perfect 18 and still leave a real user confused. Before this is used to judge customer-facing agents, the scoring itself has to be calibrated against how people actually react.</span></summary>
+        <div class="cs-details-body">
       <p>So I set up a research project to validate it. It calibrates the per-dimension scoring anchors against real user behaviour and looks for the quality problems the six dimensions don't yet capture. It deliberately keeps two questions apart that are easy to conflate: <em>what</em> we measure, the rubric, which is the part I own, and <em>how</em> the judging runs, which is already well understood.</p>
       <p>The groundwork is already in the kit: the rubric is a machine-readable contract, the six dimensions and the trust hard-fail rule live in one file the scorer and the report read, so a calibrated version can be dropped in without the scoring logic silently drifting.</p>
       <div class="dim-grid">
@@ -519,21 +582,14 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
         <div class="dim-cell"><div class="dim-head">Which failures hurt most</div><div class="dim-body">Which dimensions are least tolerable when they score low, so weighting reflects real stakes rather than equal points everywhere.</div></div>
       </div>
       <p class="status-note"><b>Where it stands:</b> the evidence base so far is desk research, internal evaluation work and a 125-study academic review, converging on two things: the dimensions don't carry equal weight (trust and task completion matter most), and the rubric is likely missing dimensions. The next step is primary evidence, think-aloud sessions with designers first and then customers, which is where the directional numbers above turn into something I can fully stand behind.</p>
-    </div>
-
-    <div class="cs-section" data-beat="outcome" id="learned">
-      <div class="cs-section-label">What I learned</div>
-      <h2>Reflections</h2>
-      <div class="learning-box">
-        <div class="learning-box-label">A UX lens turns "it feels off" into something engineering can act on</div>
-        <ul class="learning-list">
-          <li>The value wasn't the single number. It was giving designers a shared, named vocabulary: which dimension failed and why.</li>
-          <li>That lets feedback to engineering point at a specific gap instead of a vibe.</li>
-          <li>As far as I'm aware, it's the first tool in the chapter that lets a UX designer test an agent's outcomes directly.</li>
-          <li>The instrument outlived its first question: the same rubric and scorer now test any agent, with the CALM study as the worked example.</li>
-          <li>It's also the measurement backbone of the trust work in the companion case study.</li>
-        </ul>
-      </div>
+        </div>
+      </details>
+      <details class="cs-details" id="workflow">
+        <summary><span class="sum-label">As a runnable workflow</span><span class="sum-title">The same six dimensions, running in n8n</span><span class="sum-teaser">Same rubric, applied to scoring skills rather than agent replies.</span></summary>
+        <div class="cs-details-body">
+      <p>The six-dimension rubric also drives a running workflow I built in n8n, applied there to scoring skills rather than agent replies. How designing for n8n's node canvas becomes a UX problem in its own right, where an adopted engine's paradigm structurally breaks and where SAP would wrap a layer around it, is its own case study: <a href="n8n-embedded.html" style="color:var(--blue);text-decoration:underline;text-underline-offset:2px;">n8n: designing the SAP experience around it</a>.</p>
+        </div>
+      </details>
     </div>
 
   </div>
@@ -553,7 +609,6 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
 </nav>
 </article>
 </main>
-<script src="../theme.js"></script>
 <script>
 /* Blind-scoring console: on scroll into view, step through each paired prompt,
    capture its response, resolve the six-dimension check (with the D5 trust
@@ -647,5 +702,15 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
   }
 })();
 </script>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; Stephan Albrecht</p>
+    <ul>
+      <li><a href="https://github.com/stAlbrecht168/stAlbrecht.github.io" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="../cv/stephan-albrecht-cv.pdf" download>CV</a></li>
+      <li><a href="mailto:sha@s-albrecht.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
 </body>
 </html>
