@@ -1,31 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>DesignOps: turning individual craft into how teams ship | Stephan Albrecht</title>
   <meta name="description" content="My DesignOps practice: turning individual craft into how teams ship. A 5-dimension design-readiness scorecard scored per epic at intake to move scope decisions earlier, and mentoring that makes the method outlast the lead, across six product teams at SAP Cloud ALM.">
+  <link rel="canonical" href="https://stalbrecht168.github.io/stAlbrecht.github.io/work/scaling-across-ux-teams.html">
   <style>
     @font-face { font-family:"72 Black";   src:url("../fonts/72-Black-full.woff") format("woff"); font-weight:900; font-display:swap; }
     @font-face { font-family:"72 Regular"; src:url("../fonts/72-Regular-full.woff") format("woff"); font-weight:400; font-display:swap; }
     @font-face { font-family:"72 Bold";    src:url("../fonts/72-Bold-full.woff") format("woff"); font-weight:700; font-display:swap; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family:"72 Regular", system-ui, sans-serif; background:#0d1117; color:#e6edf3; line-height:1.5; }
+    body { font-family:"72 Regular", system-ui, sans-serif; background:#fff; color:var(--body); line-height:1.5; }
     a { color: inherit; text-decoration: none; }
     img { display:block; max-width:100%; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } html { scroll-behavior:auto; } }
-    :root { --bg:#0d1117; --bg-card:#161b22; --bg-subtle:#21262d; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --faint:#6e7681; --blue:#58a6ff; --purple:#bc8cff; --green:#3fb950; --amber:#e3b341; }
-    :focus-visible { outline:2px solid var(--amber); outline-offset:3px; border-radius:3px; }
+    :root { --bg:#fff; --bg-card:#fff; --bg-subtle:#f2f4f7; --band:#f2f4f7; --border:#e1e5ea; --line:#e1e5ea; --ink:#15191e; --text:#15191e; --body:#3d4652; --muted:#5d6772; --faint:#7a838d; --accent:#005cbf; --blue:#005cbf; --purple:#005cbf; --green:#2b6e3f; --amber:#8a6100; }
+    :focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:3px; }
     .wrap { max-width:900px; margin:0 auto; padding:0 2.5rem; }
     @media (max-width:640px){ .wrap{ padding:0 1.25rem; } }
-    .topbar { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(13,17,23,.88); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); height:56px; display:flex; align-items:center; border-bottom:1px solid rgba(48,54,61,.6); }
+    .topbar { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(255,255,255,.92); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); height:56px; display:flex; align-items:center; border-bottom:1px solid var(--line); }
     .topbar-inner { display:flex; align-items:center; justify-content:space-between; width:100%; }
     .topbar-back { display:inline-flex; align-items:center; gap:.35rem; font-size:.78rem; color:var(--muted); padding:.3rem .55rem; border-radius:4px; transition:color .15s; }
     .topbar-back:hover { color:var(--text); }
     .topbar-title { font-family:"72 Black",sans-serif; font-size:.78rem; color:var(--muted); letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:50%; }
-    .cs-hero { padding:6.5rem 0 3.5rem; background: radial-gradient(65% 85% at 90% 4%, color-mix(in srgb, var(--amber) 20%, transparent) 0%, transparent 70%), var(--bg); }
-    .cs-tag { display:inline-flex; align-items:center; gap:.4rem; font-family:"72 Black",sans-serif; font-size:.74rem; font-weight:900; letter-spacing:.01em; color:var(--amber); margin-bottom:1rem; }
+    .cs-hero { padding:6.5rem 0 3.5rem; background:var(--band); }
+    .cs-tag { display:inline-flex; align-items:center; gap:.4rem; font-family:var(--mono); font-size:.8125rem; font-weight:400; letter-spacing:.02em; color:var(--muted); margin-bottom:1rem; }
     .cs-tag-dot { width:5px; height:5px; border-radius:50%; background:currentColor; }
     .cs-title { font-family:"72 Black",sans-serif; font-size:clamp(2.4rem,5.5vw,4rem); line-height:1.02; letter-spacing:-.035em; margin-bottom:1.1rem; }
     .cs-context { font-family:"72 Regular",sans-serif; font-size:1rem; color:var(--muted); margin-bottom:2.5rem; letter-spacing:.02em; }
@@ -35,35 +36,35 @@
     .cs-summary-cell { background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:1rem 1.1rem; }
     .cs-summary-label { font-family:"72 Black",sans-serif; font-size:.65rem; font-weight:900; color:var(--muted); margin-bottom:.35rem; }
     .cs-summary-value { font-family:"72 Regular",sans-serif; font-size:.95rem; color:var(--text); line-height:1.5; }
-    .cs-hero-visual { margin-top:0; border-radius:10px; overflow:hidden; border:1px solid var(--border); background:#0a0e14; }
+    .cs-hero-visual { margin-top:0; border-radius:6px; overflow:hidden; border:1px solid var(--line); background:var(--band); }
     .cs-hero-visual img { width:100%; height:auto; display:block; }
     .cs-body { padding:4.5rem 0 6rem; }
     .cs-section { margin-bottom:4.75rem; }
     .cs-section-label { font-family:"72 Black",sans-serif; font-size:.74rem; font-weight:900; color:var(--muted); margin-bottom:.8rem; display:flex; align-items:center; gap:.4rem; }
-    .cs-section-label::before { content:""; display:block; width:5px; height:5px; border-radius:50%; background:var(--amber); flex-shrink:0; }
+    .cs-section-label::before { content:""; display:none; }
     .cs-section h2 { font-family:"72 Black",sans-serif; font-size:clamp(1.75rem,2.8vw,2.4rem); line-height:1.12; letter-spacing:-.025em; margin-bottom:1.1rem; color:var(--text); }
     .cs-section p { font-family:"72 Regular",sans-serif; font-size:1.18rem; color:var(--muted); line-height:1.75; margin-bottom:.8rem; max-width:70ch; }
     .cs-section p:last-child { margin-bottom:0; }
-    .cs-section a.inline { color:var(--amber); text-decoration:underline; text-underline-offset:2px; }
-    .cs-visual { margin:2rem 0 0; border-radius:10px; overflow:hidden; border:1px solid var(--border); background:var(--bg-subtle); }
+    .cs-section a.inline { color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
+    .cs-visual { margin:2rem 0 0; border-radius:6px; overflow:hidden; border:1px solid var(--border); background:var(--bg-subtle); }
     .cs-visual img { width:100%; height:auto; display:block; }
-    .cs-caption { font-family:"72 Regular",sans-serif; font-size:.8rem; color:var(--muted); padding:.65rem 1rem; border-top:1px solid var(--border); line-height:1.5; font-style:italic; }
+    .cs-caption { font-family:"72 Regular",sans-serif; font-size:.8rem; color:var(--muted); padding:.65rem 1rem; border-top:1px solid var(--border); line-height:1.5; }
     /* readiness scorecard dimensions */
     .dim-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:.85rem; margin-top:1.25rem; margin-bottom:1.5rem; }
     @media (max-width:640px){ .dim-grid { grid-template-columns:1fr; } }
-    .dim-cell { background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:1rem; border-left:3px solid var(--amber); }
-    .dim-num { font-family:"72 Bold",sans-serif; font-size:.66rem; font-weight:700; color:var(--amber); margin-bottom:.4rem; letter-spacing:.06em; }
+    .dim-cell { background:transparent; border-top:1px solid var(--line); padding:1rem 0 0; }
+    .dim-num { font-family:var(--mono); font-size:.72rem; font-weight:400; color:var(--muted); margin-bottom:.4rem; letter-spacing:.06em; }
     .dim-head { font-family:"72 Black",sans-serif; font-size:1.02rem; font-weight:900; color:var(--text); margin-bottom:.45rem; line-height:1.2; letter-spacing:-.01em; }
     .dim-body { font-family:"72 Regular",sans-serif; font-size:.92rem; color:var(--muted); line-height:1.55; }
     .band-row { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.5rem; }
-    .band { font-family:"72 Regular",sans-serif; font-size:.78rem; color:var(--muted); border:1px solid var(--border); border-radius:100px; padding:.2rem .7rem; }
-    .band b { font-family:"72 Black",sans-serif; color:var(--text); }
+    .band { font-family:var(--mono); font-size:.75rem; color:var(--muted); border:1px solid var(--line); border-radius:3px; padding:.2rem .6rem; }
+    .band b { font-family:var(--mono); font-weight:400; color:var(--ink); }
     .dim-ex { display:flex; align-items:center; gap:.6rem; margin-top:.7rem; }
-    .dim-ex-label { font-family:"72 Bold",sans-serif; font-size:.72rem; font-weight:700; letter-spacing:.02em; color:var(--muted); }
+    .dim-ex-label { font-family:var(--mono); font-size:.75rem; font-weight:400; letter-spacing:.02em; color:var(--muted); }
     .dim-why { font-family:"72 Regular",sans-serif; font-size:.92rem; color:var(--muted); line-height:1.55; margin-top:.55rem; }
     .dim-why b { color:var(--text); font-family:"72 Bold",sans-serif; }
-    .dim-proof { font-family:"72 Regular",sans-serif; font-size:.88rem; color:var(--muted); line-height:1.5; margin-top:.5rem; padding:.5rem .7rem; background:color-mix(in srgb, var(--bg-subtle) 55%, transparent); border-radius:6px; font-style:italic; }
-    .dim-proof b { font-style:normal; font-family:"72 Bold",sans-serif; color:var(--amber); font-size:.88rem; letter-spacing:0; }
+    .dim-proof { font-family:"72 Regular",sans-serif; font-size:.88rem; color:var(--body); line-height:1.5; margin-top:.5rem; padding:.5rem .7rem; background:var(--band); border-left:1px solid var(--line); border-radius:0; }
+    .dim-proof b { font-style:normal; font-family:"72 Bold",sans-serif; color:var(--ink); font-size:.88rem; letter-spacing:0; }
     /* Body scorecard: a single-column numbered list, aligned with the page's vertical rhythm */
     #raScorecard { grid-template-columns:1fr; gap:1.9rem; margin-top:1.4rem; }
     #raScorecard .dim-num { display:inline-block; vertical-align:baseline; margin:0 .55rem 0 0; }
@@ -74,53 +75,53 @@
     #raScorecard .dim-ex { margin-top:.8rem; }
     .contribution-list { list-style:none; margin-top:.5rem; display:flex; flex-direction:column; gap:.75rem; }
     .contribution-list li { display:flex; gap:.75rem; align-items:flex-start; }
-    .cont-num { flex-shrink:0; width:24px; height:24px; background:rgba(227,179,65,.15); color:var(--amber); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:"72 Black",sans-serif; font-size:.7rem; font-weight:900; margin-top:.1rem; }
-    .cont-head { font-family:"72 Black",sans-serif; font-size:1.08rem; font-weight:900; color:var(--text); margin-bottom:.15rem; }
-    .cont-body { font-family:"72 Regular",sans-serif; font-size:1rem; color:var(--muted); line-height:1.65; }
-    .learning-box { background:var(--bg-card); border:1px solid rgba(227,179,65,.25); border-radius:8px; padding:1.9rem; margin-top:1rem; }
-    .learning-box-label { font-family:"72 Black",sans-serif; font-size:.74rem; font-weight:900; color:var(--amber); margin-bottom:.5rem; }
-    .learning-box p { font-family:"72 Regular",sans-serif; font-size:1.08rem; color:var(--muted); line-height:1.75; max-width:unset; }
-    .status-note { font-family:"72 Regular",sans-serif; font-size:.92rem; color:var(--muted); background:var(--bg-subtle); border:1px solid var(--border); border-left:3px solid var(--amber); border-radius:6px; padding:.8rem 1rem; line-height:1.6; margin-top:1rem; max-width:70ch; }
-    .status-note b { color:var(--text); font-family:"72 Black",sans-serif; }
-    .cs-nav { border-top:1px solid var(--bg-subtle); padding:2.5rem 0; }
+    .cont-num { flex-shrink:0; width:24px; height:24px; background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:.72rem; font-weight:400; margin-top:.1rem; }
+    .cont-head { font-family:"72",sans-serif; font-size:1.08rem; font-weight:700; color:var(--ink); margin-bottom:.15rem; }
+    .cont-body { font-family:"72 Regular",sans-serif; font-size:1rem; color:var(--body); line-height:1.65; }
+    .learning-box { background:var(--band); border:0; border-radius:0; padding:1.9rem; margin-top:1rem; }
+    .learning-box-label { font-family:var(--mono); font-size:.8125rem; font-weight:400; color:var(--muted); margin-bottom:.5rem; }
+    .learning-box p { font-family:"72 Regular",sans-serif; font-size:1.08rem; color:var(--body); line-height:1.75; max-width:unset; }
+    .status-note { font-family:"72 Regular",sans-serif; font-size:.92rem; color:var(--body); background:var(--band); border:0; border-left:1px solid var(--ink); border-radius:0; padding:.8rem 1rem; line-height:1.6; margin-top:1rem; max-width:70ch; }
+    .status-note b { color:var(--ink); font-family:"72 Bold",sans-serif; }
+    .cs-nav { border-top:1px solid var(--line); padding:2.5rem 0; }
     .cs-nav-inner { display:flex; justify-content:space-between; gap:1rem; width:100%; }
     .cs-nav-link { display:flex; flex-direction:column; gap:.2rem; }
     .cs-nav-direction { font-family:"72 Black",sans-serif; font-size:.72rem; font-weight:900; color:var(--muted); }
-    .cs-nav-title { font-family:"72 Regular",sans-serif; font-size:1.1rem; color:var(--amber); }
+    .cs-nav-title { font-family:"72 Regular",sans-serif; font-size:1.1rem; color:var(--ink); }
     .cs-nav-link:hover .cs-nav-title { text-decoration:underline; }
     .cs-nav-link.right { text-align:right; }
     /* readiness assessment console (animated) */
     .ra { margin:2.25rem 0 0; }
-    .ra-card { background:var(--bg-card); border:1px solid var(--divider,var(--border)); border-radius:var(--radius,12px); overflow:hidden; box-shadow:var(--shadow-rest); }
-    .ra-bar { display:flex; align-items:center; gap:.4rem; padding:.7rem .9rem; background:color-mix(in srgb, var(--bg-subtle) 55%, transparent); border-bottom:1px solid var(--border); }
-    .ra-dot { width:11px; height:11px; border-radius:50%; }
-    .ra-bar-title { margin-left:.55rem; font-family:"72 Regular",sans-serif; font-size:.78rem; color:var(--muted); }
+    .ra-card { background:#fff; border:1px solid var(--line); border-radius:6px; overflow:hidden; box-shadow:none; }
+    .ra-bar { display:flex; align-items:center; gap:.4rem; padding:.7rem .9rem; background:var(--band); border-bottom:1px solid var(--border); }
+    .ra-dot { width:8px; height:8px; border-radius:50%; background:#c4cad1 !important; }
+    .ra-bar-title { margin-left:.55rem; font-family:var(--mono); font-size:.78rem; color:var(--muted); }
     .ra-body { padding:1.3rem 1.4rem 1.5rem; height:520px; max-height:62vh; overflow-y:auto; scroll-behavior:smooth; }
     /* artificial Jira ticket */
-    .ra-ticket { background:color-mix(in srgb, var(--bg-subtle) 55%, transparent); border-radius:8px; padding:.85rem 1rem; margin-bottom:1.1rem; }
-    .ra-ticket-src { display:inline-flex; align-items:center; gap:.3rem; font-family:"72 Black",sans-serif; font-size:.64rem; font-weight:900; letter-spacing:.06em; color:var(--amber); margin-bottom:.35rem; }
+    .ra-ticket { background:var(--band); border-radius:0; padding:.85rem 1rem; margin-bottom:1.1rem; }
+    .ra-ticket-src { display:inline-flex; align-items:center; gap:.3rem; font-family:var(--mono); font-size:.72rem; font-weight:400; letter-spacing:.02em; color:var(--accent); margin-bottom:.35rem; }
     .ra-ticket-src:hover { text-decoration:underline; }
     .ra-ticket-title { font-family:"72 Black",sans-serif; font-size:1.02rem; color:var(--text); margin-bottom:.2rem; line-height:1.25; }
-    .ra-ticket-meta { font-family:"72 Regular",sans-serif; font-size:.74rem; color:var(--faint); }
+    .ra-ticket-meta { font-family:"72 Regular",sans-serif; font-size:.74rem; color:var(--muted); }
     .ra-ticket-body { margin-top:.65rem; }
-    .ra-ticket-h { font-family:"72 Black",sans-serif; font-size:.62rem; font-weight:900; letter-spacing:.05em; color:var(--muted); margin:.55rem 0 .2rem; }
+    .ra-ticket-h { font-family:var(--mono); font-size:.7rem; font-weight:400; letter-spacing:.02em; color:var(--muted); margin:.55rem 0 .2rem; }
     .ra-ticket-body p { font-family:"72 Regular",sans-serif; font-size:.86rem; color:var(--muted); line-height:1.5; margin:0; }
     .ra-ticket-ac { list-style:none; margin:.15rem 0 0; padding:0; display:flex; flex-direction:column; gap:.22rem; }
     .ra-ticket-ac li { position:relative; padding-left:1.05rem; font-family:"72 Regular",sans-serif; font-size:.84rem; color:var(--muted); line-height:1.45; }
-    .ra-ticket-ac li::before { content:"\2610"; position:absolute; left:0; color:var(--amber); }
+    .ra-ticket-ac li::before { content:"\2610"; position:absolute; left:0; color:var(--muted); }
     .ra-ticket-labels { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.55rem; }
-    .ra-ticket-labels span { font-family:"72 Regular",sans-serif; font-size:.66rem; color:var(--muted); background:color-mix(in srgb, var(--bg-subtle) 70%, transparent); border:1px solid var(--border); border-radius:4px; padding:.1rem .45rem; }
-    .ra-cmd { font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.86rem; color:var(--text); margin-bottom:.5rem; min-height:1.3em; }
-    .ra-cmd .p { color:var(--amber); font-weight:700; }
-    .ra-caret { display:inline-block; width:.5em; height:1.02em; vertical-align:-.15em; background:var(--amber); margin-left:.1em; animation:raBlink 1s steps(1) infinite; }
+    .ra-ticket-labels span { font-family:var(--mono); font-size:.68rem; color:var(--muted); background:#fff; border:1px solid var(--border); border-radius:4px; padding:.1rem .45rem; }
+    .ra-cmd { font-family:var(--mono); font-size:.86rem; color:var(--text); margin-bottom:.5rem; min-height:1.3em; }
+    .ra-cmd .p { color:var(--muted); font-weight:400; }
+    .ra-caret { display:inline-block; width:.5em; height:1.02em; vertical-align:-.15em; background:var(--ink); margin-left:.1em; animation:raBlink 1s steps(1) infinite; }
     @keyframes raBlink { 50% { opacity:0; } }
     /* thinking log */
-    .ra-log { font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.8rem; color:var(--muted); line-height:1.7; margin-bottom:1rem; }
+    .ra-log { font-family:var(--mono); font-size:.8rem; color:var(--muted); line-height:1.7; margin-bottom:1rem; }
     .ra-log .ln { display:block; white-space:pre-wrap; }
-    .ra-log .tk { color:var(--amber); }
+    .ra-log .tk { color:var(--ink); }
     .ra-log .ok { color:var(--green); }
     /* rubric legend */
-    .ra-rubric { font-family:"72 Regular",sans-serif; font-size:.8rem; color:var(--muted); line-height:1.55; padding:.65rem .85rem; background:color-mix(in srgb, var(--bg-subtle) 55%, transparent); border:1px solid var(--border); border-radius:6px; margin-bottom:1.15rem; }
+    .ra-rubric { font-family:"72 Regular",sans-serif; font-size:.8rem; color:var(--muted); line-height:1.55; padding:.65rem .85rem; background:var(--band); border:0; border-radius:0; margin-bottom:1.15rem; }
     .ra-rubric b { color:var(--text); font-family:"72 Black",sans-serif; }
     .ra-dims { display:flex; flex-direction:column; gap:1rem; }
     .ra-dim { display:grid; grid-template-columns:1fr auto; grid-template-areas:"name right" "def def" "ev ev"; column-gap:.9rem; row-gap:.2rem; align-items:center; }
@@ -128,51 +129,124 @@
     .ra-dim-def { grid-area:def; font-family:"72 Regular",sans-serif; font-size:.78rem; color:var(--muted); line-height:1.4; }
     .ra-right { grid-area:right; display:inline-flex; align-items:center; gap:.65rem; }
     .ra-pips { display:inline-flex; gap:.26rem; }
-    .ra-pip { width:.68rem; height:.68rem; border-radius:50%; border:1.5px solid color-mix(in srgb, var(--amber) 42%, var(--border)); background:transparent; transition:background .3s ease, border-color .3s ease; }
-    .ra-pip.is-on { background:var(--amber); border-color:var(--amber); }
-    .ra-score { font-family:"72 Black",sans-serif; font-size:.82rem; color:var(--muted); min-width:2.4em; text-align:right; }
-    .ra-ev { grid-area:ev; font-family:"72 Regular",sans-serif; font-size:.78rem; color:var(--faint); line-height:1.45; }
-    .ra-ev b { color:var(--amber); font-family:"72 Black",sans-serif; font-size:.72rem; letter-spacing:.03em; }
+    .ra-pip { width:.62rem; height:.62rem; border-radius:50%; border:1px solid #b5bcc4; background:transparent; transition:background .3s ease, border-color .3s ease; }
+    .ra-pip.is-on { background:var(--ink); border-color:var(--ink); }
+    .ra-score { font-family:var(--mono); font-size:.8rem; color:var(--ink); min-width:2.4em; text-align:right; }
+    .ra-ev { grid-area:ev; font-family:"72 Regular",sans-serif; font-size:.78rem; color:var(--muted); line-height:1.45; }
+    .ra-ev b { color:var(--ink); font-family:"72 Bold",sans-serif; font-size:.74rem; letter-spacing:0; }
     .ra-sep { height:1px; background:var(--border); margin:1.1rem 0; }
     .ra-out { display:flex; flex-direction:column; gap:.75rem; }
     .ra-out-top { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
     .ra-why { font-family:"72 Regular",sans-serif; font-size:.86rem; color:var(--muted); line-height:1.55; max-width:72ch; }
     .ra-why b { color:var(--text); font-family:"72 Black",sans-serif; }
-    .ra-total { font-family:"72 Black",sans-serif; font-size:1.55rem; color:var(--text); line-height:1; }
+    .ra-total { font-family:"72 Black",sans-serif; font-size:1.55rem; color:var(--ink); line-height:1; }
     .ra-total span { font-size:.9rem; color:var(--muted); }
-    .ra-verdict { font-family:"72 Black",sans-serif; font-size:.72rem; font-weight:900; letter-spacing:.02em; padding:.28rem .72rem; border-radius:100px; background:color-mix(in srgb, var(--amber) 16%, transparent); color:var(--amber); border:1px solid color-mix(in srgb, var(--amber) 45%, transparent); }
+    .ra-verdict { font-family:var(--mono); font-size:.75rem; font-weight:400; letter-spacing:.02em; padding:.22rem .6rem; border-radius:3px; background:transparent; color:var(--amber); border:1px solid currentColor; }
     .ra-route { font-family:"72 Regular",sans-serif; font-size:.86rem; color:var(--muted); line-height:1.55; }
     .ra-route b { color:var(--text); font-family:"72 Black",sans-serif; }
-    .ra-cap { font-family:"72 Regular",sans-serif; font-size:.8rem; color:var(--muted); font-style:italic; margin-top:.9rem; line-height:1.5; max-width:70ch; }
+    .ra-cap { font-family:"72 Regular",sans-serif; font-size:.8rem; color:var(--muted); margin-top:.9rem; line-height:1.5; max-width:70ch; }
     .ra-hide { display:none !important; }
     .ra-reveal { animation:raIn .42s ease both; }
     @keyframes raIn { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:none; } }
     .ra-body::-webkit-scrollbar { width:9px; }
-    .ra-body::-webkit-scrollbar-thumb { background:color-mix(in srgb, var(--border) 85%, transparent); border-radius:5px; }
+    .ra-body::-webkit-scrollbar-thumb { background:var(--line); border-radius:5px; }
     @media (prefers-reduced-motion: reduce){ .ra-body { scroll-behavior:auto; } .ra-reveal { animation:none; } }
     @media (max-width:640px){ .ra-body { height:440px; } .ra-dim-name { font-size:.9rem; } .ra-ev, .ra-dim-def { font-size:.74rem; } }
+    /* method section: score stacking animation */
+    .an { margin:1.6rem 0 0; }
+    .an-card { border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#fff; }
+    .an-bar { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.6rem .9rem; background:var(--band); border-bottom:1px solid var(--border); }
+    .an-title { font-family:var(--mono); font-size:.78rem; color:var(--muted); }
+    .an-replay { font-family:var(--mono); font-size:.72rem; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:3px; padding:.15rem .6rem; cursor:pointer; }
+    .an-replay:hover { color:var(--ink); border-color:var(--muted); }
+    .an-stage { padding:1.4rem 1.5rem 1.6rem; }
+    .an-cap { font-family:"72 Regular",sans-serif; font-size:.8rem; color:var(--muted); margin-top:.9rem; line-height:1.5; max-width:70ch; }
+    .a-rows { display:flex; flex-direction:column; gap:.7rem; }
+    .a-row { display:grid; grid-template-columns:minmax(0,1fr) auto 2.6rem; align-items:center; column-gap:.9rem; transition:opacity .35s ease; }
+    .a-row.is-idle { opacity:.32; }
+    .a-row.is-quiet { opacity:.42; }
+    .a-name { font-family:"72 Bold",sans-serif; font-size:.92rem; color:var(--text); transition:color .3s ease; }
+    .a-sc { font-family:var(--mono); font-size:.8rem; color:var(--ink); text-align:right; }
+    .a-row.weak .a-name { color:var(--amber); }
+    .a-row.weak .ra-pip.is-on { background:var(--amber); border-color:var(--amber); }
+    .a-sum { display:flex; align-items:baseline; gap:.9rem; margin:1.4rem 0 .6rem; flex-wrap:wrap; }
+    .a-total { font-family:"72 Black",sans-serif; font-size:1.55rem; color:var(--ink); line-height:1; }
+    .a-total > span:last-child { font-size:.9rem; color:var(--muted); }
+    .a-verdict { font-family:var(--mono); font-size:.75rem; letter-spacing:.02em; padding:.22rem .6rem; border-radius:3px; color:var(--amber); border:1px solid currentColor; }
+    .a-bar { display:flex; height:22px; background:var(--band); border:1px solid var(--line); overflow:hidden; }
+    .a-seg { display:block; width:0; height:100%; background:var(--ink); box-shadow:inset -2px 0 #fff; transition:width .12s linear, background .3s ease; }
+    .a-seg.weak { background:var(--amber); }
+    .a-zones { display:grid; grid-template-columns:50% 28% 22%; margin-top:.45rem; font-family:var(--mono); font-size:.72rem; color:var(--faint); }
+    .a-zone { padding:.15rem 0 .15rem .45rem; border-left:1px solid var(--line); transition:color .25s ease; }
+    .a-zone b { font-weight:400; }
+    .a-zone.on { color:var(--ink); }
+    .a-next { margin-top:1.1rem; font-family:"72 Regular",sans-serif; font-size:.9rem; color:var(--body); line-height:1.55; padding:.6rem .85rem; background:var(--band); border-left:1px solid var(--amber); max-width:68ch; }
+    .a-next b { font-family:"72 Bold",sans-serif; color:var(--ink); }
+    .fade-in { opacity:0; transform:translateY(4px); transition:opacity .45s ease, transform .45s ease; }
+    .fade-in.is-in { opacity:1; transform:none; }
+    /* outcome section: when the scope question gets asked */
+    .c-top { position:relative; height:4.3rem; }
+    .c-token { position:absolute; top:0; left:53%; white-space:nowrap; font-family:var(--mono); font-size:.74rem; color:var(--ink); background:#fff; border:1px solid var(--ink); border-radius:3px; padding:.3rem .65rem; opacity:0; transition:left .8s cubic-bezier(.5,0,.2,1), opacity .4s ease; }
+    .c-token::after { content:""; position:absolute; left:1rem; bottom:-7px; width:1px; height:7px; background:var(--ink); }
+    .c-token.is-in { opacity:1; }
+    .c-plot { position:relative; display:grid; grid-template-columns:repeat(4,1fr); height:150px; border-bottom:1px solid var(--ink); }
+    .c-col { display:flex; align-items:flex-end; justify-content:center; padding:0 12%; }
+    .c-barx { width:100%; height:0; background:#c4cad1; border:1px solid transparent; transition:height .6s cubic-bezier(.2,.7,.2,1), background .4s ease, border-color .4s ease; }
+    .c-barx.is-ink { background:var(--ink); }
+    .c-barx.is-ghost { background:transparent; border:1px dashed #9aa3ad; border-bottom:0; }
+    .c-axis { display:grid; grid-template-columns:repeat(4,1fr); margin-top:.5rem; text-align:center; font-family:var(--mono); font-size:.76rem; color:var(--muted); }
+    .c-axis span { position:relative; padding-top:.15rem; transition:color .3s ease; }
+    .c-axis span.on { color:var(--ink); }
+    .c-ylab { position:absolute; bottom:calc(100% + .35rem); right:0; font-family:var(--mono); font-size:.68rem; color:var(--faint); }
+    .c-gate { position:absolute; left:0; width:25%; top:.4rem; display:flex; justify-content:flex-end; padding-right:.45rem; }
+    .c-gate-chip { font-family:var(--mono); font-size:.7rem; color:var(--amber); border:1px solid currentColor; border-radius:3px; padding:.12rem .5rem; background:#fff; white-space:nowrap; }
+    .c-gate-line { position:absolute; left:25%; top:0; bottom:0; border-left:1px dashed var(--amber); opacity:0; transition:opacity .5s ease; }
+    .c-gate-line.is-in { opacity:1; }
+    .c-note { margin-top:1.1rem; min-height:2.9em; font-family:"72 Regular",sans-serif; font-size:.92rem; line-height:1.55; color:var(--body); transition:opacity .3s ease; max-width:66ch; }
+    .c-note b { font-family:"72 Bold",sans-serif; color:var(--ink); }
+    @media (max-width:640px){ .c-gate { width:auto; padding-right:0; justify-content:flex-start; } .c-token { font-size:.64rem; padding:.25rem .45rem; } .c-plot { height:120px; } }
+    @media (max-width:640px){ .an-stage { padding:1.1rem 1rem 1.3rem; } .a-zones { font-size:.62rem; } .a-name { font-size:.86rem; } }
   </style>
   <link rel="stylesheet" href="../theme.css">
   <link rel="stylesheet" href="../detail.css">
-  <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='dark')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../case.css">
+  <style>
+    /* Shorter case layout: summary grid and details */
+    html[data-theme="light"] .cs-hero .cs-summary-grid { grid-template-columns:repeat(4,1fr); }
+    @media (max-width:900px){ html[data-theme="light"] .cs-hero .cs-summary-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:640px){ html[data-theme="light"] .cs-hero .cs-summary-grid { grid-template-columns:1fr; } }
+    .cs-more { margin-top:1.5rem; }
+    .cs-more .cs-section-label { margin-bottom:.4rem; }
+    .cs-details { border-top:1px solid var(--line); }
+    .cs-more > .cs-details:last-child, .cs-section > .cs-details:last-child { border-bottom:1px solid var(--line); }
+    .cs-details > summary { list-style:none; cursor:pointer; display:block; position:relative; padding:1.15rem 2.5rem 1.15rem 0; }
+    .cs-details > summary::-webkit-details-marker { display:none; }
+    .cs-details > summary::after { content:""; position:absolute; right:.35rem; top:1.6rem; width:.6rem; height:.6rem; border-right:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(45deg); transition:transform .2s ease; }
+    .cs-details[open] > summary::after { transform:rotate(-135deg); top:1.9rem; }
+    .cs-details > summary:hover .sum-title { color:var(--accent); }
+    .sum-label { display:block; font-family:var(--mono); font-size:.8125rem; letter-spacing:.02em; color:var(--muted); margin-bottom:.3rem; }
+    .cs-section .cs-details > summary .sum-title { display:block; font-family:"72",system-ui,sans-serif; font-weight:600; font-size:clamp(1.25rem,2vw,1.5rem); line-height:1.25; letter-spacing:-.015em; color:var(--ink); margin:0 0 .3rem; transition:color .15s ease; }
+    .sum-teaser { display:block; font-size:1rem; line-height:1.55; color:var(--body); max-width:70ch; }
+    .cs-details-body { padding:.25rem 0 2rem; }
+    .cs-details-body > .cs-visual:first-child { margin-top:.5rem; }
+    @media (prefers-reduced-motion: reduce){ .cs-details > summary::after, .sum-title { transition:none; } }
+  </style>
 </head>
 <body>
-<button class="theme-fab" id="themeFab" aria-label="Switch between light and dark theme" aria-pressed="false" title="Toggle light / dark">
-  <svg class="icon-sun" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm0-1.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM8 0a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 0Zm0 13a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 13Zm8-5a.75.75 0 0 1-.75.75h-1a.75.75 0 0 1 0-1.5h1A.75.75 0 0 1 16 8ZM3 8a.75.75 0 0 1-.75.75h-1a.75.75 0 0 1 0-1.5h1A.75.75 0 0 1 3 8Zm10.657-5.657a.75.75 0 0 1 0 1.061l-.708.708a.75.75 0 1 1-1.06-1.061l.707-.708a.75.75 0 0 1 1.06 0ZM4.111 11.889a.75.75 0 0 1 0 1.06l-.707.708a.75.75 0 0 1-1.061-1.06l.708-.708a.75.75 0 0 1 1.06 0Zm9.546 1.768a.75.75 0 0 1-1.06 0l-.708-.708a.75.75 0 0 1 1.06-1.06l.708.707a.75.75 0 0 1 0 1.06ZM4.111 4.111a.75.75 0 0 1-1.06 0l-.708-.707a.75.75 0 0 1 1.06-1.061l.708.708a.75.75 0 0 1 0 1.06Z"/></svg>
-  <svg class="icon-moon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9.598 1.591a.75.75 0 0 1 .785-.175 7 7 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.5 5.5 0 1 0 7.678-7.678Z"/></svg>
-</button>
-
-<header class="topbar" role="banner">
-  <div class="wrap topbar-inner">
-    <a href="../index.html" class="topbar-back" aria-label="Back to portfolio home">
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06Z"/></svg>
-      Back
-    </a>
-    <span class="topbar-title">DesignOps · Cloud ALM</span>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="wordmark" href="../index.html">Stephan<br>Albrecht</a>
+    <ul>
+      <li><a href="../index.html#work" aria-current="page">Work</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#more">More work</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
 </header>
 
-<main>
+<main id="main">
 <article>
 <section class="cs-hero">
   <div class="wrap">
@@ -182,8 +256,9 @@
     <p class="cs-context">SAP · Cloud ALM UX chapter · 2024–Present</p>
     <div class="cs-summary-grid">
       <div class="cs-summary-cell" data-beat="problem"><div class="cs-summary-label">What</div><div class="cs-summary-value">A design-readiness scorecard and a mentoring model across six product teams</div></div>
-      <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">Mechanism</div><div class="cs-summary-value">Readiness scored per epic at intake, so scope decisions move earlier</div></div>
-      <div class="cs-summary-cell" data-beat="build"><div class="cs-summary-label">The move</div><div class="cs-summary-value">Make quality a property of how the team ships, not of who is in the room</div></div>
+      <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">Method</div><div class="cs-summary-value">Readiness scored per epic at intake, so scope decisions move earlier</div></div>
+      <div class="cs-summary-cell" data-beat="outcome"><div class="cs-summary-label">Result</div><div class="cs-summary-value">Scope decided earlier, fewer late reversals, a shared language for readiness; qualitative, no headline metric</div></div>
+      <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">My role</div><div class="cs-summary-value">Built the readiness scorecard, lead UX across six product teams, mentor four designers</div></div>
     </div>
     <figure class="ra" id="raConsole" role="img" aria-label="An assessment console. The ux-assess skill fetches a mock Jira story DEMO-1487, 'Bulk-close resolved alerts from the worklist', reads its description and acceptance criteria, then scores five readiness dimensions one to five each: User Value 4, User Context 3, Scope Definition 2, Change Footprint 4, UX Risk and Unknowns 3, for a total of 16 out of 25. The verdict is Needs refinement, with Scope Definition the weakest dimension, so the next action is to run a story-assessment skill.">
       <div class="ra-card">
@@ -259,13 +334,7 @@
 <section class="cs-body">
   <div class="wrap">
 
-    <div class="cs-section">
-      <div class="cs-section-label">The discipline</div>
-      <h2>What DesignOps means here</h2>
-      <p>DesignOps is the work of making design quality a property of how teams ship, not of who happens to be in the room. Across six product teams I run it on four fronts: an intake gate that scores design-readiness before build, a standard encoded as a shared rubric rather than taste, the people who carry that standard through mentoring, and the tooling they install and run. The rest of this page walks those fronts.</p>
-    </div>
-
-    <div class="cs-section" data-beat="problem">
+    <div class="cs-section" data-beat="problem" id="problem">
       <div class="cs-section-label">The challenge</div>
       <h2>Design quality rode on who happened to be in the room</h2>
       <p>Leading UX across six product teams, the same pattern kept repeating: design quality depended on which designer, or whether I, was close to a given epic. Gaps in a requirement surfaced late, during build, as rework and scope changes that were expensive precisely because they arrived after decisions had hardened.</p>
@@ -273,10 +342,33 @@
       <p>This page is the operating-model and people side of my DesignOps practice. The tooling side, a shared registry of runnable UX skills, is its own case study: <a class="inline" href="scaling-design-practice.html">a shared UX Skills Registry</a>.</p>
     </div>
 
-    <div class="cs-section" data-beat="problem">
-      <div class="cs-section-label">What I built</div>
-      <h2>A design-readiness scorecard, scored per epic at intake</h2>
-      <p>Before an epic goes into design, it gets scored on five readiness dimensions, one to five each, for a total out of twenty-five. The score produces a shared read, Ready, Needs refinement, or Blocked, so the team decides what is ready to design <em>before</em> build, not during it. Every score is evidence-based, justified against a quote or a specific observation, so it's a conversation about the work, not a matter of taste. The console above shows a full run; here is what each dimension checks, with how DEMO-1487 scored on it.</p>
+    <div class="cs-section" data-beat="approach" id="scorecard">
+      <div class="cs-section-label">The method</div>
+      <h2>Every epic is scored on five readiness dimensions before it goes into design</h2>
+      <p>Each dimension is scored one to five, for a total out of twenty-five. The score produces a shared read, Ready, Needs refinement, or Blocked, so the team decides what is ready to design <em>before</em> build, not during it. Every score is evidence-based, justified against a quote or a specific observation, so it's a conversation about the work, not a matter of taste.</p>
+      <figure class="an" id="scoreStack" role="img" aria-label="Animation: five dimensions are scored 4, 3, 2, 4 and 3. Their scores stack into one bar that reaches 16 out of 25, landing in the Needs refinement band. Scope Definition, the weakest dimension at 2, is highlighted as the next to-do.">
+        <div class="an-card">
+          <div class="an-bar"><span class="an-title">readiness &middot; score and band</span><button type="button" class="an-replay">Replay</button></div>
+          <div class="an-stage">
+            <div class="a-rows">
+              <div class="a-row"><span class="a-name">User Value</span><span class="ra-pips"><i class="ra-pip"></i><i class="ra-pip"></i><i class="ra-pip"></i><i class="ra-pip"></i><i class="ra-pip"></i></span><span class="a-sc">4/5</span></div>
+              <div class="a-row"><span class="a-name">User Context</span><span class="ra-pips"><i class="ra-pip"></i><i class="ra-pip"></i><i class="ra-pip"></i><i class="ra-pip"></i><i class="ra-pip"></i></span><span class="a-sc">3/5</span></div>
+              <div class="a-row"><span class="a-name">Scope Definition</span><span class="ra-pips"><i class="ra-pip"></i><i class="ra-pip"></i><i class="ra-pip"></i><i class="ra-pip"></i><i class="ra-pip"></i></span><span class="a-sc">2/5</span></div>
+              <div class="a-row"><span class="a-name">Change Footprint</span><span class="ra-pips"><i class="ra-pip"></i><i class="ra-pip"></i><i class="ra-pip"></i><i class="ra-pip"></i><i class="ra-pip"></i></span><span class="a-sc">4/5</span></div>
+              <div class="a-row"><span class="a-name">UX Risk &amp; Unknowns</span><span class="ra-pips"><i class="ra-pip"></i><i class="ra-pip"></i><i class="ra-pip"></i><i class="ra-pip"></i><i class="ra-pip"></i></span><span class="a-sc">3/5</span></div>
+            </div>
+            <div class="a-sum"><div class="a-total"><span class="a-n">0</span><span>/25</span></div><div class="a-verdict fade-in">Needs refinement</div></div>
+            <div class="a-bar"><i class="a-seg"></i><i class="a-seg"></i><i class="a-seg"></i><i class="a-seg"></i><i class="a-seg"></i></div>
+            <div class="a-zones"><span class="a-zone"><b>&le;12</b> Blocked</span><span class="a-zone"><b>13&ndash;19</b> Needs refinement</span><span class="a-zone"><b>20&ndash;25</b> Ready</span></div>
+            <div class="a-next fade-in"><b>Weakest dimension: Scope Definition.</b> The low score is also the to-do, so scope gets tightened before design starts.</div>
+          </div>
+        </div>
+        <figcaption class="an-cap">How a score is read: five dimensions add up to one total, the total lands in a band, and the weakest dimension becomes the to-do. Same sample story as the console above.</figcaption>
+      </figure>
+      <p style="margin-top:1.4rem;">Because the scorecard names <em>which</em> dimension is weak, it doubles as a to-do: a low Scope Definition score is a different conversation from a low UX Risk score. It moves the expensive decisions, "is this clear enough to build?", to the cheapest possible moment.</p>
+      <details class="cs-details" id="dimensions">
+        <summary><span class="sum-label">The five dimensions</span><span class="sum-title">What each dimension checks, scored on DEMO-1487</span><span class="sum-teaser">The console above shows a full run; here is each dimension's question, why the sample story scored as it did, and the ticket line behind it.</span></summary>
+        <div class="cs-details-body">
       <div class="dim-grid" id="raScorecard">
         <div class="dim-cell">
           <div class="dim-num">01</div>
@@ -319,24 +411,13 @@
           <div class="dim-ex" data-ex="3"><span class="ra-pips"><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip"></i><i class="ra-pip"></i></span><span class="dim-ex-label">DEMO-1487 &middot; 3/5</span></div>
         </div>
       </div>
-      <div class="band-row">
-        <span class="band"><b>20–25</b> Ready</span>
-        <span class="band"><b>13–19</b> Needs refinement</span>
-        <span class="band"><b>≤12</b> Blocked</span>
-      </div>
-      <p style="margin-top:1.4rem;">Because the scorecard names <em>which</em> dimension is weak, it doubles as a to-do: a low Scope Definition score is a different conversation from a low UX Risk score. It moves the expensive decisions, "is this clear enough to build?", to the cheapest possible moment.</p>
+        </div>
+      </details>
     </div>
 
-    <div class="cs-section" data-beat="approach">
-      <div class="cs-section-label">How it connects</div>
-      <h2>The scorecard is the gate; the Registry is the toolbox</h2>
-      <p>These are two layers of one DesignOps practice. The scorecard is the operating model, how teams decide what is ready. The <a class="inline" href="scaling-design-practice.html">UX Skills Registry</a> is the tooling, what a designer installs and runs. They meet at the gap: when a dimension scores low, that is exactly what routes a designer to the matching runnable skill, a story-assessment skill for a thin requirement, a research skill for weak User Context.</p>
-      <p>So readiness isn't a report that gets filed. It's an intake gate that hands the designer their next concrete action, with the tool to do it already in reach.</p>
-    </div>
-
-    <div class="cs-section" data-beat="build">
+    <div class="cs-section" data-beat="build" id="people">
       <div class="cs-section-label">Growing the people</div>
-      <h2>A method the team carries, not one that lives in my head</h2>
+      <h2>Four designers learn the readiness call by scoring real epics with me</h2>
       <p>An operating model only scales if the people do. I mentor four designers, and the readiness reviews double as the teaching surface: we score real epics together, so judgment transfers through the work instead of through a document.</p>
       <ul class="contribution-list">
         <li><span class="cont-num" aria-hidden="true">1</span><div>
@@ -354,24 +435,58 @@
       </ul>
     </div>
 
-    <div class="cs-section" data-beat="outcome">
+    <div class="cs-section" data-beat="outcome" id="outcome">
       <div class="cs-section-label">Outcome &amp; status</div>
-      <h2>Where it stands</h2>
-      <p>The scorecard and the mentoring model are lived practice across six product teams: readiness is decided earlier, the weak dimension is named before build, and the standard holds without routing every call through one person.</p>
+      <h2>Across six teams, readiness is decided before build, not during it</h2>
+      <p>The scorecard and the mentoring model are lived practice across six product teams: the weak dimension is named before build, and the standard holds without routing every call through one person.</p>
+      <figure class="an" id="scopeCost" role="img" aria-label="Animation: a bar chart of the relative cost of changing scope rises from intake to design, build and release. The question 'Is this clear enough to build?' first appears at build, where it is expensive, then moves to intake behind the readiness scorecard, where it is cheapest.">
+        <div class="an-card">
+          <div class="an-bar"><span class="an-title">when the scope question gets asked</span><button type="button" class="an-replay">Replay</button></div>
+          <div class="an-stage">
+            <div class="c-top"><div class="c-token">Is this clear enough to build?</div></div>
+            <div class="c-plot">
+              <span class="c-ylab">relative cost of changing scope</span>
+              <div class="c-col"><div class="c-barx" data-h="12"></div></div>
+              <div class="c-col"><div class="c-barx" data-h="30"></div></div>
+              <div class="c-col"><div class="c-barx" data-h="62"></div></div>
+              <div class="c-col"><div class="c-barx" data-h="100"></div></div>
+            </div>
+            <div class="c-axis"><span>Intake</span><span>Design</span><span>Build</span><span>Release</span></div>
+            <div class="c-note"></div>
+          </div>
+        </div>
+        <figcaption class="an-cap">Illustrative shape, not measured data.</figcaption>
+      </figure>
       <p class="status-note"><b>Honest framing:</b> the impact is organisational and qualitative, scope decided earlier, fewer late reversals, a shared language for "is this ready to design?". I haven't attached a headline metric because I wouldn't want to invent one. The strongest evidence on request is the scorecard itself and the epics it has been run on.</p>
     </div>
 
-    <div class="cs-section" data-beat="outcome">
+    <div class="cs-section" data-beat="outcome" id="learned">
       <div class="cs-section-label">What I learned</div>
-      <h2>Reflections</h2>
+      <h2>The best outcome of design leadership is that fewer decisions need the lead</h2>
       <div class="learning-box">
         <div class="learning-box-label">Encode the standard, then grow people who carry it</div>
         <ul class="learning-list">
           <li>At this scale the instinct is to review everything. That doesn't scale, and it makes quality depend on one person being available.</li>
           <li>The durable move is to encode readiness into how teams decide, then mentor the people who own that decision, so the standard travels with the team.</li>
-          <li>The best outcome of design leadership is that fewer decisions need the lead, not more.</li>
         </ul>
       </div>
+    </div>
+
+    <div class="cs-section cs-more" data-beat="build" id="more">
+      <div class="cs-section-label">Go deeper</div>
+      <details class="cs-details" id="discipline">
+        <summary><span class="sum-label">The discipline</span><span class="sum-title">What DesignOps means here</span><span class="sum-teaser">Four fronts: an intake gate, a shared rubric, mentoring, and the tooling designers install and run.</span></summary>
+        <div class="cs-details-body">
+      <p>DesignOps is the work of making design quality a property of how teams ship, not of who happens to be in the room. Across six product teams I run it on four fronts: an intake gate that scores design-readiness before build, a standard encoded as a shared rubric rather than taste, the people who carry that standard through mentoring, and the tooling they install and run.</p>
+        </div>
+      </details>
+      <details class="cs-details" id="connects">
+        <summary><span class="sum-label">How it connects</span><span class="sum-title">The scorecard is the gate; the Registry is the toolbox</span><span class="sum-teaser">Two layers of one practice: how teams decide what is ready, and what designers run.</span></summary>
+        <div class="cs-details-body">
+      <p>The scorecard and the <a class="inline" href="scaling-design-practice.html">UX Skills Registry</a> are two layers of one practice. The scorecard is the operating model, how teams decide what is ready. The Registry is the tooling, what a designer installs and runs. They meet at the gap: a low-scoring dimension routes the designer to the matching runnable skill, a story-assessment skill for a thin requirement, a research skill for weak User Context.</p>
+      <p>So readiness isn't a report that gets filed. It's an intake gate that hands the designer their next concrete action, with the tool to do it already in reach.</p>
+        </div>
+      </details>
     </div>
 
   </div>
@@ -527,7 +642,129 @@
   }, { threshold: .35 });
   io.observe(grid);
 })();
+
+/* Method section: stack five scores into one total and band, then flag the weakest */
+(function(){
+  var fig = document.getElementById('scoreStack');
+  if (!fig) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var S = [4,3,2,4,3], WEAK = 2, timers = [];
+  function $$(sel, r){ return [].slice.call((r || fig).querySelectorAll(sel)); }
+  var rows = $$('.a-row'), segs = $$('.a-seg'), zones = $$('.a-zone');
+  var n = fig.querySelector('.a-n'), verdict = fig.querySelector('.a-verdict'), next = fig.querySelector('.a-next'), btn = fig.querySelector('.an-replay');
+  function after(ms, fn){ timers.push(setTimeout(fn, ms)); }
+  function pips(r){ return $$('.ra-pip', r); }
+  function setTotal(v){
+    n.textContent = v;
+    var z = v === 0 ? -1 : v <= 12 ? 0 : v <= 19 ? 1 : 2;
+    zones.forEach(function(el, i){ el.classList.toggle('on', i === z); });
+  }
+  function weak(on){
+    rows[WEAK].classList.toggle('weak', on); segs[WEAK].classList.toggle('weak', on);
+    rows.forEach(function(r, i){ if (i !== WEAK) r.classList.toggle('is-quiet', on); });
+    next.classList.toggle('is-in', on);
+  }
+  function final(){
+    rows.forEach(function(r, i){ r.classList.remove('is-idle'); pips(r).forEach(function(p, k){ p.classList.toggle('is-on', k < S[i]); }); });
+    segs.forEach(function(s, i){ s.style.width = (S[i] * 4) + '%'; });
+    verdict.classList.add('is-in'); setTotal(16); weak(true);
+  }
+  function reset(){
+    timers.forEach(clearTimeout); timers = [];
+    rows.forEach(function(r){ r.classList.add('is-idle'); pips(r).forEach(function(p){ p.classList.remove('is-on'); }); });
+    segs.forEach(function(s){ s.style.width = '0'; });
+    verdict.classList.remove('is-in'); weak(false); setTotal(0);
+  }
+  function play(){
+    reset();
+    var total = 0, at = 450;
+    S.forEach(function(score, i){
+      after(at, function(){ rows[i].classList.remove('is-idle'); });
+      for (var j = 0; j < score; j++) (function(j){
+        after(at + 220 + j * 130, function(){
+          pips(rows[i])[j].classList.add('is-on');
+          segs[i].style.width = ((j + 1) * 4) + '%';
+          setTotal(++total);
+        });
+      })(j);
+      at += 220 + score * 130 + 300;
+    });
+    after(at + 200, function(){ verdict.classList.add('is-in'); });
+    after(at + 1100, function(){ weak(true); });
+  }
+  if (reduce || !('IntersectionObserver' in window)) { final(); btn.hidden = true; return; }
+  btn.addEventListener('click', play);
+  reset();
+  var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: .4 });
+  io.observe(fig);
+})();
+
+/* Outcome section: the scope question moves from build to intake */
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
+  /* shared runner: reset, play once when scrolled into view, replay on demand */
+  function demo(id, api){
+    var fig = document.getElementById(id), timers = [];
+    function after(ms, fn){ timers.push(setTimeout(fn, ms)); }
+    function stop(){ timers.forEach(clearTimeout); timers = []; }
+    function run(){ stop(); api.reset(); void fig.offsetWidth; api.play(after); }
+    var btn = $('.an-replay', fig);
+    if (reduce){ api.final(); btn.hidden = true; return; }
+    btn.addEventListener('click', run);
+    api.reset();
+    if ('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting){ io.disconnect(); run(); } }, { threshold: .4 });
+      io.observe(fig);
+    } else { run(); }
+  }
+  if (!document.getElementById('scopeCost')) return;
+  (function(){
+    var fig = document.getElementById('scopeCost');
+    var bars = $$('.c-barx', fig), labels = $$('.c-axis span', fig), token = $('.c-token', fig), note = $('.c-note', fig);
+    var plot = $('.c-plot', fig);
+    var gateLine = document.createElement('div'); gateLine.className = 'c-gate-line'; plot.appendChild(gateLine);
+    var gate = document.createElement('div'); gate.className = 'c-gate fade-in'; gate.innerHTML = '<span class="c-gate-chip">scorecard gate, 16/25</span>'; plot.appendChild(gate);
+    var T1 = 'Asked during build, the same question is expensive: <b>the cost of rework is already locked in.</b>';
+    var T2 = 'Asked at intake behind the scorecard, it is <b>the cheapest possible moment</b> to decide what is ready to design.';
+    function say(html){ note.style.opacity = 0; setTimeout(function(){ note.innerHTML = html; note.style.opacity = 1; }, 220); }
+    function setH(){ bars.forEach(function(b){ b.style.height = b.getAttribute('data-h') + '%'; }); }
+    demo('scopeCost', {
+      reset: function(){
+        bars.forEach(function(b){ b.style.height = '0'; b.classList.remove('is-ink', 'is-ghost'); });
+        labels.forEach(function(l){ l.classList.remove('on'); });
+        token.classList.remove('is-in'); token.style.left = '53%';
+        gate.classList.remove('is-in'); gateLine.classList.remove('is-in');
+        note.innerHTML = '&nbsp;';
+      },
+      play: function(after){
+        bars.forEach(function(b, i){ after(450 + i * 380, function(){ b.style.height = b.getAttribute('data-h') + '%'; }); });
+        after(2500, function(){ token.classList.add('is-in'); bars[2].classList.add('is-ink'); labels[2].classList.add('on'); say(T1); });
+        after(4900, function(){ token.style.left = '3%'; });
+        after(5500, function(){
+          bars[2].classList.remove('is-ink'); bars[2].classList.add('is-ghost'); labels[2].classList.remove('on');
+          bars[0].classList.add('is-ink'); labels[0].classList.add('on');
+          gate.classList.add('is-in'); gateLine.classList.add('is-in'); say(T2);
+        });
+      },
+      final: function(){
+        setH(); bars[2].classList.add('is-ghost'); bars[0].classList.add('is-ink'); labels[0].classList.add('on');
+        token.style.left = '3%'; token.classList.add('is-in'); gate.classList.add('is-in'); gateLine.classList.add('is-in'); note.innerHTML = T2;
+      }
+    });
+  })();
+})();
 </script>
-<script src="../theme.js"></script>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; Stephan Albrecht</p>
+    <ul>
+      <li><a href="https://github.com/stAlbrecht168/stAlbrecht.github.io" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="../cv/stephan-albrecht-cv.pdf" download>CV</a></li>
+      <li><a href="mailto:sha@s-albrecht.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
 </body>
 </html>

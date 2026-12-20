@@ -1,4 +1,6 @@
-# Portfolio
 
-A static portfolio site. No build step and no dependencies: open `index.html`
-in a browser, or host it on any static host (GitHub Pages or GitLab Pages).
+
+# https://stalbrecht168.github.io/stAlbrecht.github.io/
+
+Fallback page: https://stalbrecht.gitlab.io/ - the personal website 
+

@@ -1,0 +1,128 @@
+/* case.css: maps the case-study pages (work/*.html) onto the site.css look.
+   Linked last in every work page, after theme.css and detail.css.
+   Light only: <html data-theme="light"> is set statically, there is no toggle. */
+
+/* ---- Type: the pages use "72 Black" for headings; re-point it to Semibold to match site.css ---- */
+@font-face { font-family: "72 Black"; src: url("fonts/72-Semibold-full.woff") format("woff"); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: "72 Bold"; src: url("fonts/72-Bold-full.woff") format("woff"); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: "72 Regular"; src: url("fonts/72-Regular-full.woff") format("woff"); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: "72"; src: url("fonts/72-Regular-full.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "72"; src: url("fonts/72-Semibold-full.woff") format("woff"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "72"; src: url("fonts/72-Bold-full.woff") format("woff"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "72"; src: url("fonts/72-Black-full.woff2") format("woff2"), url("fonts/72-Black-full.woff") format("woff"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "72 Mono"; src: url("fonts/72Mono-Regular-full.woff") format("woff"); font-weight: 400; font-display: swap; }
+
+/* ---- Tokens: site.css palette. One accent (brand blue); green and amber kept, muted, for diagram meaning ---- */
+html[data-theme="light"] {
+  --bg: #ffffff; --bg-card: #ffffff; --bg-subtle: #f2f4f7; --band: #f2f4f7;
+  --border: #e1e5ea; --line: #e1e5ea;
+  --ink: #15191e; --text: #15191e; --body: #3d4652; --muted: #5d6772; --faint: #7a838d;
+  --accent: #005cbf; --blue: #005cbf; --purple: #005cbf; --coral: #005cbf;
+  --green: #2b6e3f; --amber: #8a6100;
+  --mono: "72 Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --shadow-rest: none; --shadow-hover: none;
+  scroll-padding-top: 80px;
+}
+html[data-theme="light"] body { background: #ffffff; color: var(--body); font-family: "72", system-ui, -apple-system, "Segoe UI", sans-serif; }
+html[data-theme="light"] :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* Headings: semibold, tight tracking, ink */
+html[data-theme="light"] .cs-title,
+html[data-theme="light"] .cs-section h2 { font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+html[data-theme="light"] .cs-title { font-size: clamp(2.4rem, 6vw, 4.75rem); line-height: 1.05; }
+html[data-theme="light"] .cs-subtitle { color: var(--muted); font-weight: 400; }
+
+/* ---- Site header (same as the homepage) ---- */
+.site-header { position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.92); -webkit-backdrop-filter: saturate(1.4) blur(8px); backdrop-filter: saturate(1.4) blur(8px); }
+.site-header .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; flex-wrap: wrap; }
+.site-header .wordmark { font-family: "72", system-ui, sans-serif; font-weight: 900; color: var(--ink); text-decoration: none; font-size: 1rem; line-height: 1.1; letter-spacing: -.01em; }
+.site-header ul { list-style: none; display: flex; gap: clamp(.9rem, 2.5vw, 2rem); margin: 0; padding: 0; flex-wrap: wrap; }
+.site-header ul a { font-family: "72", system-ui, sans-serif; color: var(--body); text-decoration: none; font-size: .9375rem; padding: .25rem 0; }
+.site-header ul a:hover, .site-header ul a[aria-current="page"] { color: var(--accent); }
+.skip { position: absolute; left: -9999px; top: 0; background: var(--ink); color: #fff; padding: .6rem 1rem; z-index: 200; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* ---- Hero: flat grey band, no gradient; header is sticky now, not fixed ---- */
+html[data-theme="light"] .cs-hero { background: var(--band) !important; padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3rem, 6vw, 4.5rem); border-bottom: 1px solid var(--line); }
+html[data-theme="light"] .cs-tag { font-family: var(--mono); font-weight: 400; font-size: .8125rem; letter-spacing: .02em; color: var(--muted); }
+html[data-theme="light"] .cs-tag-dot { display: none; }
+html[data-theme="light"] .cs-context { color: var(--muted); }
+
+/* Summary cells: hairline-topped columns, as on the homepage */
+html[data-theme="light"] .cs-summary-cell { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 1rem 0 0; box-shadow: none; }
+html[data-theme="light"] .cs-summary-label { font-family: "72", system-ui, sans-serif; font-weight: 700; font-size: .9375rem; color: var(--ink); }
+html[data-theme="light"] .cs-summary-value { color: var(--muted); font-size: .9375rem; }
+
+/* ---- Sections: muted mono rail labels, ink hairlines instead of per-beat colour ---- */
+html[data-theme="light"] [data-beat] { --accent: #005cbf; }
+html[data-theme="light"] .cs-section-label { font-family: var(--mono); font-weight: 400; font-size: .8125rem; letter-spacing: .02em; color: var(--muted); }
+html[data-theme="light"] .cs-section-label::before { display: none; }
+@media (min-width: 760px) {
+  html[data-theme="light"] .cs-section { border-top-color: var(--line); }
+}
+html[data-theme="light"] .cs-section p { color: var(--body); }
+html[data-theme="light"] .cs-section > p:first-of-type { color: var(--ink); }
+html[data-theme="light"] .cs-section a.inline,
+html[data-theme="light"] .cs-section p a { color: var(--accent); }
+
+/* Cards and notes: flat, hairline, ink left rule */
+html[data-theme="light"] .dim-cell { background: transparent; border: 0; border-top: 1px solid var(--line); border-left: 0; border-radius: 0; padding: 1rem 0 0; box-shadow: none; }
+html[data-theme="light"] .cs-section .dim-cell { border-left: 0; }
+html[data-theme="light"] .dim-num,
+html[data-theme="light"] .cs-section .dim-num { font-family: var(--mono); font-weight: 400; color: var(--muted); }
+html[data-theme="light"] .dim-head { font-family: "72", system-ui, sans-serif; font-weight: 700; color: var(--ink); }
+html[data-theme="light"] .dim-body { color: var(--muted); }
+html[data-theme="light"] .status-note { background: var(--band); border: 0; border-left: 1px solid var(--ink); border-radius: 0; box-shadow: none; color: var(--body); }
+html[data-theme="light"] .learning-box { border-left: 1px solid var(--ink); }
+html[data-theme="light"] .learning-box-label,
+html[data-theme="light"] .cs-section[data-beat="outcome"] .learning-box-label { font-family: var(--mono); font-weight: 400; color: var(--muted); }
+html[data-theme="light"] .learning-list li::before { background: var(--ink); }
+
+/* Figures: hairline frame, plain caption */
+html[data-theme="light"] .cs-visual { border: 1px solid var(--line); border-radius: 6px; background: var(--band); }
+html[data-theme="light"] .cs-visual.bare { border: 0; background: transparent; }
+html[data-theme="light"] .cs-caption { font-style: normal; color: var(--muted); border-top-color: var(--line); }
+
+/* ---- Prev / next ---- */
+html[data-theme="light"] .cs-nav { border-top: 1px solid var(--line); }
+html[data-theme="light"] .cs-nav-direction { font-family: var(--mono); font-weight: 400; font-size: .8125rem; color: var(--muted); }
+html[data-theme="light"] .cs-nav-title { font-family: "72", system-ui, sans-serif; font-weight: 700; color: var(--ink); }
+html[data-theme="light"] .cs-nav-link:hover .cs-nav-title { color: var(--accent); }
+
+/* ---- Footer (same as the homepage) ---- */
+.site-footer { background: #fff; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; font-family: "72", system-ui, sans-serif; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-top: 1.25rem; padding-bottom: 1.25rem; }
+.site-footer p { margin: 0; }
+.site-footer ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 0; padding: 0; }
+.site-footer a { color: var(--body); text-decoration: none; }
+.site-footer a:hover { color: var(--accent); text-decoration: underline; }
+
+/* Section lede: quieter than detail.css's 1.5rem, closer to the homepage lead */
+html[data-theme="light"] .cs-section > p:first-of-type { font-size: 1.25rem; line-height: 1.55; letter-spacing: -.005em; }
+
+/* ---- Shared leftovers from detail.css, found in the per-page pass ---- */
+/* Figures: no drop shadow or tinted border */
+html[data-theme="light"] .cs-section .cs-visual,
+html[data-theme="light"] .cs-hero .wrap > .cs-visual,
+html[data-theme="light"] .cs-hero .wrap > .cs-hero-img,
+html[data-theme="light"] .cs-hero .wrap > .cs-hero-visual { box-shadow: none; border-color: var(--line); border-radius: 6px; }
+html[data-theme="light"] .cs-visual.cs-visual--bare { border: 0; background: transparent; box-shadow: none; }
+html[data-theme="light"] .cs-caption,
+html[data-theme="light"] figcaption { font-style: normal; }
+html[data-theme="light"] figcaption a { color: var(--accent); }
+/* Anchors land below the 64px sticky header */
+html[data-theme="light"] .cs-section { scroll-margin-top: 80px; }
+/* Prototype rows: no radial tint or stacked shadow */
+html[data-theme="light"] .proto-stack::before { display: none; }
+html[data-theme="light"] .proto-stack img { border: 1px solid var(--line); border-radius: 6px; box-shadow: none; }
+html[data-theme="light"] .proto-eyebrow { font-family: var(--mono); font-weight: 400; font-size: .8125rem; color: var(--muted); }
+html[data-theme="light"] .proto-eyebrow::before { display: none; }
+html[data-theme="light"] .proto-text h3 { font-family: "72", system-ui, sans-serif; font-weight: 600; color: var(--ink); }
+html[data-theme="light"] .proto-text p { color: var(--body); }
+/* Dark terminal figures keep light-on-dark accents: brand blue is too dark on near-black */
+html[data-theme="light"] .sc-term,
+html[data-theme="light"] .term,
+html[data-theme="light"] .cli { --purple: #e6edf3; --blue: #58a6ff; --accent: #58a6ff; --coral: #58a6ff; }
+
+/* Card headings inside sections: ink, not the paragraph grey */
+html[data-theme="light"] .cs-section p.cont-head { color: var(--ink); font-family: "72", system-ui, sans-serif; font-weight: 700; }

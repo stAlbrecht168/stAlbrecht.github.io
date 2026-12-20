@@ -1,465 +1,287 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Stephan Albrecht | Product Designer - Agentic AI &amp; Complex Products</title>
-  <meta name="description" content="I design agentic AI experiences and complex enterprise products - helping people understand, supervise, and work with intelligent systems. 17+ years of product design: hands-on interaction design, technical prototyping, and cross-team leadership. Now UX Design Lead at SAP Cloud ALM.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stephan Albrecht | Product Designer, Agentic AI and Complex Products</title>
+  <meta name="description" content="Stephan Albrecht, UX Design Lead at SAP Cloud ALM. Designing agentic experiences for complex products, prototyping in real code and measuring AI output quality.">
+  <link rel="canonical" href="https://stalbrecht168.github.io/stAlbrecht.github.io/">
   <link rel="preload" href="fonts/72-Black-full.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="variant.css">
-  <link rel="stylesheet" href="theme.css">
-  <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t!=='dark')d.setAttribute('data-theme','light');}catch(e){}})();</script>
-  <style>
-    /* Capabilities: alternating showcase rows, low-chrome */
-    .cap-cards { display: flex; flex-direction: column; gap: 3.5rem; }
-    .cap-cards .cap-card {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2.75rem;
-      align-items: center;
-      background: transparent;
-      border: 0;
-      border-radius: 0;
-      overflow: visible;
-      box-shadow: none;
-    }
-    html[data-theme="light"] .cap-cards .cap-card { box-shadow: none; }
-    .cap-cards .cap-card:hover { transform: none; border-color: transparent; box-shadow: none; }
-    html[data-theme="light"] .cap-cards .cap-card:hover { box-shadow: none; }
-    .cap-cards .cap-card-media { min-height: 320px; border-radius: 18px; overflow: hidden; }
-    .cap-cards .cap-card.no-media-tint .cap-card-media::after { display: none; }
-    /* Console cards: show the full detail-hero window, uncropped, no tint */
-    .cap-cards .cap-card--console .cap-card-media { min-height: 0; height: auto; background: transparent; align-self: center; }
-    .cap-cards .cap-card--console .cap-card-media::after { display: none; }
-    .cap-cards .cap-card--console .cap-card-media img { height: auto; object-fit: contain; opacity: 1; }
-    .cap-cards .cap-card--console .cap-card-media svg { width: 100%; height: auto; display: block; }
-    /* research card illustration (inherits the page's amber + text tokens) */
-    .research-ill .h { font-family: "72", system-ui, sans-serif; font-weight: 700; fill: var(--text); }
-    .research-ill .s { font-family: "72", system-ui, sans-serif; fill: var(--muted); }
-    .research-ill .box { fill: color-mix(in srgb, var(--amber) 9%, transparent); stroke: var(--amber); stroke-opacity: .32; stroke-width: 1; }
-    .research-ill .hub { fill: color-mix(in srgb, var(--amber) 17%, transparent); stroke: var(--amber); stroke-opacity: .5; stroke-width: 1; }
-    .research-ill .out { fill: color-mix(in srgb, var(--amber) 13%, transparent); stroke: var(--amber); stroke-opacity: .6; stroke-width: 1.2; }
-    .research-ill .conn { stroke: var(--amber); stroke-opacity: .55; stroke-width: 1.4; fill: none; }
-    .research-ill .arr { fill: var(--amber); opacity: .6; }
-    .cap-cards .cap-card-body { display: flex; flex-direction: column; justify-content: center; padding: .25rem 0; }
-    .cap-cards .cap-card:nth-child(even) .cap-card-media { order: 2; }
-    @media (max-width: 760px) {
-      .cap-cards .cap-card { grid-template-columns: 1fr; gap: 1.25rem; }
-      .cap-cards .cap-card-media { min-height: 210px; }
-      .cap-cards .cap-card:nth-child(even) .cap-card-media { order: 0; }
-    }
-  </style>
+  <link rel="stylesheet" href="site.css?v=2">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-<button class="theme-fab" id="themeFab" aria-label="Switch between light and dark theme" aria-pressed="false" title="Toggle light / dark">
-  <svg class="icon-sun" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm0-1.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM8 0a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 0Zm0 13a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 13Zm8-5a.75.75 0 0 1-.75.75h-1a.75.75 0 0 1 0-1.5h1A.75.75 0 0 1 16 8ZM3 8a.75.75 0 0 1-.75.75h-1a.75.75 0 0 1 0-1.5h1A.75.75 0 0 1 3 8Zm10.657-5.657a.75.75 0 0 1 0 1.061l-.708.708a.75.75 0 1 1-1.06-1.061l.707-.708a.75.75 0 0 1 1.06 0ZM4.111 11.889a.75.75 0 0 1 0 1.06l-.707.708a.75.75 0 0 1-1.061-1.06l.708-.708a.75.75 0 0 1 1.06 0Zm9.546 1.768a.75.75 0 0 1-1.06 0l-.708-.708a.75.75 0 0 1 1.06-1.06l.708.707a.75.75 0 0 1 0 1.06ZM4.111 4.111a.75.75 0 0 1-1.06 0l-.708-.707a.75.75 0 0 1 1.06-1.061l.708.708a.75.75 0 0 1 0 1.06Z"/></svg>
-  <svg class="icon-moon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9.598 1.591a.75.75 0 0 1 .785-.175 7 7 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.5 5.5 0 1 0 7.678-7.678Z"/></svg>
-</button>
-
-<!-- ══ TOPBAR ═══════════════════════════════════════════ -->
-<header class="topbar" role="banner">
-  <div class="wrap topbar-inner">
-    <span class="topbar-name" aria-label="Stephan Albrecht, portfolio home">Stephan Albrecht</span>
-    <nav class="topbar-nav" aria-label="Main navigation">
-      <a href="#how">What I do</a>
-      <a href="#selected-work">Earlier work</a>
-      <a href="#contact">Contact</a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="wordmark" href="index.html">Stephan<br>Albrecht</a>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#more">More work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </nav>
-  </div>
-</header>
+  </header>
 
-<main>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="triad">
+          <div>
+            <h2>Design</h2>
+            <p>Interactions shipped as running prototypes in the product's real stack, not mockups.</p>
+          </div>
+          <div>
+            <h2>AI systems</h2>
+            <p>Agents people can supervise, and output quality measured with evidence instead of opinion.</p>
+          </div>
+          <div>
+            <h2>Product</h2>
+            <p>Design ops and product calls that hold across six product teams.</p>
+          </div>
+        </div>
 
-<!-- ══ HERO ═════════════════════════════════════════════ -->
-<section class="hero" id="hero" aria-labelledby="hero-name">
-  <div class="hero-bg" aria-hidden="true"></div>
-  <div class="hero-inner">
+        <h1 id="hero-title" class="display"><span class="w" style="--i:0">Designing</span> <span class="w" style="--i:1">agentic</span> <span class="w" style="--i:2">experiences</span> <span class="w" style="--i:3">for</span> <span class="w" style="--i:4">complex</span> <span class="w" style="--i:5">products.</span></h1>
+        <hr class="rule">
+        <div class="hero-cols">
+          <p class="tag">UX Design Lead at SAP Cloud ALM, leading UX across six product teams.</p>
+          <p class="role">Agentic AI, developer tooling and complex enterprise workflows. 17+ years hands-on.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section" aria-label="About">
+      <div class="wrap intro">
+        <div>
+          <p class="sub">UX Design Lead and hands-on builder</p>
+          <p class="lead">17+ years designing complex products. Today I design interactions, prototype them in real code and build the evaluation tooling that tells us whether AI features are any good.</p>
+        </div>
+        <div>
+          <p class="mono label">Resume / recent</p>
+          <dl class="resume">
+            <div>
+              <dt>SAP Cloud ALM <span class="yrs">Now</span></dt>
+              <dd>UX Design Lead across six agile product teams, with a heavy AI focus plus design ops and product management. Four designers mentored.</dd>
+            </div>
+            <div>
+              <dt>SAP S/4HANA Banking <span class="yrs">Complex loans</span></dt>
+              <dd>UX lead across a suite of 24+ Fiori apps; workflow analysis that reshaped the architecture for bank relationship managers.</dd>
+            </div>
+            <div>
+              <dt>Consulting UX lead <span class="yrs">A decade</span></dt>
+              <dd>Financial services, industrial, life sciences and media for 18+ client organisations, including BBVA, Bosch, Zeiss and BBC.</dd>
+            </div>
+            <div>
+              <dt>SAP iCTSM <span class="yrs">Life sciences</span></dt>
+              <dd>Domain research into GxP compliance and clinical supply logistics, then moderated concept validation with supply managers.</dd>
+            </div>
+          </dl>
+          <a class="more-link" href="cv/stephan-albrecht-cv.pdf" download>Download the CV <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" aria-label="Selected work">
+      <ol class="cases wrap">
+        <li class="case">
+          <figure class="case-media">
+            <img class="hairline" src="img/proto/agent-eval-card.png" alt="Six-dimension agent-output scorecard showing a +3.71 of 18 average lift with the UX skills applied" width="2400" height="1560">
+          </figure>
+          <div class="case-body">
+            <div class="case-head"><p class="mono">SAP Cloud ALM &middot; 2024&ndash;present</p></div>
+            <h2><a href="work/measuring-ai-output.html">Making AI output<span class="tone"> quality measurable</span></a></h2>
+            <dl class="cro">
+              <dt>Challenge</dt>
+              <dd>The Services agents were built before any UX guidance existed for them. Whether an answer was any good changed from one reviewer to the next.</dd>
+              <dt>What I did</dt>
+              <dd>Authored a six-dimension rubric (0 to 18, with a trust hard-fail), ran a blind baseline-versus-treatment comparison, and generalised it into a config-driven testing harness.</dd>
+              <dt class="outcome-t">Outcome</dt>
+              <dd class="outcome">+3.71 of 18 average UX lift with the skills applied.<span class="note">A directional read from one in-session run, stated as such.</span></dd>
+            </dl>
+            <a class="case-link" href="work/measuring-ai-output.html">Read the case study <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </li>
+
+        <li class="case">
+          <figure class="case-media">
+            <div class="tile tile--dark">
+              <div class="term" role="img" aria-label="An agent-review terminal: five items analysed, three ready and two needing review, with one objection that a description is too short">
+                <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p class="tl l1"><span class="term-ok">$</span> agent review --issues 5</p>
+                <p class="tl l2 term-muted">&#9656; analyzing 5 items&hellip;</p>
+                <p class="tl l3 term-ok">&#10003; 3 ready &middot; 2 need review</p>
+                <p class="tl l4 term-warn">&rsaquo; objection: description too short</p>
+                <p class="tl l5 term-muted">&rsaquo; action held: reassign owner, waiting for approval <span class="term-caret" aria-hidden="true"></span></p>
+              </div>
+            </div>
+          </figure>
+          <div class="case-body">
+            <div class="case-head"><p class="mono">SAP &middot; agent design &middot; concept</p></div>
+            <h2><a href="work/agentic-ux-practice.html">Agents<span class="tone"> you can supervise</span></a></h2>
+            <dl class="cro">
+              <dt>Challenge</dt>
+              <dd>Any agent can return a tidy answer. The hard part is trust: can the person act on it without quietly re-deriving it, and does the agent know when to stop short of acting for them?</dd>
+              <dt>What I did</dt>
+              <dd>Defined four interaction decisions (visible work, gated actions, signalled uncertainty, reversible steps) and built the review loop that enforces them as three reusable skills: write, audit, score.</dd>
+              <dt class="outcome-t">Outcome</dt>
+              <dd class="outcome">A runnable mock risk Q&amp;A agent with the whole loop applied, turn by turn.<span class="note">Invented data, no customer content. The measured lift on production agents is the directional read in the case above.</span></dd>
+            </dl>
+            <a class="case-link" href="work/agentic-ux-practice.html">Read the case study <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </li>
+
+        <li class="case">
+          <figure class="case-media">
+            <img class="hairline" src="img/proto/iam-qc-01-worklist.png" alt="A running SAPUI5 prototype: the Issues and Actions worklist with 30 issues, their priority, status and due date" width="1600" height="1000" loading="lazy">
+          </figure>
+          <div class="case-body">
+            <div class="case-head"><p class="mono">SAP Cloud ALM &middot; 2023&ndash;present</p></div>
+            <h2><a href="work/calm-ux-strategy.html">Working prototypes,<span class="tone"> not mockups</span></a></h2>
+            <dl class="cro">
+              <dt>Challenge</dt>
+              <dd>A flat screen cannot say whether a pattern exists in the framework, how a control behaves with real content, or what it would cost to ship.</dd>
+              <dt>What I did</dt>
+              <dd>Built clickable prototypes in SAPUI5 and lo-fi Fiori, each traced to the requirement it answers through a gated requirements repo.</dd>
+              <dt class="outcome-t">Outcome</dt>
+              <dd class="outcome">Engineering works from a runnable reference instead of a spec to interpret.<span class="note">Method only, no metric captured.</span></dd>
+            </dl>
+            <a class="case-link" href="work/calm-ux-strategy.html">Read the case study <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </li>
+
+        <li class="case">
+          <figure class="case-media">
+            <img src="img/proto/n8n-proto-altitude.png" alt="A capability map above the n8n canvas: twelve nodes grouped into five named capabilities, built on n8n's own design system" width="1440" height="900" loading="lazy">
+          </figure>
+          <div class="case-body">
+            <div class="case-head"><p class="mono">SAP &middot; adopted workflow engine</p></div>
+            <h2><a href="work/n8n-embedded.html">n8n:<span class="tone"> designing the SAP experience around it</span></a></h2>
+            <dl class="cro">
+              <dt>Challenge</dt>
+              <dd>SAP is adopting n8n, so its node canvas becomes part of SAP's product UX. Where does that experience break at scale?</dd>
+              <dt>What I did</dt>
+              <dd>Built the best possible native prototype as a probe, evaluated it read-only, then built the proposed fixes in n8n's own design system.</dd>
+              <dt class="outcome-t">Outcome</dt>
+              <dd class="outcome">Three structural gaps named and three fixes built: a capability map, an outcome view and determinism marking.<span class="note">Method only, no metric captured.</span></dd>
+            </dl>
+            <a class="case-link" href="work/n8n-embedded.html">Read the case study <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </li>
+
+        <li class="case">
+          <figure class="case-media">
+            <img src="img/proto/poc-portfolio.png" alt="Harness Manager portfolio screen: synthetic products with their current stage, state and the next human action" width="1881" height="1198" loading="lazy">
+          </figure>
+          <div class="case-body">
+            <div class="case-head"><p class="mono">Local POC &middot; Dec 2026</p></div>
+            <h2><a href="work/harness-manager.html">Harness Manager:<span class="tone"> human gates for agent pipelines</span></a></h2>
+            <dl class="cro">
+              <dt>Challenge</dt>
+              <dd>Product, engineering and testing agents each work well alone. To approve a handover, a reviewer has to reconstruct which version was tested and what the next human decision is.</dd>
+              <dt>What I did</dt>
+              <dd>Product owner, designer and sole builder of a local POC, from research through 17 ADRs to a working app. Every forward gate stays a human decision.</dd>
+              <dt class="outcome-t">Outcome</dt>
+              <dd class="outcome">A running POC in five days: 103 commits, 269 passing tests and a live three-stage trial.<span class="note">The review-time benefit is not yet measured. A timed comparison with five reviewers is ready to run.</span></dd>
+            </dl>
+            <a class="case-link" href="work/harness-manager.html">Read the case study <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </li>
+
+        <li class="case">
+          <figure class="case-media">
+            <img src="img/proto/registry-02-graph.png" alt="Dependency graph of the UX Skills Registry: skills as nodes grouped by design phase" width="2000" height="1131" loading="lazy">
+          </figure>
+          <div class="case-body">
+            <div class="case-head"><p class="mono">SAP Cloud ALM UX chapter &middot; 2024&ndash;present</p></div>
+            <h2><a href="work/scaling-design-practice.html">A shared<span class="tone"> UX Skills Registry</span></a></h2>
+            <dl class="cro">
+              <dt>Challenge</dt>
+              <dd>AI changed UX practice faster than any one designer could keep up. The good methods lived in individual heads and private docs, and were re-invented team by team.</dd>
+              <dt>What I did</dt>
+              <dd>Built a Claude Code marketplace: contributors submit a skill plus evals, CI gates it on a pass rate, and it promotes into every designer's toolset.</dd>
+              <dt class="outcome-t">Outcome</dt>
+              <dd class="outcome">28 skills live across nine design phases, promoted on evidence rather than on who wrote them.<span class="note">Impact is organisational and qualitative. No headline metric captured.</span></dd>
+            </dl>
+            <a class="case-link" href="work/scaling-design-practice.html">Read the case study <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="more" class="section" aria-labelledby="more-title">
+      <div class="wrap">
+        <h2 id="more-title" class="section-title">More work</h2>
+        <p class="section-lead">Two more practice areas, and projects from a decade of consulting across financial services, industrial, life sciences and media.</p>
+        <ul class="index index--thumbs">
+          <li>
+            <a class="thumb" href="work/research-practice.html" tabindex="-1" aria-hidden="true"><img src="img/baur-01.jpg" alt="" width="1100" height="1114" loading="lazy"></a>
+            <div><span class="mono">Research practice &middot; industrial to SAP Cloud ALM</span><h3><a href="work/research-practice.html">Research that sets product direction</a></h3><p>Contextual inquiry, discovery workshops and moderated testing, matched to the question. Reframed one roadmap from a tablet port to a different product.</p></div>
+          </li>
+          <li>
+            <a class="thumb" href="work/scaling-across-ux-teams.html" tabindex="-1" aria-hidden="true"><img src="img/designops-readiness-card.png" alt="" width="752" height="564" loading="lazy"></a>
+            <div><span class="mono">SAP Cloud ALM &middot; 2024&ndash;present</span><h3><a href="work/scaling-across-ux-teams.html">DesignOps across six teams</a></h3><p>A five-dimension readiness scorecard per epic, so the weak dimension is named before build. Four designers mentored.</p></div>
+          </li>
+        </ul>
+
+        <h3 class="sub-title">Earlier projects</h3>
+        <ul class="cards">
+          <li class="card"><div class="card-img"><img src="img/baur-01.jpg" alt="High-voltage cable measurement field testing" width="1100" height="1114" loading="lazy"></div><span class="mono">Industrial</span><h4><a href="work/research-practice.html">Field research for high-voltage cable testing</a></h4><p>Contextual inquiry with gloved, time-pressured engineers that redirected the roadmap toward mobile.</p></li>
+          <li class="card"><div class="card-img"><video autoplay loop muted playsinline preload="metadata" poster="img/complexloans-02-poster.jpg" width="500" height="308" aria-label="S/4HANA Complex Loans Fiori application screen"><source src="img/complexloans-02.webm" type="video/webm"><source src="img/complexloans-02.mp4" type="video/mp4"></video></div><span class="mono">SAP &middot; S/4HANA Banking</span><h4>24+ application Fiori suite</h4><p>Workflow analysis of navigational load that reshaped the architecture for relationship managers.</p></li>
+          <li class="card"><div class="card-img"><img src="img/zeiss-smartzoom-01.jpg" alt="Zeiss SmartZoom microscopy interface" width="1100" height="709" loading="lazy"></div><span class="mono">Zeiss &middot; SmartZoom</span><h4>Intelligent automation for microscopy</h4><p>Image-acquisition automation that reduced complexity while preserving expert control.</p></li>
+          <li class="card"><div class="card-img"><img src="img/bbva-01.jpg" alt="BBVA private wealth iOS application" width="1100" height="865" loading="lazy"></div><span class="mono">BBVA &middot; Private wealth</span><h4>Private wealth iOS application</h4><p>Portfolio, trade-flow and risk screens with data visualisation tuned for scannability.</p></li>
+          <li class="card"><div class="card-img"><img src="img/bosch-02.jpg" alt="Bosch Smart Home app design system" width="964" height="637" loading="lazy"></div><span class="mono">Bosch &middot; Smart Home</span><h4>Cross-platform design system</h4><p>iOS and Material reconciled into one interaction language and a shared component library.</p></li>
+          <li class="card"><div class="card-img"><img src="img/ctsm-03.png" alt="SAP iCTSM clinical trial supply management" width="602" height="409" loading="lazy"></div><span class="mono">SAP &middot; iCTSM</span><h4>Clinical trial supply management</h4><p>GxP domain research, then moderated concept validation with supply managers.</p></li>
+          <li class="card"><div class="card-img"><img src="img/syn-analytics-to-design-synthesis-02.svg" alt="Analytics to design synthesis workflow" width="960" height="500" loading="lazy"></div><span class="mono">SAP Cloud ALM</span><h4>Analytics-to-design synthesis</h4><p>Behavioural signals combined with qualitative research into a shared language for success metrics.</p></li>
+          <li class="card"><div class="card-img"><img src="img/proto/registry-catalogue-redacted.png" alt="The UX Skills Registry catalogue: skills with phase, trigger and tags" width="2000" height="1131" loading="lazy"></div><span class="mono">Claude Code</span><h4><a href="work/scaling-design-practice.html">Claude Code UX skills for AI-era design work</a></h4><p>Skills with evals for story assessment, agent-output scoring and Fiori compliance.</p></li>
+        </ul>
+        <h3 class="sub-title">Selected clients</h3>
+        <ul class="clients-grid">
+            <li><img src="img/clients/sap.png" alt="SAP" width="400" height="300" loading="lazy"></li>
+            <li><img src="img/clients/bosch.png" alt="Bosch" width="400" height="300" loading="lazy"></li>
+            <li><img src="img/clients/zeiss.png" alt="Zeiss" width="400" height="300" loading="lazy"></li>
+            <li><img src="img/clients/bbva.png" alt="BBVA" width="400" height="300" loading="lazy"></li>
+            <li><img src="img/clients/daimler.png" alt="Daimler" width="400" height="300" loading="lazy"></li>
+            <li><img src="img/clients/baur.png" alt="BAUR" width="400" height="300" loading="lazy"></li>
+            <li><img src="img/clients/bbc.png" alt="BBC" width="400" height="300" loading="lazy"></li>
+            <li><img src="img/clients/vodafone.png" alt="Vodafone" width="400" height="300" loading="lazy"></li>
+            <li><img src="img/clients/siemens.png" alt="Siemens" width="400" height="300" loading="lazy"></li>
+            <li><img src="img/clients/helaba.png" alt="Helaba" width="400" height="300" loading="lazy"></li>
+            <li><img src="img/clients/heidenhain.png" alt="Heidenhain" width="400" height="300" loading="lazy"></li>
+            <li><img src="img/clients/citi.png" alt="Citi" width="400" height="300" loading="lazy"></li>
+            <li><img src="img/clients/vw.png" alt="Volkswagen" width="400" height="300" loading="lazy"></li>
+            <li><img src="img/clients/amg.png" alt="AMG" width="400" height="300" loading="lazy"></li>
+            <li><img src="img/clients/ericsson.png" alt="Ericsson" width="400" height="300" loading="lazy"></li>
+            <li><img src="img/clients/neusoft.png" alt="Neusoft" width="400" height="300" loading="lazy"></li>
+            <li><img src="img/clients/toll.png" alt="Toll" width="400" height="300" loading="lazy"></li>
+            <li><img src="img/clients/lg.png" alt="LG" width="400" height="300" loading="lazy"></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title" class="mono label">A note on the work</h2>
+        <p class="note-lead">Much of my SAP work is redacted here. The unredacted case deck can be walked through in person.</p>
+        <p class="contact-line">
+          <a href="mailto:sha@s-albrecht.com">sha@s-albrecht.com</a>
+          <a href="tel:+4915201029573">+49 152 01029573</a>
+          <a href="cv/stephan-albrecht-cv.pdf" download>Download CV (PDF)</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
     <div class="wrap">
-      <div class="hero-content hero-grid">
-        <div class="hero-namerow hero-anim">
-          <img src="img/portrait.png" alt="Stephan Albrecht" class="hero-photo">
-          <div class="hero-name-block">
-            <p class="hero-role">UX Design Lead · SAP Cloud ALM · heavy AI focus · design ops &amp; product management</p>
-            <h1 class="hero-name" id="hero-name">Stephan Albrecht</h1>
-          </div>
-        </div>
-        <div class="hero-text">
-          <p class="hero-tagline hero-anim">Designing <span class="accent">agentic experiences</span> for complex products.</p>
-          <p class="hero-bio hero-anim">UX Design Lead at SAP Cloud ALM, leading UX across six product teams. I work hands-on at the intersection of agentic AI, developer tooling, and complex enterprise workflows: designing interactions, prototyping in real code, and building the evaluation tooling that tells us whether AI features are any good.</p>
-          <p class="hero-bio hero-anim">17+ years hands-on. Before SAP, a decade as a consulting UX lead across financial services, industrial, life sciences, and media: BBVA, Bosch, Zeiss, BAUR, BBC, and more.</p>
-          <div class="hero-stats hero-stats-inline hero-anim" role="list" aria-label="Career highlights">
-            <div role="listitem"><div class="stat-num">17+</div><div class="stat-label">years in enterprise &amp; SaaS product design</div></div>
-            <div role="listitem"><div class="stat-num">6</div><div class="stat-label">agile product teams led across UX</div></div>
-            <div role="listitem"><div class="stat-num">6</div><div class="stat-label">dimension AI-agent evaluation framework</div></div>
-            <div role="listitem"><div class="stat-num">24+</div><div class="stat-label">enterprise Fiori apps delivered</div></div>
-            <div role="listitem"><div class="stat-num">4</div><div class="stat-label">designers mentored</div></div>
-            <div role="listitem"><div class="stat-num">18+</div><div class="stat-label">client organisations</div></div>
-          </div>
-          <div class="hero-ctas hero-anim">
-            <a class="btn-primary" href="#how">See what I do</a>
-            <a class="btn-secondary" href="#contact">Get in touch</a>
-          </div>
-        </div>
-      </div>
+      <p>&copy; Stephan Albrecht</p>
+      <ul>
+        <li><a href="https://github.com/stAlbrecht168/stAlbrecht.github.io" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="cv/stephan-albrecht-cv.pdf" download>CV</a></li>
+        <li><a href="mailto:sha@s-albrecht.com">Email</a></li>
+      </ul>
     </div>
-  </div>
-</section>
-
-<!-- ══ HOW I WORK (capabilities) ════════════════════════ -->
-<section id="how" class="strategy-section" aria-labelledby="how-heading" style="background:var(--bg-card);">
-  <div class="wrap">
-    <div class="section-label" style="color:var(--purple)"><span class="section-label-dot" style="background:var(--purple)"></span>What I do</div>
-    <h2 class="section-heading" id="how-heading" style="color:var(--purple); max-width:26ch;">Seven capabilities across design, AI, and product</h2>
-    <p class="section-body">I'm a technically capable UX designer with a heavy focus on AI, and I take on design-ops and product-management work too. Each card is backed by real, runnable work: I deliver design as functioning frontend code, not mockups.</p>
-    <div class="cap-cards" role="list" aria-label="Capabilities">
-
-      <article class="cap-card accent-blue no-media-tint" role="listitem">
-        <div class="cap-card-media"><img src="img/proto/proto-04.png" alt="A running SAPUI5 quality-check prototype: issues grouped into rejected, objections, and ready to publish"></div>
-        <div class="cap-card-body">
-          <h3 class="cap-card-title">Working prototypes, not mockups</h3>
-          <p class="cap-card-lead">I ship functioning frontend code teams can click through, not static pictures of it.</p>
-          <ul class="cap-card-proof">
-            <li>Runnable SAPUI5 and lo-fi Fiori prototypes grounded in real product code</li>
-            <li>Each prototype traces back to the requirement it answers through a gated requirements repo, so it stays a concept for critique, not a sign-off</li>
-          </ul>
-          <div class="cap-card-tags"><span class="cap-card-tag">Prototyping in code</span><span class="cap-card-tag">SAPUI5</span><span class="cap-card-tag">Fiori</span></div>
-          <a class="cap-card-link" href="work/calm-ux-strategy.html" aria-label="Read the prototyping case study">Read the prototyping case study <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </article>
-
-      <article class="cap-card accent-purple" role="listitem">
-        <div class="cap-card-media">
-          <div class="cli" aria-hidden="true">
-            <div class="cli-bar"><span class="cli-dot" style="background:#ff5f56"></span><span class="cli-dot" style="background:#ffbd2e"></span><span class="cli-dot" style="background:#27c93f"></span></div>
-            <div class="cli-line l1"><span class="cli-u">$</span> agent review --issues 5</div>
-            <div class="cli-line l2 cli-muted">&#9656; analyzing 5 items&#8230;</div>
-            <div class="cli-line l3 cli-ok">&#10003; 3 ready &#183; 2 need review</div>
-            <div class="cli-line l4 cli-warn">&#8250; objection: description too short <span class="cli-caret"></span></div>
-          </div>
-        </div>
-        <div class="cap-card-body">
-          <h3 class="cap-card-title">Agents: designing the ones you can supervise</h3>
-          <p class="cap-card-lead">I design how people understand, supervise, and trust intelligent systems.</p>
-          <ul class="cap-card-proof">
-            <li>A repeatable process for supervisable agents, shown on a mock risk Q&amp;A agent</li>
-            <li>Four interaction decisions: visible reasoning, gated actions, signalled uncertainty, reversible steps</li>
-          </ul>
-          <div class="cap-card-tags"><span class="cap-card-tag">Human-in-the-loop</span><span class="cap-card-tag">Trust calibration</span><span class="cap-card-tag">Explainability</span></div>
-          <a class="cap-card-link" href="work/agentic-ux-practice.html" aria-label="Read the supervisable agents case study">Read the case study <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </article>
-
-      <article class="cap-card accent-blue" role="listitem">
-        <div class="cap-card-media"><img src="img/proto/proto-01.png" alt="The six-dimension agent-output evaluation scorecard showing a +3.71 of 18 average lift with the UX skills across six dimensions"></div>
-        <div class="cap-card-body">
-          <h3 class="cap-card-title">Making AI output quality measurable</h3>
-          <p class="cap-card-lead">I turn "is this AI any good?" from opinion into evidence.</p>
-          <ul class="cap-card-proof">
-            <li>A controlled A/B that isolates the UX variable and blind-scores both arms against a six-dimension rubric</li>
-            <li>Generalized into a reusable, config-driven agent-testing harness, and rebuilt as a runnable automation that flags weak outputs</li>
-          </ul>
-          <div class="cap-card-tags"><span class="cap-card-tag">Evaluation framework</span><span class="cap-card-tag">AI benchmarking</span><span class="cap-card-tag">Quality gates</span></div>
-          <a class="cap-card-link" href="work/measuring-ai-output.html" aria-label="Read the AI output measurement case study">Read the case study <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </article>
-
-      <article class="cap-card accent-coral no-media-tint cap-card--console" role="listitem">
-        <div class="cap-card-media"><img src="img/proto/proto-07.png" alt="A capability map above the n8n canvas: twelve nodes grouped into five named capabilities, built on n8n's own design system"></div>
-        <div class="cap-card-body">
-          <h3 class="cap-card-title">n8n: designing the SAP experience around it</h3>
-          <p class="cap-card-lead">I designed the SAP experience around n8n, the workflow engine SAP is adopting, by building in its real stack to find the structural UX gaps.</p>
-          <ul class="cap-card-proof">
-            <li>A diagnostic prototype on n8n's own design system that surfaces three structural gaps: no altitude above the flat canvas, no deterministic-versus-probabilistic language, and outcome quality read as run success</li>
-            <li>Three proposed fixes built in the engine's own components: a capability map, an outcome view, and determinism marking</li>
-          </ul>
-          <div class="cap-card-tags"><span class="cap-card-tag">Embedded engine UX</span><span class="cap-card-tag">Prototype as diagnostic</span><span class="cap-card-tag">n8n · Vue</span><span class="cap-card-tag">Systems-level UX</span></div>
-          <a class="cap-card-link" href="work/n8n-embedded.html" aria-label="Read the embedded n8n UX case study">Read the case study <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </article>
-
-      <article class="cap-card accent-purple cap-card--console" role="listitem">
-        <div class="cap-card-media"><img src="img/card-02.png" alt="The /ux registry router matching a request across 28 skills and routing it to ux-agent-eval with a UX score of 15 of 18"></div>
-        <div class="cap-card-body">
-          <h3 class="cap-card-title">A shared UX Skills Registry</h3>
-          <p class="cap-card-lead">I build the AI tools and automated systems my team designs and measures with, not slide decks about them.</p>
-          <ul class="cap-card-proof">
-            <li>A UX Skills Registry as a Claude Code marketplace: contributors submit a skill plus evals, CI gates it on a pass-rate, and it auto-promotes into every designer's toolset</li>
-            <li>Purpose-built UX agents: a story-assessment agent that turns a raw Jira story into a structured UX analysis in one pass, and a forensic Fiori Elements agent that traces a UX question into the framework's own source</li>
-          </ul>
-          <div class="cap-card-tags"><span class="cap-card-tag">Agentic tooling</span><span class="cap-card-tag">Design ops</span><span class="cap-card-tag">Research &amp; measurement ops</span><span class="cap-card-tag">CI &amp; governance</span></div>
-          <a class="cap-card-link" href="work/scaling-design-practice.html" aria-label="See the UX Skills Registry case study">See the UX Skills Registry <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </article>
-
-      <article class="cap-card accent-amber cap-card--console" role="listitem">
-        <div class="cap-card-media"><svg class="research-ill" viewBox="0 0 480 200" role="img" aria-label="Three research modes - contextual inquiry, discovery workshops, and usability testing - converge into one evidence synthesis that informs product direction.">
-          <rect class="box" x="10" y="24" width="146" height="40" rx="20"/>
-          <text class="h" x="83" y="43" text-anchor="middle" font-size="8.5">Contextual inquiry</text>
-          <text class="s" x="83" y="55" text-anchor="middle" font-size="7">in the field</text>
-          <rect class="box" x="10" y="80" width="146" height="40" rx="20"/>
-          <text class="h" x="83" y="99" text-anchor="middle" font-size="8.5">Discovery workshops</text>
-          <text class="s" x="83" y="111" text-anchor="middle" font-size="7">plan &middot; run &middot; capture</text>
-          <rect class="box" x="10" y="136" width="146" height="40" rx="20"/>
-          <text class="h" x="83" y="155" text-anchor="middle" font-size="8.5">Usability testing</text>
-          <text class="s" x="83" y="167" text-anchor="middle" font-size="7">moderated &middot; survey</text>
-          <path class="conn" d="M156,44 C186,44 176,90 206,90"/>
-          <polygon class="arr" points="200,87 206,90 200,93"/>
-          <line class="conn" x1="156" y1="100" x2="206" y2="100"/>
-          <polygon class="arr" points="200,97 206,100 200,103"/>
-          <path class="conn" d="M156,156 C186,156 176,110 206,110"/>
-          <polygon class="arr" points="200,107 206,110 200,113"/>
-          <rect class="hub" x="206" y="76" width="96" height="48" rx="24"/>
-          <text class="h" x="254" y="97" text-anchor="middle" font-size="8.5">Synthesis</text>
-          <text class="s" x="254" y="110" text-anchor="middle" font-size="7">evidence, traceable</text>
-          <line class="conn" x1="302" y1="100" x2="350" y2="100"/>
-          <polygon class="arr" points="344,97 350,100 344,103"/>
-          <rect class="out" x="350" y="78" width="120" height="44" rx="22"/>
-          <text class="h" x="410" y="96" text-anchor="middle" font-size="8.5">Product</text>
-          <text class="h" x="410" y="109" text-anchor="middle" font-size="8.5">direction</text>
-        </svg></div>
-        <div class="cap-card-body">
-          <h3 class="cap-card-title">Research that sets product direction</h3>
-          <p class="cap-card-lead">Research that reframes the problem, not just validates the pixels.</p>
-          <ul class="cap-card-proof">
-            <li>Field studies, discovery workshops, and moderated usability testing, matched to the question</li>
-            <li>Evidence with provenance from the raw session to the conclusion that reframed the roadmap</li>
-          </ul>
-          <div class="cap-card-tags"><span class="cap-card-tag">Field research</span><span class="cap-card-tag">Discovery workshops</span><span class="cap-card-tag">Usability testing</span><span class="cap-card-tag">Research ops</span></div>
-          <a class="cap-card-link" href="work/research-practice.html" aria-label="Read the research practice case study">Read the research case study <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </article>
-
-      <article class="cap-card accent-amber no-media-tint cap-card--console" role="listitem">
-        <div class="cap-card-media"><img src="img/card-01.png" alt="The ux-assess readiness console scoring a story across five dimensions for a total of 16 of 25, verdict Needs refinement"></div>
-        <div class="cap-card-body">
-          <h3 class="cap-card-title">DesignOps: turning individual craft into how teams ship</h3>
-          <p class="cap-card-lead">I turn individual craft into how teams ship.</p>
-          <ul class="cap-card-proof">
-            <li>A 5-dimension readiness scorecard scored per epic to cut late scope changes</li>
-            <li>Reusable skills a whole chapter installs; four designers mentored</li>
-          </ul>
-          <div class="cap-card-tags"><span class="cap-card-tag">Operating model</span><span class="cap-card-tag">Design readiness</span><span class="cap-card-tag">Staff-level influence</span></div>
-          <a class="cap-card-link" href="work/scaling-across-ux-teams.html" aria-label="Read the scaling UX across teams case study">Read the case study <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- ══ SELECTED EARLIER WORK ════════════════════════════ -->
-<section id="selected-work" aria-labelledby="earlier-heading">
-  <div class="wrap">
-    <div class="work-header">
-      <div class="section-label"><span class="section-label-dot"></span>Selected Earlier Work</div>
-      <h2 class="section-heading" id="earlier-heading" style="color:var(--blue)">Projects across 17 years</h2>
-      <p class="section-body">Consulting work across financial services, industrial, life sciences, and media sectors.</p>
-    </div>
-    <div class="work-cards">
-
-      <div class="work-card">
-        <div class="work-card-media">
-          <img src="img/work-01.jpg" alt="High-voltage cable measurement field testing" loading="lazy">
-        </div>
-        <div class="work-card-body">
-          <p class="work-card-title">Field Research → Product Direction</p>
-          <p class="work-card-client">High-Voltage Cable Testing · Industrial</p>
-          <p class="work-card-text">Contextual inquiry with cable-testing engineers - gloved use, time pressure, in-vehicle constraints - that redirected the roadmap toward mobile. <a href="work/research-practice.html" style="color:var(--blue);">Read case study →</a></p>
-        </div>
-      </div>
-
-      <div class="work-card">
-        <div class="work-card-media">
-          <video class="work-card-vid" autoplay loop muted playsinline preload="metadata" poster="img/work-02-poster.jpg" aria-label="S/4HANA Complex Loans Fiori application screen">
-            <source src="img/work-02.webm" type="video/webm">
-            <source src="img/work-02.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="work-card-body">
-          <p class="work-card-title">24+ Application Fiori Suite</p>
-          <p class="work-card-client">SAP · S/4HANA Banking for Complex Loans</p>
-          <p class="work-card-text">UX lead across 24+ Fiori apps; workflow analysis of navigational load that reshaped the architecture for bank relationship managers.</p>
-        </div>
-      </div>
-
-      <div class="work-card">
-        <div class="work-card-media">
-          <img src="img/work-03.jpg" alt="Zeiss SmartZoom microscopy interface" loading="lazy">
-        </div>
-        <div class="work-card-body">
-          <p class="work-card-title">Intelligent Automation for Microscopy</p>
-          <p class="work-card-client">Zeiss · SmartZoom</p>
-          <p class="work-card-text">Intelligent image-acquisition automation that reduced complexity while preserving expert control - an early take on automation UX.</p>
-        </div>
-      </div>
-
-      <div class="work-card">
-        <div class="work-card-media">
-          <img src="img/work-04.jpg" alt="BBVA private wealth iOS application" loading="lazy">
-        </div>
-        <div class="work-card-body">
-          <p class="work-card-title">Private Wealth iOS Application</p>
-          <p class="work-card-client">BBVA · Private Wealth Management</p>
-          <p class="work-card-text">Portfolio, trade-flow, and risk screens in native iOS - data visualisation tuned for scannability and confidence.</p>
-        </div>
-      </div>
-
-      <div class="work-card">
-        <div class="work-card-media">
-          <img src="img/work-05.jpg" alt="Bosch Smart Home app design system" loading="lazy">
-        </div>
-        <div class="work-card-body">
-          <p class="work-card-title">Cross-Platform Design System</p>
-          <p class="work-card-client">Bosch · Smart Home Division</p>
-          <p class="work-card-text">Reconciled iOS and Material into one Bosch interaction language, with a shared cross-platform component library.</p>
-        </div>
-      </div>
-
-      <div class="work-card">
-        <div class="work-card-media">
-          <img src="img/work-06.png" alt="SAP iCTSM clinical trial supply management" loading="lazy">
-        </div>
-        <div class="work-card-body">
-          <p class="work-card-title">Clinical Trial Supply Management</p>
-          <p class="work-card-client">SAP · iCTSM · Life Sciences</p>
-          <p class="work-card-text">Deep domain research into GxP compliance and clinical supply logistics, then moderated concept validation with supply managers.</p>
-        </div>
-      </div>
-
-      <div class="work-card">
-        <div class="work-card-media">
-          <img src="img/diagram-01.svg" alt="Analytics to design synthesis workflow" loading="lazy">
-        </div>
-        <div class="work-card-body">
-          <p class="work-card-title">Analytics-to-Design Synthesis</p>
-          <p class="work-card-client">SAP · Cloud ALM</p>
-          <p class="work-card-text">Behavioural-signal synthesis alongside qualitative research, creating a shared language for defining success metrics.</p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- About merged into hero (cards variant) -->
-
-<!-- ══ CLIENTS ═══════════════════════════════════════════ -->
-<section class="clients-section" aria-label="Selected client organisations">
-  <div class="wrap">
-    <h2>Selected Clients</h2>
-    <div class="clients-grid" role="list">
-      <img src="img/clients/logo-13.png"       alt="SAP"         role="listitem" loading="lazy">
-      <img src="img/clients/logo-05.png"     alt="Bosch"       role="listitem" loading="lazy">
-      <img src="img/clients/logo-18.png"     alt="Zeiss"       role="listitem" loading="lazy">
-      <img src="img/clients/logo-04.png"      alt="BBVA"        role="listitem" loading="lazy">
-      <img src="img/clients/logo-07.png"   alt="Daimler"     role="listitem" loading="lazy">
-      <img src="img/clients/logo-02.png"      alt="BAUR"        role="listitem" loading="lazy">
-      <img src="img/clients/logo-03.png"       alt="BBC"         role="listitem" loading="lazy">
-      <img src="img/clients/logo-16.png"  alt="Vodafone"    role="listitem" loading="lazy">
-      <img src="img/clients/logo-14.png"   alt="Siemens"     role="listitem" loading="lazy">
-      <img src="img/clients/logo-10.png"    alt="Helaba"      role="listitem" loading="lazy">
-      <img src="img/clients/logo-09.png" alt="Heidenhain" role="listitem" loading="lazy">
-      <img src="img/clients/logo-06.png"      alt="Citi"        role="listitem" loading="lazy">
-      <img src="img/clients/logo-17.png"        alt="Volkswagen"  role="listitem" loading="lazy">
-      <img src="img/clients/logo-01.png"       alt="AMG"         role="listitem" loading="lazy">
-      <img src="img/clients/logo-08.png"  alt="Ericsson"    role="listitem" loading="lazy">
-      <img src="img/clients/logo-12.png"   alt="Neusoft"     role="listitem" loading="lazy">
-      <img src="img/clients/logo-15.png"      alt="Toll"        role="listitem" loading="lazy">
-      <img src="img/clients/logo-11.png"        alt="LG"          role="listitem" loading="lazy">
-    </div>
-  </div>
-</section>
-
-</main>
-
-<!-- ══ FOOTER ════════════════════════════════════════════ -->
-<footer id="contact" role="contentinfo">
-  <div class="wrap">
-    <h2>Get in touch</h2>
-    <div class="footer-links"><span>Contact details available on request</span></div>
-    <p class="footer-copy">© Stephan Albrecht</p>
-  </div>
-</footer>
-
-<script>
-(function () {
-  'use strict';
-  // ── Theme toggle ───────────────────────────────────────
-  var htmlEl = document.documentElement;
-  var fab = document.getElementById('themeFab');
-  function syncFab() { if (fab) fab.setAttribute('aria-pressed', htmlEl.getAttribute('data-theme') === 'light' ? 'true' : 'false'); }
-  syncFab();
-  if (fab) {
-    fab.addEventListener('click', function () {
-      var next = htmlEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      if (next === 'dark') htmlEl.removeAttribute('data-theme'); else htmlEl.setAttribute('data-theme', 'light');
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      syncFab();
-    });
-  }
-
-  var topbar = document.querySelector('.topbar');
-  var heroEl  = document.getElementById('hero');
-  if (topbar && heroEl) {
-    topbar.classList.add('is-hidden');
-    new IntersectionObserver(function (entries) {
-      topbar.classList.toggle('is-hidden', entries[0].isIntersecting);
-    }, { threshold: 0 }).observe(heroEl);
-  }
-  var navLinks = Array.from(document.querySelectorAll('.topbar-nav a[href^="#"]'));
-  var sections = navLinks.map(function (a) {
-    var id = a.getAttribute('href').slice(1);
-    return { el: document.getElementById(id), link: a };
-  }).filter(function (s) { return s.el; });
-  if (sections.length) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        navLinks.forEach(function (l) { l.classList.remove('is-active'); });
-        var match = sections.find(function (s) { return s.el === e.target; });
-        if (match) match.link.classList.add('is-active');
-      });
-    }, { rootMargin: '-56px 0px -60% 0px', threshold: 0 });
-    sections.forEach(function (s) { spy.observe(s.el); });
-  }
-
-  // ── Hero entrance stagger ──────────────────────────────
-  var heroAnims = Array.from(document.querySelectorAll('.hero-anim'));
-  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reducedMotion) {
-    heroAnims.forEach(function (el) { el.classList.add('is-in'); });
-  } else {
-    var delays = [60, 200, 310, 420, 550];
-    heroAnims.forEach(function (el, i) {
-      setTimeout(function () { el.classList.add('is-in'); }, delays[i] !== undefined ? delays[i] : 60 + i * 120);
-    });
-  }
-
-  // ── Hero parallax + fade on scroll ────────────────────
-  var heroBg    = document.querySelector('.hero-bg');
-  var heroInner = document.querySelector('.hero-inner');
-  var scrollTicking = false;
-
-  function onHeroScroll() {
-    var scrollY = window.scrollY;
-    var heroH   = heroEl ? heroEl.offsetHeight : window.innerHeight;
-    heroBg.style.transform = 'translateY(' + (scrollY * 0.3) + 'px)';
-    var progress = Math.max(0, Math.min((scrollY - heroH * 0.15) / (heroH * 0.5), 1));
-    heroInner.style.opacity   = String(1 - progress * 0.88);
-    heroInner.style.transform = 'translateY(' + (-progress * 44) + 'px)';
-    scrollTicking = false;
-  }
-
-  if (!reducedMotion && heroBg && heroInner) {
-    window.addEventListener('scroll', function () {
-      if (!scrollTicking) {
-        requestAnimationFrame(onHeroScroll);
-        scrollTicking = true;
-      }
-    }, { passive: true });
-  }
-}());
-</script>
+  </footer>
+<script>if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.querySelectorAll("video[autoplay]").forEach(function(v){v.removeAttribute("autoplay");v.pause();});}</script>
 </body>
 </html>

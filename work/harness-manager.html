@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harness Manager: human gates for agent pipelines | Stephan Albrecht</title>
+  <meta name="description" content="Harness Manager, a local POC that ties product, engineering and testing agents to the evidence they produce and the human decision each handover needs.">
+  <link rel="canonical" href="https://stalbrecht168.github.io/stAlbrecht.github.io/work/harness-manager.html">
+  <link rel="stylesheet" href="../site.css">
+  <style>
+    /* Shorter case layout: summary grid and details */
+    .cs-hero .cs-summary-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin:2.5rem 0 0; }
+    @media (max-width:900px){ .cs-hero .cs-summary-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:640px){ .cs-hero .cs-summary-grid { grid-template-columns:1fr; } }
+    .cs-summary-cell { background:#fff; border:1px solid var(--line); border-radius:8px; padding:1rem 1.1rem; }
+    .cs-hero .cs-summary-grid { gap:1.6rem; margin-top:2rem; }
+    .cs-hero .cs-summary-cell { background:transparent; border:0; border-radius:0; border-top:2px solid var(--accent); padding:.85rem 1rem 0 0; box-shadow:none; }
+    .cs-hero .cs-summary-label { color:var(--accent); }
+    .cs-summary-label { font-family:"72",system-ui,sans-serif; font-size:.65rem; font-weight:900; color:var(--muted); margin-bottom:.35rem; }
+    .cs-summary-value { font-family:"72",system-ui,sans-serif; font-size:.95rem; color:var(--ink); line-height:1.5; }
+    .cs-more .cs-section-label { font-family:"72",system-ui,sans-serif; font-size:.74rem; font-weight:900; color:var(--muted); margin-bottom:.4rem; }
+    .cs-details { border-top:1px solid var(--line); margin-top:2rem; }
+    .cs-details + .cs-details { margin-top:0; }
+    .cs-more .cs-details { margin-top:0; }
+    .wrap > .cs-details:last-child { border-bottom:1px solid var(--line); }
+    .cs-details > summary { list-style:none; cursor:pointer; display:block; position:relative; padding:1.15rem 2.5rem 1.15rem 0; }
+    .cs-details > summary::-webkit-details-marker { display:none; }
+    .cs-details > summary::after { content:""; position:absolute; right:.35rem; top:1.6rem; width:.6rem; height:.6rem; border-right:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(45deg); transition:transform .2s ease; }
+    .cs-details[open] > summary::after { transform:rotate(-135deg); top:1.9rem; }
+    .cs-details > summary:hover .sum-title { color:var(--accent); }
+    .sum-label { display:block; font-family:var(--mono); font-size:.8125rem; letter-spacing:.02em; color:var(--muted); margin-bottom:.3rem; }
+    .cs-section .cs-details > summary .sum-title { display:block; font-family:"72",system-ui,sans-serif; font-weight:600; font-size:clamp(1.25rem,2vw,1.5rem); line-height:1.25; letter-spacing:-.015em; color:var(--ink); margin:0 0 .3rem; transition:color .15s ease; }
+    .sum-teaser { display:block; font-size:1rem; line-height:1.55; color:var(--body); max-width:70ch; }
+    .cs-details-body { padding:.25rem 0 2rem; }
+    .cs-details-body > .adr { margin-top:1.5rem; }
+    @media (prefers-reduced-motion: reduce){ .cs-details > summary::after, .sum-title { transition:none; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="wordmark" href="../index.html">Stephan<br>Albrecht</a>
+      <ul>
+        <li><a href="../index.html#work" aria-current="page">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#more">More work</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="cs-hero" aria-labelledby="cs-title">
+      <div class="wrap">
+        <a class="back" href="../index.html#work">&larr; All work</a>
+        <p class="mono">Agent pipelines &middot; 14 to 18 Dec 2026 &middot; local POC</p>
+        <h1 id="cs-title" class="cs-title">Harness Manager: human gates for agent pipelines</h1>
+        <p class="cs-sub">A thin layer that ties product, engineering and testing agents to the evidence they produce and the human decision each handover needs.</p>
+        <div class="cs-summary-grid">
+          <div class="cs-summary-cell" data-beat="problem"><div class="cs-summary-label">What</div><div class="cs-summary-value">A POC: three agent harnesses per product, with a person approving each forward gate</div></div>
+          <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">Method</div><div class="cs-summary-value">Every approval covers specific artifact digests and goes stale if anything it rests on changes</div></div>
+          <div class="cs-summary-cell" data-beat="outcome"><div class="cs-summary-label">Result</div><div class="cs-summary-value">A running local companion from setup to release; the review-time benefit is not yet measured</div></div>
+          <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">My role</div><div class="cs-summary-value">Product owner, designer and sole builder; directed coding and research agents and set the decision rules up front</div></div>
+        </div>
+        <ul class="facts" aria-label="Key numbers">
+          <li><strong>5 days</strong><span>from plan to a running local POC</span></li>
+          <li><strong>103</strong><span>commits, single author</span></li>
+          <li><strong>269</strong><span>automated tests passing across 31 files</span></li>
+          <li><strong>17</strong><span>architecture decision records</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cs-section" aria-labelledby="s-problem">
+      <div class="wrap cs-grid">
+        <div><span class="mono">01 &middot; The problem</span><h2 id="s-problem">Approving a handover meant reassembling it by hand</h2></div>
+        <div class="prose">
+          <p>Agent-assisted product work spreads across separate harnesses, each with its own repositories, context files, sessions and review notes. When agents do product discovery, write code and run tests, each stage works well on its own. The handover between them does not. A reviewer opens three repositories, an issue tracker and a stack of chat sessions to answer simple questions: which version was tested, did it change after approval, and what happens next?</p>
+          <p>I designed for a product or engineering lead who reviews handovers for several products at once. That is an assumption to test with real reviewers, not a validated finding.</p>
+          <p>Harness Manager started as a question rather than a product: can a small layer connecting stages, evidence and human decisions make that review faster without letting anything slip through? A review of existing agent and delivery tools found substantial overlap, which shaped the bet: reuse, do not rebuild.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" aria-labelledby="s-pipeline">
+      <div class="wrap">
+        <div class="cs-grid">
+          <div><span class="mono">02 &middot; The model</span><h2 id="s-pipeline">Three harnesses per product,<span class="tone"> a person at every forward gate</span></h2></div>
+          <div class="prose">
+            <p>Product, engineering and testing each run their agent with its own context and workspace. Approval runs from specification to engineering, implementation to testing and test evidence to release. Failed tests go back to engineering with their evidence; release findings go back to product.</p>
+            <p>The manager does not replace the agent runtime or the code host. It records which exact artifact each decision covers and shows the next human action.</p>
+          </div>
+        </div>
+
+        <figure class="figure">
+          <div class="diagram-scroll" tabindex="0" role="group" aria-label="Pipeline diagram, scrollable on small screens">
+            <svg viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pipe-t pipe-d">
+              <title id="pipe-t">Three-harness pipeline with human approval gates</title>
+              <desc id="pipe-d">A person briefs the product harness. Product, engineering and testing harnesses each run one agent in its own workspace. Between product and engineering, engineering and testing, and testing and release, a person approves a gate. Failed tests return from testing to engineering with evidence. Release findings return to product.</desc>
+              <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0 0 L10 5 L0 10 z" fill="#5d6772"/>
+                </marker>
+                <marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0 0 L10 5 L0 10 z" fill="#005cbf"/>
+                </marker>
+              </defs>
+              <g font-family="'72', system-ui, sans-serif">
+                <!-- person + approval rail -->
+                <circle cx="110" cy="56" r="28" fill="#15191e"/>
+                <text x="110" y="61" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">You</text>
+                <line x1="110" y1="84" x2="110" y2="146" stroke="#5d6772" stroke-width="1.5" marker-end="url(#arr)"/>
+                <text x="120" y="122" font-size="13" fill="#5d6772">brief</text>
+                <path d="M138 56 H830" fill="none" stroke="#005cbf" stroke-width="1.5" stroke-dasharray="2 4"/>
+                <line x1="255" y1="56" x2="255" y2="182" stroke="#005cbf" stroke-width="1.5" stroke-dasharray="2 4"/>
+                <line x1="545" y1="56" x2="545" y2="182" stroke="#005cbf" stroke-width="1.5" stroke-dasharray="2 4"/>
+                <line x1="830" y1="56" x2="830" y2="182" stroke="#005cbf" stroke-width="1.5" stroke-dasharray="2 4"/>
+                <text x="400" y="44" text-anchor="middle" font-size="13" fill="#005cbf" font-weight="700">A person signs every forward gate</text>
+
+                <!-- harness boxes -->
+                <rect x="20" y="150" width="180" height="100" rx="10" fill="#e8f0fa" stroke="#005cbf" stroke-width="1.5"/>
+                <text x="110" y="194" text-anchor="middle" font-size="20" font-weight="900" fill="#15191e">Product</text>
+                <text x="110" y="218" text-anchor="middle" font-size="13" fill="#3d4652">agent, own workspace</text>
+
+                <rect x="310" y="150" width="180" height="100" rx="10" fill="#ffffff" stroke="#b9c1ca" stroke-width="1.5"/>
+                <text x="400" y="194" text-anchor="middle" font-size="20" font-weight="900" fill="#15191e">Engineering</text>
+                <text x="400" y="218" text-anchor="middle" font-size="13" fill="#3d4652">agent, own worktree</text>
+
+                <rect x="600" y="150" width="180" height="100" rx="10" fill="#ffffff" stroke="#b9c1ca" stroke-width="1.5"/>
+                <text x="690" y="194" text-anchor="middle" font-size="20" font-weight="900" fill="#15191e">Testing</text>
+                <text x="690" y="218" text-anchor="middle" font-size="13" fill="#3d4652">agent, own worktree</text>
+
+                <rect x="870" y="172" width="80" height="56" rx="8" fill="#15191e"/>
+                <text x="910" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Release</text>
+
+                <!-- forward flow -->
+                <line x1="200" y1="200" x2="240" y2="200" stroke="#5d6772" stroke-width="1.5"/>
+                <line x1="270" y1="200" x2="306" y2="200" stroke="#5d6772" stroke-width="1.5" marker-end="url(#arr)"/>
+                <line x1="490" y1="200" x2="530" y2="200" stroke="#5d6772" stroke-width="1.5"/>
+                <line x1="560" y1="200" x2="596" y2="200" stroke="#5d6772" stroke-width="1.5" marker-end="url(#arr)"/>
+                <line x1="780" y1="200" x2="815" y2="200" stroke="#5d6772" stroke-width="1.5"/>
+                <line x1="845" y1="200" x2="866" y2="200" stroke="#5d6772" stroke-width="1.5" marker-end="url(#arr)"/>
+
+                <!-- gates -->
+                <g fill="#005cbf">
+                  <rect x="244" y="189" width="22" height="22" transform="rotate(45 255 200)"/>
+                  <rect x="534" y="189" width="22" height="22" transform="rotate(45 545 200)"/>
+                  <rect x="819" y="189" width="22" height="22" transform="rotate(45 830 200)"/>
+                </g>
+                <g font-size="12.5" fill="#15191e" text-anchor="middle">
+                  <text x="255" y="236">Spec</text><text x="255" y="252">approved</text>
+                  <text x="545" y="236">Build</text><text x="545" y="252">approved</text>
+                  <text x="830" y="236">Evidence</text><text x="830" y="252">approved</text>
+                </g>
+
+                <!-- feedback loops -->
+                <path d="M690 250 V304 H400 V256" fill="none" stroke="#5d6772" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+                <text x="545" y="324" text-anchor="middle" font-size="13" fill="#3d4652">Failed tests return to engineering with their evidence</text>
+                <path d="M910 228 V354 H110 V256" fill="none" stroke="#5d6772" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+                <text x="510" y="376" text-anchor="middle" font-size="13" fill="#3d4652">Release findings return to product</text>
+              </g>
+            </svg>
+          </div>
+          <p class="scroll-hint">Scroll sideways to see the full diagram.</p>
+          <figcaption>Two return loops send failures back with their evidence. A completed run never counts as an approval.</figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <section class="cs-section" aria-labelledby="s-decisions">
+      <div class="wrap">
+        <div class="cs-grid">
+          <div><span class="mono">03 &middot; Design decisions</span><h2 id="s-decisions">Code computes,<span class="tone"> agents draft, people decide</span></h2></div>
+          <div class="prose"><p>I wrote 17 short decision records as I went, each with its context, options and consequences. Fifteen are accepted and two are still proposed.</p></div>
+        </div>
+        <details class="cs-details" id="records">
+          <summary><span class="sum-label">Selected records</span><span class="sum-title">The five decisions that shaped the product most</span><span class="sum-teaser">From where gate sign-off is recorded to where shared memory lives, and how far an agent may go in review.</span></summary>
+          <div class="cs-details-body">
+            <div class="prose"><p>The path ran from research and a business case with explicit, testable assumptions, through these records, to a working app.</p></div>
+            <table class="adr">
+              <caption>Selected architecture decision records</caption>
+              <thead><tr><th scope="col">Record</th><th scope="col">Decision</th><th scope="col">Why it matters</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">0001 Product harness engine</th><td>The team's harness folder is the source of truth. Code computes what has a fixed answer, agents draft, people decide, and the engine never stages, commits or pushes.</td><td>A clear division of labour between code, agents and people.</td></tr>
+                <tr><th scope="row">0004 Gate sign-off in the app</th><td>Signing writes the record; the person commits it and pastes the commit or PR link. Only then does the gate count as signed.</td><td>Approval stays traceable to a reviewed artifact, outside the app.</td></tr>
+                <tr><th scope="row">0011 Gate-verifier findings</th><td>An agent may check each gate item and paste findings, but changes no other section, signs nothing and commits nothing.</td><td>AI assists review without becoming the approver.</td></tr>
+                <tr><th scope="row">0012 and 0013 Peer brief and agent notes</th><td>Each launched agent gets a generated brief of the other stages. Agents may leave up to five factual notes, and invalid notes never fail a run.</td><td>Cross-stage context with tight, testable limits.</td></tr>
+                <tr><th scope="row">0017 Vendor-neutral memory <span class="status">Proposed</span></th><td>Shared memory lives in plain files in the repository. No round or team content goes into any vendor's managed memory store.</td><td>Portability and data control across agent providers.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="cs-section" aria-labelledby="s-poc">
+      <div class="wrap">
+        <div class="cs-grid">
+          <div><span class="mono">04 &middot; The POC</span><h2 id="s-poc">The full loop runs locally,<span class="tone"> from setup to feedback</span></h2></div>
+          <div class="prose">
+            <p>The plan allowed ten working days, with a bounded learning budget and a decision rule set in advance; the POC was in place within days. It covers creating or adopting a harness from existing documents, a portfolio of synthetic products, a decision-first review drawer, versioned approvals with required change notes, a failed test routed back to engineering, a retest, a local release record and feedback to product.</p>
+          </div>
+        </div>
+        <figure class="figure">
+          <div class="tile"><img src="../img/proto/poc-portfolio.png" alt="The POC portfolio screen: counts for needs approval, failed stages and changed evidence, then a table of synthetic products with current stage, state, next action and owner" width="1881" height="1198" loading="lazy"></div>
+          <figcaption>The portfolio screen: each product's current stage and next human action. All products and people are synthetic.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cs-section" aria-labelledby="s-gates">
+      <div class="wrap">
+        <div class="cs-grid">
+          <div><span class="mono">05 &middot; Evidence and gates</span><h2 id="s-gates">Change what an approval rests on,<span class="tone"> and it goes stale</span></h2></div>
+          <div class="prose">
+            <p>Every decision covers a specific set of artifact digests. If the specification, the implementation or the harness files change, the review drawer shows exactly what changed since the approval. A failed implementation stays with engineering until a correction run passes, and the approvals a release rests on cannot be withdrawn.</p>
+          </div>
+        </div>
+        <details class="cs-details" id="safeguards">
+          <summary><span class="sum-label">Run safeguards</span><span class="sum-title">A run is never an approval</span><span class="sum-teaser">How reruns, retries, test results and permissions stay honest about what they cover.</span></summary>
+          <div class="cs-details-body">
+            <div class="prose">
+              <p>Run again first asks, and names the approvals it would make stale. Test results identify the exact artifact and command. Retrying with the same request ID returns the existing run instead of a duplicate. Permissions are stated as set in the runtime and never presented as a sandbox.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="cs-section" aria-labelledby="s-validated">
+      <div class="wrap">
+        <div class="cs-grid">
+          <div><span class="mono">06 &middot; Honest status</span><h2 id="s-validated">The loop runs end to end,<span class="tone"> the time saving is not yet measured</span></h2></div>
+          <div class="prose"><p>The plan set the bar before the data: at least 30% faster review preparation, with every seeded issue still found. Until that runs, the benefit is a claim.</p></div>
+        </div>
+        <div class="ledger">
+          <section aria-labelledby="l-yes">
+            <h3 id="l-yes">Validated</h3>
+            <ul>
+              <li>A live run through product, engineering and testing in dedicated workspaces on a synthetic product.</li>
+              <li>The artifact digest checked independently, and 13 tests rerun by hand against the imported snapshot.</li>
+              <li>A restart left every product record unchanged.</li>
+              <li>The suite passes 269 automated tests.</li>
+            </ul>
+          </section>
+          <section class="not-yet" aria-labelledby="l-no">
+            <h3 id="l-no">Not yet</h3>
+            <ul>
+              <li>Whether any of this saves review time. The timed comparison kit is ready: five participants, two equivalent scenarios, alternated order, three seeded issues.</li>
+              <li>Usability with real reviewers.</li>
+              <li>Isolation of the filesystem, network and credentials.</li>
+              <li>Demand from teams beyond my own use, which is still a hypothesis.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" aria-labelledby="s-next">
+      <div class="wrap cs-grid">
+        <div><span class="mono">07 &middot; Next</span><h2 id="s-next">A timed test with five reviewers<span class="tone"> decides the next step</span></h2></div>
+        <div class="prose">
+          <p>Run the comparison across product, engineering and testing, then follow the pre-agreed rule: pilot, revise the evidence view, or adopt an existing-tool integration.</p>
+          <p>Only a team pilot would justify multi-user identity, a code-host integration and verified isolation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section cs-more" aria-label="Go deeper">
+      <div class="wrap">
+        <div class="cs-section-label">Go deeper</div>
+        <details class="cs-details" id="hardening">
+          <summary><span class="sum-label">Building the POC</span><span class="sum-title">51 UX recommendations built, 17 merge problems fixed</span><span class="sum-teaser">How a UX backlog and an independent merge review hardened the POC after it first ran.</span></summary>
+          <div class="cs-details-body">
+            <div class="prose">
+              <p>Once the POC ran, I worked through a UX backlog and built 51 of its recommendations in reviewed batches, each checked in the browser and fixed before commit. Four were left out on purpose, with the reason recorded. An independent review of the merge found 17 problems, all fixed before main moved.</p>
+              <p>Small details carry the model: the setup preview is bound to a digest, so Create is refused when anything changed, and every value shows where it came from (typed, default, template or detected).</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="wrap cs-next" aria-label="Case study navigation">
+      <a href="n8n-embedded.html"><span aria-hidden="true">&larr;</span> Previous: n8n: designing the SAP experience around it</a>
+      <a href="scaling-design-practice.html">Next: A shared UX Skills Registry <span aria-hidden="true">&rarr;</span></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; Stephan Albrecht</p>
+      <ul>
+        <li><a href="https://github.com/stAlbrecht168/stAlbrecht.github.io" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="../cv/stephan-albrecht-cv.pdf" download>CV</a></li>
+        <li><a href="mailto:sha@s-albrecht.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

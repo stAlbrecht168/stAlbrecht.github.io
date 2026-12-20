@@ -1,5 +1,5 @@
 /* ============================================================
-   theme.css — shared light theme + toggle for all portfolio pages
+   theme.css: shared light theme + toggle for all portfolio pages
    Dark is the base (defined in each page's :root). Light is an
    opt-in re-map under html[data-theme="light"], the default unless
    the visitor has chosen dark (see the pre-paint script in each head).
@@ -96,7 +96,7 @@ html[data-theme="light"] #leadership .strategy-visual,
 html[data-theme="light"] #research .strategy-visual { background:#0d1117; border-color:#d4dae3; }
 
 /* ---- Case-study pages ---- */
-/* .cs-card in light is fully token-driven — no override needed */
+/* .cs-card in light is fully token-driven: no override needed */
 html[data-theme="light"] .cs-summary-cell { box-shadow:0 1px 3px rgba(34,53,72,.05); }
 html[data-theme="light"] .dim-cell,
 html[data-theme="light"] .status-note { box-shadow:0 1px 3px rgba(34,53,72,.05); }
