@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Agents: designing the ones you can supervise | Stephan Albrecht</title>
-  <meta name="description" content="A repeatable process for designing AI agents people can supervise: four interaction decisions applied turn by turn, a review loop built as reusable UX skills, and a way to measure whether a change actually improves what an agent produces. Shown on a mock risk Q&A agent.">
+  <meta name="description" content="A repeatable process for designing AI agents people can supervise: four interaction decisions applied turn by turn, and a review loop built as reusable UX skills. Shown on a mock risk Q&A agent.">
   <link rel="canonical" href="https://stalbrecht168.github.io/stAlbrecht.github.io/work/agentic-ux-practice.html">
   <style>
     @font-face { font-family:"72 Black";   src:url("../fonts/72-Black-full.woff") format("woff"); font-weight:900; font-display:swap; }
@@ -277,8 +277,8 @@
     <div class="cs-summary-grid">
       <div class="cs-summary-cell" data-beat="problem"><div class="cs-summary-label">What</div><div class="cs-summary-value">A repeatable process for designing agents a person can trust and supervise, shown on a mock risk Q&amp;A agent</div></div>
       <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">Method</div><div class="cs-summary-value">Four interaction decisions applied at every turn, enforced by a review loop</div></div>
-      <div class="cs-summary-cell" data-beat="outcome"><div class="cs-summary-label">Result</div><div class="cs-summary-value">+3.71 / 18 average UX score lift with the skills on deployed Services agents; a directional read from a single in-session run</div></div>
-      <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">My role</div><div class="cs-summary-value">Treated agent design as four repeatable decisions, built the three review skills, ran the blind A/B</div></div>
+      <div class="cs-summary-cell" data-beat="outcome"><div class="cs-summary-label">Result</div><div class="cs-summary-value">A runnable mock agent with the four decisions and the review loop applied, turn by turn</div></div>
+      <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">My role</div><div class="cs-summary-value">Framed agent design as four repeatable decisions and built the review loop that enforces them</div></div>
     </div>
     <figure class="cs-hero-term" aria-label="An agent-review terminal replaying one turn: the agent is asked what is at risk, drafts a grouped answer with sources; an audit catches a hedged line with a missing source and fixes it; a trust check confirms the claims are sourced and the confidence honest; one low-confidence item is handed back to the person; and a consequential action, reassign owner and set status at-risk, is held until you approve it and left reversible.">
       <div class="cli" aria-hidden="true">
@@ -397,7 +397,7 @@
           <div class="sf-stage-text">
             <span class="sf-step">03 · Score</span>
             <span class="sf-title">Hold it to the rubric</span>
-            <p class="sf-body">Holds every reply to a shared UX rubric with a trust hard-fail. Defining and scoring that rubric is its own case study: <a href="measuring-ai-output.html" style="color:var(--blue);text-decoration:underline;text-underline-offset:2px;">Making AI output quality measurable</a>.</p>
+            <p class="sf-body">Holds every reply to a shared UX rubric with a trust hard-fail. The same rubric is the scorer in the measurement case study: <a href="measuring-ai-output.html" style="color:var(--blue);text-decoration:underline;text-underline-offset:2px;">Making AI output quality measurable</a>.</p>
             <div class="sf-tags"><span class="sf-tag">Shared rubric</span><span class="sf-tag">Trust hard-fail</span><span class="sf-tag">Caught before ship</span></div>
           </div>
           <div class="sf-visual">
@@ -432,11 +432,10 @@
     </div>
 
     <div class="cs-section" data-beat="outcome">
-      <div class="cs-section-label">A directional read</div>
-      <h2>On deployed agents, the UX skills raised the average score by 3.71 of 18</h2>
-      <p>The mock shows the shape on one invented agent. To test agents already in production, I ran a blind A/B on SAP Cloud ALM's deployed Services agents: the baseline as they answer today against the same answers with the UX skills applied.</p>
-      <p>That is a directional read from a single in-session run, not a graded study. The method behind it, the rubric, the baseline-vs-treatment design, the blind scorer, and the instrument generalised beyond CALM, is its own case study.</p>
-      <a class="ev-handoff" href="measuring-ai-output.html">Read the full method: Making AI output quality measurable <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L11.19 8.75H2.75a.75.75 0 0 1 0-1.5h8.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg></a>
+      <div class="cs-section-label">Does it work?</div>
+      <h2>Whether this improves real agents is a separate question, with its own case study</h2>
+      <p>This case is about how to design an agent's behaviour. Proving that it helps on deployed agents needs an instrument: a rubric, a blind baseline-versus-treatment comparison and a scorer. The write and audit skills above are part of the skill set that comparison tested.</p>
+      <a class="ev-handoff" href="measuring-ai-output.html">See how it was measured: Making AI output quality measurable <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L11.19 8.75H2.75a.75.75 0 0 1 0-1.5h8.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg></a>
     </div>
 
     <div class="cs-section" data-beat="outcome">
