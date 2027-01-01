@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>n8n: designing the SAP experience around it | Stephan Albrecht</title>
-  <meta name="description" content="A UX case study on designing the SAP experience around n8n, a third-party workflow engine being adopted into the product. I built the best-possible native prototype as a diagnostic, found three structural gaps in the node-canvas paradigm, and built the proposed fixes in n8n's own design system.">
+  <meta name="description" content="A UX case study on designing the SAP experience around n8n, a third-party workflow engine being adopted into the product. I built the strongest native prototype I could as a diagnostic, found three structural gaps in the node-canvas paradigm, and built the proposed fixes in n8n's own design system.">
   <link rel="canonical" href="https://stalbrecht168.github.io/stAlbrecht.github.io/work/n8n-embedded.html">
   <style>
     @font-face { font-family:"72 Black";   src:url("../fonts/72-Black-full.woff") format("woff"); font-weight:900; font-display:swap; }
@@ -46,7 +46,7 @@
     .cs-section a.inline { color:var(--coral); text-decoration:underline; text-underline-offset:2px; }
     .cs-visual { margin:2rem 0 0; border-radius:10px; overflow:hidden; border:1px solid var(--border); background:var(--bg-subtle); }
     .cs-visual img { width:100%; height:auto; display:block; }
-    .cs-caption { font-family:"72 Regular",sans-serif; font-size:.8rem; color:var(--muted); padding:.65rem 1rem; border-top:1px solid var(--border); line-height:1.5; }
+    .cs-caption { font-family:"72 Regular",sans-serif; font-size:.9375rem; color:var(--muted); padding:.65rem 1rem; border-top:1px solid var(--border); line-height:1.5; }
     .cs-visual.bare { border:none; background:transparent; }
     .cs-visual.bare .cs-caption { border-top:none; padding-left:.25rem; padding-right:.25rem; }
     .dim-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:.85rem; margin-top:1.25rem; }
@@ -58,33 +58,28 @@
     .status-note { font-family:"72 Regular",sans-serif; font-size:.98rem; color:var(--muted); background:var(--bg-subtle); border:1px solid var(--border); border-left:3px solid var(--coral); border-radius:6px; padding:.9rem 1.1rem; line-height:1.65; margin-top:1.4rem; max-width:72ch; }
     .status-note b { color:var(--text); font-family:"72 Black",sans-serif; }
     .learning-box { background:var(--bg-card); border:1px solid color-mix(in srgb, var(--coral) 25%, transparent); border-radius:8px; padding:1.9rem; margin-top:1rem; }
-    .learning-box-label { font-family:"72 Black",sans-serif; font-size:.74rem; font-weight:900; color:var(--coral); margin-bottom:.5rem; }
+    .learning-box-label { font-family:"72 Black",sans-serif; font-size:.8125rem; font-weight:900; color:var(--coral); margin-bottom:.5rem; }
     .learning-box ul { margin:0; padding-left:1.1rem; display:flex; flex-direction:column; gap:.6rem; }
-    .learning-box li { font-family:"72 Regular",sans-serif; font-size:1.2rem; color:var(--muted); line-height:1.6; }
+    .learning-box li { font-family:"72 Regular",sans-serif; font-size:1.125rem; color:var(--muted); line-height:1.6; }
     .cs-nav { border-top:1px solid var(--bg-subtle); padding:2.5rem 0; }
     .cs-nav-inner { display:flex; justify-content:space-between; gap:1rem; width:100%; }
     .cs-nav-link { display:flex; flex-direction:column; gap:.2rem; }
     .cs-nav-direction { font-family:"72 Black",sans-serif; font-size:.72rem; font-weight:900; color:var(--muted); }
-    .cs-nav-title { font-family:"72 Regular",sans-serif; font-size:1.1rem; color:var(--coral); }
+    .cs-nav-title { font-family:"72 Regular",sans-serif; font-size:1.125rem; color:var(--coral); }
     .cs-nav-link:hover .cs-nav-title { text-decoration:underline; }
     .cs-nav-link.right { text-align:right; }
 
     /* hero: the layer model, each layer's glyph sits in the same row as its real screenshot */
     .n8hero { margin-top:.8rem; }
-    .n8lm-intro { font-family:"72 Regular",sans-serif; font-size:.92rem; color:var(--text); line-height:1.5; margin:0 0 1.2rem; max-width:72ch; }
+    .n8lm-intro { font-family:"72 Regular",sans-serif; font-size:1rem; color:var(--text); line-height:1.5; margin:0 0 1.5rem; max-width:72ch; }
     .n8lm-intro b { color:var(--coral); }
     .n8lm { display:flex; flex-direction:column; gap:1rem; }
-    .n8lm-row { display:grid; grid-template-columns:minmax(0,0.82fr) minmax(0,1.18fr); gap:1.3rem; align-items:center; }
+    .n8lm-row { display:grid; grid-template-columns:minmax(0,0.82fr) minmax(0,1.18fr); gap:1.5rem; align-items:center; }
     .n8lm-tag { display:inline-block; font-family:"72 Bold",sans-serif; font-size:.7rem; letter-spacing:.02em; color:var(--muted); border:1px solid var(--border); border-radius:100px; padding:.12rem .65rem; margin-bottom:.55rem; }
     .n8lm-tag--sap { color:var(--coral); border-color:color-mix(in srgb, var(--coral) 45%, var(--border)); }
     .n8lm-glyph svg { width:100%; height:auto; display:block; overflow:visible; }
     .n8lm-shot img { width:100%; height:auto; display:block; border:1px solid var(--border); border-radius:10px; }
     .n8lm-row--sap .n8lm-shot img { border-color:color-mix(in srgb, var(--coral) 55%, var(--border)); box-shadow:0 6px 22px color-mix(in srgb, var(--coral) 14%, transparent); }
-    /* animation: the engine (base) settles first, then the SAP layer arrives on top */
-    .n8lm-row--engine { opacity:0; animation:n8baIn .6s cubic-bezier(.2,.8,.2,1) .2s forwards; }
-    .n8lm-row--sap { opacity:0; transform:translateY(-12px); animation:n8lmDrop .7s cubic-bezier(.2,.8,.2,1) 1.3s forwards; }
-    @keyframes n8baIn { from{ opacity:0; transform:translateY(10px) } to{ opacity:1; transform:translateY(0) } }
-    @keyframes n8lmDrop { from{ opacity:0; transform:translateY(-12px) } to{ opacity:1; transform:translateY(0) } }
     @media (max-width:720px){ .n8lm-row{ grid-template-columns:1fr; } }
     /* glyph internals */
     .n8-sub { font-family:"72 Regular",sans-serif; fill:var(--muted); }
@@ -93,29 +88,23 @@
     .n8-prob { stroke:var(--coral); stroke-dasharray:4 3; }
     .n8-probfill { fill:color-mix(in srgb, var(--coral) 12%, transparent); }
     .n8-probnode { transform-box:fill-box; transform-origin:center; animation:n8glow 2.8s ease-in-out 2.4s infinite; }
-    .n8-pill { opacity:0; transform-box:fill-box; transform-origin:center; animation:n8pop .45s cubic-bezier(.2,.8,.2,1) forwards; }
-    .n8-badge { opacity:0; animation:n8fade .5s ease 2.6s forwards; }
-    .n8-qual { opacity:0; transform-box:fill-box; transform-origin:center; transform:translateX(-24px); animation:n8sep .6s cubic-bezier(.2,.8,.2,1) 2.9s forwards; }
-    @keyframes n8pop { 0%{ opacity:0; transform:translateY(6px) scale(.92) } 100%{ opacity:1; transform:translateY(0) scale(1) } }
-    @keyframes n8fade { to { opacity:1 } }
-    @keyframes n8sep { 0%{ opacity:0; transform:translateX(-24px) } 100%{ opacity:1; transform:translateX(0) } }
     @keyframes n8glow { 0%,100%{ opacity:.45 } 50%{ opacity:.95 } }
     @media (prefers-reduced-motion: reduce){
-      .n8lm-row--engine,.n8lm-row--sap,.n8-probnode,.n8-pill,.n8-badge,.n8-qual{ animation:none !important; opacity:1 !important; transform:none !important; }
+      .n8-probnode{ animation:none !important; opacity:1 !important; }
     }
-    .n8cap { font-family:"72 Regular",sans-serif; font-size:.8rem; color:var(--muted); font-style:italic; margin-top:.9rem; line-height:1.5; max-width:72ch; }
+    .n8cap { font-family:"72 Regular",sans-serif; font-size:.9375rem; color:var(--muted); font-style:italic; margin-top:.9rem; line-height:1.5; max-width:72ch; }
 
     /* "where it breaks" three-panel */
-    .brk { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1.4rem; }
+    .brk { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1.5rem; }
     @media (max-width:760px){ .brk{ grid-template-columns:1fr; } }
     .brk-cell { background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:1.1rem 1.15rem; display:flex; flex-direction:column; gap:.65rem; }
     .brk-cell svg { width:100%; height:auto; display:block; }
-    .brk-h { font-family:"72 Black",sans-serif; font-size:.98rem; color:var(--text); line-height:1.2; }
-    .brk-b { font-family:"72 Regular",sans-serif; font-size:.92rem; color:var(--muted); line-height:1.5; }
+    .brk-h { font-family:"72 Black",sans-serif; font-size:1.125rem; color:var(--text); line-height:1.2; }
+    .brk-b { font-family:"72 Regular",sans-serif; font-size:1rem; color:var(--muted); line-height:1.5; }
     .bk-s { stroke:var(--border); stroke-width:1.5; fill:none; } .bk-f { fill:var(--bg-subtle); } .bk-a { fill:var(--coral); } .bk-as { stroke:var(--coral); stroke-width:1.5; fill:none; stroke-dasharray:4 3; } .bk-g { fill:var(--green); } .bk-m { fill:var(--muted); opacity:.5; }
 
     /* "where SAP differentiates" layered stack */
-    .diff { margin-top:1.4rem; display:flex; flex-direction:column; gap:.55rem; max-width:620px; }
+    .diff { margin-top:1.5rem; display:flex; flex-direction:column; gap:.55rem; max-width:620px; }
     .diff-row { border-radius:10px; padding:.95rem 1.15rem; border:1px solid var(--border); }
     .diff-row.core { background:var(--bg-subtle); }
     .diff-row.wrap-row { background:color-mix(in srgb, var(--coral) 9%, var(--bg-card)); border-color:color-mix(in srgb, var(--coral) 40%, var(--border)); }
@@ -171,7 +160,7 @@
     .sum-teaser { display:block; font-size:1rem; line-height:1.55; color:var(--body); max-width:70ch; }
     .cs-details-body { padding:.25rem 0 2rem; }
     .cs-details-body > .cs-visual:first-child { margin-top:.5rem; }
-    .cs-section > .cs-details { margin-top:1.6rem; }
+    .cs-section > .cs-details { margin-top:1.5rem; }
     @media (prefers-reduced-motion: reduce){ .cs-details > summary::after, .sum-title { transition:none; } }
   </style>
 </head>
@@ -181,8 +170,8 @@
   <nav class="wrap nav" aria-label="Main">
     <a class="wordmark" href="../index.html">Stephan<br>Albrecht</a>
     <ul>
-      <li><a href="../index.html#work" aria-current="page">Work</a></li>
       <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#work" aria-current="page">Work</a></li>
       <li><a href="../index.html#more">More work</a></li>
       <li><a href="../index.html#contact">Contact</a></li>
     </ul>
@@ -199,7 +188,7 @@
     <p class="cs-context">SAP · an adopted workflow engine · prototype and evaluation</p>
     <div class="cs-summary-grid">
       <div class="cs-summary-cell" data-beat="problem"><div class="cs-summary-label">What</div><div class="cs-summary-value">n8n is a workflow engine SAP is adopting, so its node canvas becomes part of SAP's product UX</div></div>
-      <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">Method</div><div class="cs-summary-value">Best-possible native prototype as a probe, evaluated read-only; fixes built in n8n's design system</div></div>
+      <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">Method</div><div class="cs-summary-value">The strongest native prototype I could build, as a probe, evaluated read-only; fixes built in n8n's design system</div></div>
       <div class="cs-summary-cell" data-beat="outcome"><div class="cs-summary-label">Result</div><div class="cs-summary-value">Three structural gaps, a proposed fix built for each; one expert read, no end users yet</div></div>
       <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">My role</div><div class="cs-summary-value">Built the native prototype, evaluated it, and built each proposed fix as a runnable prototype</div></div>
     </div>
@@ -209,42 +198,42 @@
         <div class="n8lm-row n8lm-row--sap">
           <div class="n8lm-glyph">
             <div class="n8lm-tag n8lm-tag--sap">The SAP layer · observe &amp; steer</div>
-            <svg viewBox="0 0 300 120" role="img" aria-label="The SAP layer: an observe-and-steer container grouping the steps into five named capabilities, Intake, Validate, Evaluate, Govern, Result, with the Evaluate step marked probabilistic by a dashed coral outline, and an outcome reading of 15 of 18 shown apart from a green run-succeeded dot.">
+            <svg viewBox="0 0 300 120" role="img" aria-label="The SAP layer: an observe-and-steer container grouping the 12 nodes into 5 named capabilities, Intake, Validate, Evaluate, Govern, Result, with the Evaluate step marked probabilistic by a dashed coral outline, and an outcome reading of 15 of 18 shown apart from a green run-succeeded dot.">
               <rect x="3" y="3" width="294" height="114" rx="12" fill="color-mix(in srgb, var(--coral) 7%, transparent)" stroke="color-mix(in srgb, var(--coral) 40%, var(--border))" stroke-width="1.2"/>
-              <text class="n8-sub" x="16" y="24" font-size="9">12 steps, grouped into 5 capabilities</text>
-              <g class="n8-pill" style="animation-delay:1.7s"><rect x="14" y="34" width="52" height="30" rx="6" fill="var(--bg-card)" stroke="var(--border)"/><text class="n8-sub" x="40" y="52" font-size="7" text-anchor="middle">Intake</text></g>
-              <g class="n8-pill" style="animation-delay:1.8s"><rect x="72" y="34" width="52" height="30" rx="6" fill="var(--bg-card)" stroke="var(--border)"/><text class="n8-sub" x="98" y="52" font-size="7" text-anchor="middle">Validate</text></g>
-              <g class="n8-pill" style="animation-delay:1.9s"><rect x="130" y="34" width="52" height="30" rx="6" fill="var(--bg-card)" stroke="color-mix(in srgb, var(--coral) 55%, var(--border))" stroke-dasharray="4 3"/><text class="n8-sub" x="156" y="52" font-size="7" text-anchor="middle">Evaluate</text></g>
-              <g class="n8-pill" style="animation-delay:2.0s"><rect x="188" y="34" width="52" height="30" rx="6" fill="var(--bg-card)" stroke="var(--border)"/><text class="n8-sub" x="214" y="52" font-size="7" text-anchor="middle">Govern</text></g>
-              <g class="n8-pill" style="animation-delay:2.1s"><rect x="246" y="34" width="50" height="30" rx="6" fill="var(--bg-card)" stroke="var(--border)"/><text class="n8-sub" x="271" y="52" font-size="7" text-anchor="middle">Result</text></g>
-              <g class="n8-badge"><circle cx="20" cy="92" r="4" fill="var(--green)"/><text class="n8-sub" x="30" y="95" font-size="8">ran</text></g>
-              <text class="n8-sub" x="54" y="95" font-size="8">but was it good?</text>
-              <g class="n8-qual"><rect x="156" y="84" width="40" height="17" rx="8.5" fill="color-mix(in srgb, var(--coral) 16%, transparent)" stroke="color-mix(in srgb, var(--coral) 45%, transparent)"/><text x="176" y="96" font-size="8" text-anchor="middle" fill="var(--coral)" font-family="72 Bold,sans-serif">15/18</text></g>
+              <text class="n8-sub" x="16" y="24" font-size="12">12 nodes, grouped into 5 capabilities</text>
+              <g class="n8-pill"><rect x="14" y="34" width="52" height="30" rx="6" fill="var(--bg-card)" stroke="var(--border)"/><text class="n8-sub" x="40" y="52" font-size="11" text-anchor="middle">Intake</text></g>
+              <g class="n8-pill"><rect x="72" y="34" width="52" height="30" rx="6" fill="var(--bg-card)" stroke="var(--border)"/><text class="n8-sub" x="98" y="52" font-size="11" text-anchor="middle">Validate</text></g>
+              <g class="n8-pill"><rect x="130" y="34" width="52" height="30" rx="6" fill="var(--bg-card)" stroke="color-mix(in srgb, var(--coral) 55%, var(--border))" stroke-dasharray="4 3"/><text class="n8-sub" x="156" y="52" font-size="11" text-anchor="middle">Evaluate</text></g>
+              <g class="n8-pill"><rect x="188" y="34" width="52" height="30" rx="6" fill="var(--bg-card)" stroke="var(--border)"/><text class="n8-sub" x="214" y="52" font-size="11" text-anchor="middle">Govern</text></g>
+              <g class="n8-pill"><rect x="246" y="34" width="50" height="30" rx="6" fill="var(--bg-card)" stroke="var(--border)"/><text class="n8-sub" x="271" y="52" font-size="11" text-anchor="middle">Result</text></g>
+              <g class="n8-badge"><circle cx="20" cy="92" r="4" fill="var(--green)"/><text class="n8-sub" x="30" y="95" font-size="11">ran</text></g>
+              <text class="n8-sub" x="54" y="95" font-size="11">but was it good?</text>
+              <g class="n8-qual"><rect x="160" y="82" width="48" height="20" rx="10" fill="color-mix(in srgb, var(--coral) 16%, transparent)" stroke="color-mix(in srgb, var(--coral) 45%, transparent)"/><text x="184" y="96" font-size="11" text-anchor="middle" fill="var(--coral)" font-family="72 Bold,sans-serif">15/18</text></g>
             </svg>
           </div>
           <div class="n8lm-shot">
-            <img src="../img/proto/n8n-proto-altitude.png" alt="The SAP layer in the real prototype: a Capability Map above the canvas grouping the twelve nodes into five named capabilities, each showing its node count and whether it is deterministic or probabilistic.">
+            <img width="1440" height="900" src="../img/proto/n8n-proto-altitude.png" alt="The SAP layer in the real prototype: a Capability Map above the canvas grouping the 12 nodes into 5 named capabilities, each showing its node count and whether it is deterministic or probabilistic.">
           </div>
         </div>
         <div class="n8lm-row n8lm-row--engine">
           <div class="n8lm-glyph">
             <div class="n8lm-tag">The engine · n8n's flat canvas</div>
-            <svg viewBox="0 0 300 70" role="img" aria-label="The engine layer: five steps wired left to right as plain, undifferentiated nodes, with one marked probabilistic by a dashed coral outline.">
+            <svg viewBox="0 0 300 74" role="img" aria-label="The engine layer: five steps wired left to right as plain, undifferentiated nodes, with one marked probabilistic by a dashed coral outline.">
               <path class="n8-wire" d="M14 38 H286"/>
               <rect class="n8-node" x="14" y="24" width="44" height="28" rx="5"/>
               <rect class="n8-node" x="74" y="24" width="44" height="28" rx="5"/>
               <rect class="n8-node" x="134" y="24" width="44" height="28" rx="5"/>
               <rect class="n8-node n8-prob n8-probfill n8-probnode" x="194" y="24" width="44" height="28" rx="5"/>
               <rect class="n8-node" x="254" y="24" width="44" height="28" rx="5"/>
-              <text class="n8-sub" x="216" y="66" font-size="7" text-anchor="middle">probabilistic</text>
+              <text class="n8-sub" x="216" y="69" font-size="11" text-anchor="middle">probabilistic</text>
             </svg>
           </div>
           <div class="n8lm-shot">
-            <img src="../img/proto/n8n-proto-canvas.png" alt="The engine layer in the real prototype: n8n's flat node canvas with the skill-lifecycle orchestrator wired left to right as undifferentiated nodes.">
+            <img width="1440" height="900" src="../img/proto/n8n-proto-canvas.png" alt="The engine layer in the real prototype: n8n's flat node canvas with the skill-lifecycle orchestrator wired left to right as undifferentiated nodes.">
           </div>
         </div>
       </div>
-      <figcaption class="n8cap">Read it as a stack, not a sequence. The engine canvas is the base: the steps, wired. The SAP layer sits on top, grouping the twelve steps into five capabilities, marking the one probabilistic step, and reading outcome quality as a score rather than a green "it ran".</figcaption>
+      <figcaption class="n8cap">Read it as a stack, not a sequence. The engine canvas is the base: the steps, wired. The SAP layer sits on top, grouping the 12 nodes into 5 capabilities, marking the one probabilistic step, and reading outcome quality as a score rather than a green "it ran".</figcaption>
     </figure>
   </div>
 </section>
@@ -262,15 +251,15 @@
     <div class="cs-section" data-beat="approach" id="probe">
       <div class="cs-section-label">The probe</div>
       <h2>Building the best native version is how the seams show</h2>
-      <p>Rather than critique the engine from the outside, I built the best-possible native version of a real workflow on it. The prototype is a diagnostic instrument, not a feature proposal: building it well shows exactly where the paradigm carries the work and where it quietly breaks.</p>
+      <p>Rather than critique the engine from the outside, I built the strongest native version of a real workflow I could on it. The prototype is a diagnostic instrument, not a feature proposal: building it well shows exactly where the paradigm carries the work and where it quietly breaks.</p>
       <p class="status-note"><b>Honest scope:</b> this is an expert heuristic evaluation, one evaluator, no end users yet. The sandbox build was inspected read-only, so runtime behaviour is assessed at the structural level; the artifact that actually runs is the local prototype. The fixes below are proposed designs, not features n8n or SAP has shipped.</p>
       <details class="cs-details" id="workflow">
-        <summary><span class="sum-label">The workflow</span><span class="sum-title">A skill-lifecycle orchestrator on n8n's own canvas</span><span class="sum-teaser">The real workflow the probe was built on, shown on the engine's published design system.</span></summary>
+        <summary><span class="sum-label">The workflow</span><span class="sum-title">A skill-lifecycle orchestrator on n8n's own canvas</span><span class="sum-teaser">The real workflow the probe was built on.</span></summary>
         <div class="cs-details-body">
       <p>The orchestrator takes a submitted skill, normalises it, validates its frontmatter, evaluates it, routes it through a human approval gate, and promotes or quarantines it. It is the promotion lifecycle of my <a href="scaling-design-practice.html">UX Skills Registry</a>, with scores out of 18 from the six-dimension <a href="agentic-ux-practice.html#rubric">agent-output rubric</a>. The registry gates in CI; here a person decides, because the question is governance on the canvas.</p>
       <figure class="cs-visual">
-        <img src="../img/proto/n8n-proto-canvas.png" alt="The skill-lifecycle orchestrator as a flat node canvas on n8n's design system: Submit Skill, Normalize Skill, Validate Frontmatter, a Frontmatter OK gate, and Evaluate Skill wired left to right, with a side panel grouping the twelve nodes into five named capabilities." loading="lazy">
-        <figcaption class="cs-caption">The native prototype: the skill-lifecycle orchestrator on n8n's own canvas, built on the engine's published design system. Illustrative data; built as a diagnostic, not a shipped feature.</figcaption>
+        <img width="1440" height="900" src="../img/proto/n8n-proto-canvas.png" alt="The skill-lifecycle orchestrator as a flat node canvas on n8n's design system: Submit Skill, Normalize Skill, Validate Frontmatter, a Frontmatter OK gate, and Evaluate Skill wired left to right, with a side panel grouping the 12 nodes into 5 named capabilities." loading="lazy">
+        <figcaption class="cs-caption">The native prototype: the skill-lifecycle orchestrator on n8n's own canvas. Illustrative data; built as a diagnostic, not a shipped feature.</figcaption>
       </figure>
         </div>
       </details>
@@ -319,18 +308,18 @@
       <h2>Each gap has a runnable fix in the engine's own components</h2>
       <p>I built each proposed fix as a runnable prototype on n8n's own published design system, so the designs speak the engine's component language rather than mocking a look.</p>
       <details class="cs-details" id="fixes">
-        <summary><span class="sum-label">The three fixes</span><span class="sum-title">Altitude, a determinism lens, an outcome view</span><span class="sum-teaser">A fix for each of the three gaps above.</span></summary>
+        <summary><span class="sum-label">The three fixes</span><span class="sum-title">Altitude, a determinism lens, an outcome view</span></summary>
         <div class="cs-details-body">
       <figure class="cs-visual">
-        <img src="../img/proto/n8n-proto-altitude.png" alt="A Capability Map above the canvas: twelve nodes grouped into five capability cards, Intake, Frontmatter Validation, AI Evaluation, Governance, Result, each showing its node count and whether it is deterministic or probabilistic." loading="lazy">
-        <figcaption class="cs-caption">Fix 1, altitude: a capability map above the flat canvas, so the system reads as five things, not twelve nodes.</figcaption>
+        <img width="1440" height="900" src="../img/proto/n8n-proto-altitude.png" alt="A Capability Map above the canvas: 12 nodes grouped into 5 capability cards, Intake, Frontmatter Validation, AI Evaluation, Governance, Result, each showing its node count and whether it is deterministic or probabilistic." loading="lazy">
+        <figcaption class="cs-caption">Fix 1, altitude: a capability map above the flat canvas, so the system reads as 5 capabilities, not 12 nodes.</figcaption>
       </figure>
       <figure class="cs-visual">
-        <img src="../img/proto/n8n-proto-determinism.png" alt="A determinism lens: deterministic steps get a neutral, solid, square treatment while the probabilistic AI step carries a warning accent, a round shape, and an AI badge, legible even without colour." loading="lazy">
+        <img width="1440" height="900" src="../img/proto/n8n-proto-determinism.png" alt="A determinism lens: deterministic steps get a neutral, solid, square treatment while the probabilistic AI step carries a warning accent, a round shape, and an AI badge, legible even without colour." loading="lazy">
         <figcaption class="cs-caption">Fix 2, a determinism lens: a visual language that separates reliable deterministic steps from the one probabilistic AI step, redundantly coded so it holds without colour.</figcaption>
       </figure>
       <figure class="cs-visual">
-        <img src="../img/proto/n8n-proto-observability.png" alt="A run-results view that separates 'technically ran through' from 'was the outcome good', listing runs with a technical status, an outcome verdict, and a ux_score, plus a human approval gate showing the score, hard-fails, and rationale." loading="lazy">
+        <img width="1440" height="900" src="../img/proto/n8n-proto-observability.png" alt="A run-results view that separates 'technically ran through' from 'was the outcome good', listing runs with a technical status, an outcome verdict, and a ux_score, plus a human approval gate showing the score, hard-fails, and rationale." loading="lazy">
         <figcaption class="cs-caption">Fix 3, an outcome view: run results split "ran through" from "was it good", so a green run with a worthless score is visible, not hidden. The approval gate shows the score and rationale at the decision.</figcaption>
       </figure>
         </div>
@@ -339,7 +328,7 @@
 
     <div class="cs-section" data-beat="approach" id="differentiates">
       <div class="cs-section-label">Where SAP differentiates</div>
-      <h2>SAP owns the layer the engine doesn't: legibility and governance at scale</h2>
+      <h2>SAP owns the layer the engine doesn't: legibility and governance across many workflows</h2>
       <p>These gaps are not the engine's problem to wait on; they are the opportunity for the suite adopting it. An adopted engine owns the canvas and the runtime. SAP would wrap the rest around it.</p>
       <div class="diff">
         <div class="diff-row wrap-row">
@@ -360,8 +349,8 @@
       <div class="learning-box">
         <div class="learning-box-label">A prototype is strongest as a diagnostic</div>
         <ul>
-          <li>Building the best-possible native version was worth more than any critique deck: the seams only show when you try to make the paradigm work, not when you argue about it.</li>
-          <li>Honesty about method is part of the craft. This is one evaluator's expert read with no end users yet, and the page says so; that keeps the strategic claim credible.</li>
+          <li>Building the native version as well as I could taught me more than a critique deck would: the seams only show when you try to make the paradigm work, not when you argue about it.</li>
+          <li>Stating the method plainly is part of the work. This is one evaluator's expert read with no end users yet, and the page says so, which keeps the strategic claim credible.</li>
           <li>The job is no longer the nodes, but the altitude, the uncertainty language, and the outcome view the engine was never going to own.</li>
         </ul>
       </div>
@@ -372,7 +361,7 @@
       <details class="cs-details" id="keep">
         <summary><span class="sum-label">What the paradigm does well</span><span class="sum-title">Encapsulation, and governance at the point of action</span><span class="sum-teaser">Two strengths any SAP wrapper should build on, not around.</span></summary>
         <div class="cs-details-body">
-      <p>First, encapsulation: behaviour collapses into named sub-workflow capabilities, so twelve raw nodes read as five things a person can reason about. Second, governance at the point of action: a human approval step can sit right in the flow and show the score, the hard-fails, and the rationale at the moment the decision is made, rather than in a separate console after the fact.</p>
+      <p>First, encapsulation: behaviour collapses into named sub-workflow capabilities, so 12 raw nodes read as 5 capabilities a person can reason about. Second, governance at the point of action: a human approval step can sit right in the flow and show the score, the hard-fails, and the rationale at the moment the decision is made, rather than in a separate console after the fact.</p>
       <p>That second property is exactly the discipline my <a href="agentic-ux-practice.html">agent design</a> and <a href="harness-manager.html">Harness Manager</a> work argues for: the human stays in the loop, at the point of consequence. The engine supports it natively.</p>
         </div>
       </details>

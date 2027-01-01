@@ -80,15 +80,10 @@
     @media (max-width:760px){ .cs-montage { max-width:460px; } .cs-montage-cell, .cs-montage-cell:nth-child(1), .cs-montage-cell:nth-child(2), .cs-montage-cell:nth-child(3) { width:100%; margin:0 0 1.1rem 0; } }
     /* montage figure floats free: no outer frame (override detail.css hero-visual frame) */
     .cs-visual.montage { border:none !important; background:none !important; border-radius:0 !important; box-shadow:none !important; overflow:visible; }
-    .cs-visual.montage .cs-caption { border-top:none; padding:1.5rem .25rem 0; }
+    .cs-visual.montage .cs-caption { border-top:none; padding:1.5rem 0 0; }
 
     /* ── Prototype-skill story: capture → generate → validate flow ── */
     .skill-flow { position:relative; display:flex; flex-direction:column; align-items:stretch; gap:1.1rem; margin:2.25rem 0 .9rem; padding-left:40px; }
-    /* flowing pulse travelling down the rail */
-    .skill-flow::before { content:""; position:absolute; left:7px; top:var(--dot-y,28px); width:10px; height:10px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 4px color-mix(in srgb, var(--blue) 18%, transparent); opacity:0; z-index:2; transition:top .55s cubic-bezier(.65,0,.35,1), opacity .3s ease; }
-    .skill-flow.rail-on::before { opacity:1; }
-    .skill-flow.rail-reset::before { transition-property:opacity; }
-    @media (prefers-reduced-motion: reduce){ .skill-flow::before { display:none; } }
     .sf-stage { position:relative; background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:1.3rem 1.4rem; display:flex; align-items:center; gap:1.5rem; }
     /* rail node on each card */
     .sf-stage::before { content:""; position:absolute; left:-36px; top:20px; width:16px; height:16px; border-radius:50%; background:var(--bg-card); border:2px solid var(--border); box-sizing:border-box; z-index:1; }
@@ -97,20 +92,13 @@
     @media (max-width:640px){ .sf-stage { flex-direction:column; align-items:stretch; gap:1rem; } }
     .sf-stage.mid { flex-direction:column; align-items:stretch; }
     .sf-stage.mid .sf-visual { flex-basis:auto; width:100%; }
-    .sf-stage { transition:border-color .35s ease, box-shadow .35s ease; }
-    .sf-stage.active { border-color:color-mix(in srgb, var(--blue) 50%, var(--border)); box-shadow:0 0 0 1px color-mix(in srgb, var(--blue) 24%, transparent); }
-    .sf-stage::before { transition:border-color .35s ease, background .35s ease, box-shadow .35s ease; }
-    .sf-stage.active::before { border-color:var(--blue); background:var(--blue); box-shadow:0 0 0 4px color-mix(in srgb, var(--blue) 16%, transparent); }
     .sf-stage.mid .sf-stage-text { padding-top:.15rem; }
     .sf-stage-text { flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:.5rem; }
     .sf-visual { flex:0 0 clamp(190px, 34%, 300px); min-width:0; }
     @media (max-width:640px){ .sf-visual { flex-basis:auto; width:100%; } }
     .sf-step { font-family:"72 Black",sans-serif; font-size:.72rem; font-weight:900; letter-spacing:.06em; color:var(--muted); }
-    .sf-stage.active .sf-step { color:var(--blue); }
     .sf-title { font-family:"72 Black",sans-serif; font-size:1.2rem; color:var(--text); letter-spacing:-.015em; line-height:1.2; }
     .sf-body { font-family:"72 Regular",sans-serif; font-size:1rem; color:var(--muted); line-height:1.55; margin:0; max-width:unset; }
-    .sf-tags { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.15rem; }
-    .sf-tag { font-family:"72 Regular",sans-serif; font-size:.72rem; color:var(--text); background:var(--bg-subtle); border:1px solid var(--border); border-radius:20px; padding:.2rem .55rem; white-space:nowrap; }
     /* illustrations in the capture / validate stages */
     .sf-ill { width:100%; height:auto; display:block; }
     .sf-ill .s   { stroke:var(--border); stroke-width:2; fill:none; }
@@ -388,7 +376,7 @@
   <link rel="stylesheet" href="../case.css">
   <style>/* drop the colored glow behind the "A few of the things I've built" image stacks */
     .proto-stack::before { background: none; }
-    .proto-stack img.s3 { width: 54%; margin: -16% auto 0px -27px; z-index: 3; }
+    .proto-stack img.s3 { width: 54%; margin: -16% auto 0 0; z-index: 3; }
 
     /* ---- Light editorial pass: hairlines instead of shadows, one blue accent, mono labels ---- */
     html[data-theme="light"] { --pane-r: 6px; --ok: #2b6e3f; --warn: #8a6100; --bad: #a3342b; }
@@ -428,7 +416,7 @@
     html[data-theme="light"] .pd-r { border-radius: 4px; }
     html[data-theme="light"] .pd-app-title { font-family: "72", system-ui, sans-serif; font-weight: 600; color: var(--ink); }
     /* status chips: text plus hairline, no tinted pills; colour only for meaning */
-    html[data-theme="light"] .pd-chip, html[data-theme="light"] .chn-chip { font-family: "72", system-ui, sans-serif; font-weight: 600; letter-spacing: 0; background: transparent; border: 1px solid var(--line); border-radius: 3px; }
+    html[data-theme="light"] .pd-chip, html[data-theme="light"] .chn-chip { font-family: "72", system-ui, sans-serif; font-weight: 600; letter-spacing: 0; background: transparent; border: 1px solid var(--line); border-radius: 4px; }
     html[data-theme="light"] .pd-chip.ready, html[data-theme="light"] .chn-chip.ready { background: transparent; color: var(--ok); }
     html[data-theme="light"] .pd-chip.obj, html[data-theme="light"] .chn-chip.obj { background: transparent; color: var(--warn); }
     html[data-theme="light"] .pd-chip.rej, html[data-theme="light"] .chn-chip.rej { background: transparent; color: var(--bad); }
@@ -468,18 +456,13 @@
     html[data-theme="light"] .rl-item b { font-family: "72", system-ui, sans-serif; font-weight: 600; color: var(--ink); }
     /* inline link inside the paragraph: inherit the paragraph type */
     html[data-theme="light"] .cs-section p a.xlink { font: inherit; color: var(--accent); }
-    /* skill flow: flat cards, no glow; the active step gets the one blue accent */
-    html[data-theme="light"] .skill-flow::before { box-shadow: none; background: var(--accent); }
-    html[data-theme="light"] .sf-stage { border-radius: var(--pane-r); border-color: var(--line); }
-    html[data-theme="light"] .sf-stage.active { border-color: var(--ink); box-shadow: none; }
-    html[data-theme="light"] .sf-stage::before { border-color: var(--line); }
-    html[data-theme="light"] .sf-stage.active::before { border-color: var(--accent); background: var(--accent); box-shadow: none; }
+    /* skill flow: no card frame, a static rail of nodes on the left */
+    html[data-theme="light"] .sf-stage { border: 0; border-radius: 0; background: transparent; padding: .25rem 0; align-items: flex-start; }
+    html[data-theme="light"] .sf-stage::before { border-color: var(--line); top: .35rem; }
+    html[data-theme="light"] .sf-stage:not(:last-child)::after { top: calc(.35rem + 8px); }
     html[data-theme="light"] .sf-step { font-family: var(--mono); font-weight: 400; font-size: .8125rem; letter-spacing: .01em; color: var(--muted); }
-    html[data-theme="light"] .sf-stage.active .sf-step { color: var(--accent); }
     html[data-theme="light"] .sf-title { font-family: "72", system-ui, sans-serif; font-weight: 600; color: var(--ink); }
     html[data-theme="light"] .cs-section p.sf-body { color: var(--body); }
-    html[data-theme="light"] .sf-tags { gap: 0 1rem; }
-    html[data-theme="light"] .sf-tag { font-family: var(--mono); font-size: .75rem; color: var(--muted); background: transparent; border: 0; border-radius: 0; padding: 0; }
     html[data-theme="light"] .sf-file { border-radius: 4px; border-color: var(--line); }
     /* reflections box: only the ink left rule from case.css, drop the green outline */
     @media (max-width:760px){ .proto-stack img.s3 { margin: -20% auto 0 0; } }
@@ -498,12 +481,53 @@
     .cs-details > summary::after { content:""; position:absolute; right:.35rem; top:1.6rem; width:.6rem; height:.6rem; border-right:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(45deg); transition:transform .2s ease; }
     .cs-details[open] > summary::after { transform:rotate(-135deg); top:1.9rem; }
     .cs-details > summary:hover .sum-title { color:var(--accent); }
-    .sum-label { display:block; font-family:var(--mono); font-size:.8125rem; letter-spacing:.02em; color:var(--muted); margin-bottom:.3rem; }
-    .cs-section .cs-details > summary .sum-title { display:block; font-family:"72",system-ui,sans-serif; font-weight:600; font-size:clamp(1.25rem,2vw,1.5rem); line-height:1.25; letter-spacing:-.015em; color:var(--ink); margin:0 0 .3rem; transition:color .15s ease; }
+    .sum-label { display:block; font-family:var(--mono); font-size:.8125rem; letter-spacing:.02em; color:var(--muted); margin-bottom:.25rem; }
+    .cs-section .cs-details > summary .sum-title { display:block; font-family:"72",system-ui,sans-serif; font-weight:600; font-size:clamp(1.25rem,2vw,1.5rem); line-height:1.25; letter-spacing:-.015em; color:var(--ink); margin:0 0 .5rem; transition:color .15s ease; }
     .sum-teaser { display:block; font-size:1rem; line-height:1.55; color:var(--body); max-width:70ch; }
     .cs-details-body { padding:.25rem 0 2rem; }
     .cs-details-body > .cs-visual:first-child { margin-top:.5rem; }
     @media (prefers-reduced-motion: reduce){ .cs-details > summary::after, .sum-title { transition:none; } }
+  </style>
+  <style>
+    /* ---- Unslop pass 2 (this page only) ---- */
+    /* Diagrams: one rhythm above and below */
+    .skill-flow, .proto-demo, .term-demo, .mc, .chain, .repo-lanes { margin: 1.5rem 0 1rem; }
+    /* Demos inside a disclosure: no second rail, label above the panes, never wider than the column */
+    .cs-section > .cs-details, .cs-details-body { min-width: 0; }
+    .cs-details-body .proto-demo, .cs-details-body .term-demo { display: block; }
+    .cs-details-body .demo-rail { margin-bottom: .9rem; }
+    .demo-replay { display: inline-flex; margin-top: .75rem; font: inherit; font-size: .9375rem; color: var(--accent, var(--blue)); background: transparent; border: 1px solid var(--line, var(--border)); border-radius: 4px; padding: .35rem .8rem; cursor: pointer; }
+    .demo-replay[hidden] { display: none; }
+    @media (hover: hover) { .demo-replay:hover { border-color: currentColor; } }
+    /* Mock app button keeps one width while its label changes */
+    .pd-run { min-width: 9.5em; justify-content: center; }
+    /* Skill flow: label, then title, then body */
+    .sf-stage-text { gap: 0; }
+    .sf-title { margin-top: .25rem; }
+    .cs-section p.sf-body { margin-top: .5rem; }
+    /* Requirement chain: stacked at every width, step and title left, detail and path right */
+    .chain-track { flex-direction: column; }
+    .chain-arrow { transform: rotate(90deg); align-self: flex-start; margin-left: 1.5rem; }
+    html[data-theme="light"] .chain-node { display: grid; grid-template-columns: minmax(9rem, 14rem) 1fr; grid-auto-flow: row dense; column-gap: 1.5rem; row-gap: .35rem; align-items: start; padding: 1rem 1.25rem; }
+    .chain-node > .chn-eyebrow, .chain-node > .chn-title, .chain-node > .chn-dots { grid-column: 1; }
+    .chain-node > .chn-sub, .chain-node > .chn-rows, .chain-node > .chn-path { grid-column: 2; }
+    .chain-node > .chn-eyebrow { grid-row: 1; }
+    .chain-node > .chn-title { grid-row: 2; }
+    .chain-node > .chn-dots { grid-row: 1; justify-self: end; align-self: center; margin: 0; }
+    html[data-theme="light"] .chn-eyebrow { font-size: .8125rem; }
+    html[data-theme="light"] .chn-title { font-size: 1rem; line-height: 1.3; }
+    html[data-theme="light"] .chn-sub, html[data-theme="light"] .chn-row { font-size: .9375rem; line-height: 1.5; }
+    html[data-theme="light"] .chn-chip { font-size: .8125rem; }
+    html[data-theme="light"] .chn-path, html[data-theme="light"] .chain-node.app .chn-path { font-size: .8125rem; margin-top: 0; padding-top: 0; border-top: 0; }
+    @media (max-width: 640px) {
+      html[data-theme="light"] .chain-node { grid-template-columns: 1fr; }
+      .chain-node > * { grid-column: 1 !important; }
+      .chain-node > * { grid-row: auto !important; }
+      .chain-node > .chn-dots { justify-self: start; }
+    }
+    /* Repo lanes: no column frames, the rows carry the structure */
+    html[data-theme="light"] .repo-lanes { gap: 2rem; }
+    html[data-theme="light"] .rl-col, html[data-theme="light"] .rl-col.pm, html[data-theme="light"] .rl-col.dev { border: 0; border-radius: 0; background: transparent; padding: 0; }
   </style>
 </head>
 <body>
@@ -512,8 +536,8 @@
   <nav class="wrap nav" aria-label="Main">
     <a class="wordmark" href="../index.html">Stephan<br>Albrecht</a>
     <ul>
-      <li><a href="../index.html#work" aria-current="page">Work</a></li>
       <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#work" aria-current="page">Work</a></li>
       <li><a href="../index.html#more">More work</a></li>
       <li><a href="../index.html#contact">Contact</a></li>
     </ul>
@@ -527,11 +551,11 @@
   <div class="wrap">
     <div class="cs-tag"><span class="cs-tag-dot"></span>Prototyping in code · SAPUI5 · lo-fi Fiori</div>
     <h1 class="cs-title">Working prototypes, not mockups</h1>
-    <p class="cs-context">SAP Cloud ALM · multiple runnable prototypes · 2023–present</p>
+    <p class="cs-context">SAP Cloud ALM · 2023–present</p>
     <div class="cs-summary-grid">
       <div class="cs-summary-cell" data-beat="problem"><div class="cs-summary-label">What</div><div class="cs-summary-value">Clickable prototypes built in the product's real stack, not static screens</div></div>
       <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">Method</div><div class="cs-summary-value">SAPUI5 and lo-fi Fiori, runnable in the browser on mock data, each traced to a requirement</div></div>
-      <div class="cs-summary-cell" data-beat="outcome"><div class="cs-summary-label">Result</div><div class="cs-summary-value">Building in the real framework repeatedly changed the design; a mock-data prototype proves the interaction, not backend feasibility</div></div>
+      <div class="cs-summary-cell" data-beat="outcome"><div class="cs-summary-label">Result</div><div class="cs-summary-value">Building in the real framework repeatedly changed the design</div></div>
       <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">My role</div><div class="cs-summary-value">Built the prototypes, the requirements repo they trace to, and the skill that generates them</div></div>
     </div>
     <figure class="cs-visual montage">
@@ -549,7 +573,7 @@
           <div class="cs-montage-shot"><img src="../img/proto/iampub-02-qualitycheck.png" alt="Two-tier publish gate prototype in lo-fi Fiori"></div>
         </div>
       </div>
-      <figcaption class="cs-caption">Three of the prototypes, each clickable end to end on mock data.</figcaption>
+      <figcaption class="cs-caption">Three of the prototypes.</figcaption>
     </figure>
   </div>
 </section>
@@ -580,7 +604,7 @@
             <span class="pd-dot r"></span><span class="pd-dot y"></span><span class="pd-dot g"></span>
             <span class="pd-label">localhost:8080 · Issues and Actions</span>
           </div>
-          <div class="pd-screen">
+          <div class="pd-screen" aria-hidden="true">
             <div class="pd-app-title">Issues and Actions</div>
             <div class="pd-r"><span class="pd-r-title">Batch job fails during month-end close</span><span class="pd-chip" data-final="rej">Pending</span></div>
             <div class="pd-r"><span class="pd-r-title">Increase memory quota on app server</span><span class="pd-chip" data-final="ready">Pending</span></div>
@@ -590,8 +614,9 @@
           </div>
         </div>
         </div>
+        <button class="demo-replay" type="button" hidden aria-label="Replay the animation: view definition to running app">Replay</button>
       </figure>
-      <p class="pd-demo-caption">The same view definition, running. The chips resolve to Rejected, Objection, and Ready to publish once the AI check runs.</p>
+      <p class="pd-demo-caption">The same view definition, running. The chips resolve to Rejected, Objection, and Ready for publishing once the AI check runs.</p>
 
       <figure class="term-demo" id="termDemo" aria-label="Animation: npm start in a terminal, and the running prototype appears beside it">
         <div class="demo-rail">Local run &rarr; prototype</div>
@@ -604,15 +629,16 @@
           <div class="td-bar"><span class="td-dot r"></span><span class="td-dot y"></span><span class="td-dot g"></span><span class="td-label">localhost:8080 · Issues and Actions</span></div>
           <div class="td-shot">
             <img class="td-frame" src="../img/proto/iam-qc-01-worklist.png" alt="The running SAPUI5 quality-check worklist prototype">
-            <img class="td-frame" src="../img/proto/iam-qc-02-protocol.png" alt="The grouped result protocol: Rejected, Objections, Ready to publish">
+            <img class="td-frame" src="../img/proto/iam-qc-02-protocol.png" alt="The grouped result protocol: Rejected, Objection, Ready for publishing">
             <img class="td-frame" src="../img/proto/iam-qc-03-detail.png" alt="A single item's detail view with its per-topic reasons">
             <span class="td-cursor" aria-hidden="true"></span>
             <div class="td-wait">booting…</div>
           </div>
         </div>
         </div>
+        <button class="demo-replay" type="button" hidden aria-label="Replay the animation: local run to prototype">Replay</button>
       </figure>
-      <p class="td-cap">The real prototype: run npm start and the SAPUI5 app is live on mock data, clickable end to end, no backend needed.</p>
+      <p class="td-cap">The real prototype: run npm start and the SAPUI5 app is live on mock data, no backend needed.</p>
         </div>
       </details>
     </div>
@@ -625,11 +651,11 @@
         <div class="proto-text">
           <div class="proto-eyebrow">SAPUI5 · human-in-the-loop</div>
           <h3>An AI quality check people can trust</h3>
-          <p>A batch is AI-checked before publishing and returned as a grouped protocol of Rejected, Objections, and Ready to publish. The consultant reviews every call before anything publishes.</p>
+          <p>A batch is AI-checked before publishing and returned as a grouped protocol of Rejected, Objection, and Ready for publishing. The consultant reviews every call before anything publishes.</p>
         </div>
         <div class="proto-stack">
           <img class="s1" src="../img/proto/iam-qc-01-worklist.png" alt="SAPUI5 quality-check worklist: a batch of items queued for the AI check">
-          <img class="s2" src="../img/proto/iam-qc-02-protocol.png" alt="The grouped result protocol: Rejected, Objections, and Ready to publish">
+          <img class="s2" src="../img/proto/iam-qc-02-protocol.png" alt="The grouped result protocol: Rejected, Objection, and Ready for publishing">
           <img class="s3" src="../img/proto/iam-qc-03-detail.png" alt="A single item's detail view with its per-topic reasons">
         </div>
       </div>
@@ -660,7 +686,6 @@
             <span class="chn-title">The requirement</span>
             <span class="chn-sub">The business request, frozen verbatim, split into stable obligations.</span>
             <div class="chn-rows">
-              <div class="chn-row">Frozen user story</div>
               <div class="chn-row">Needs an action; title required</div>
             </div>
             <span class="chn-path">intake/</span>
@@ -671,10 +696,6 @@
             <span class="chn-eyebrow">02 · Synthesis</span>
             <span class="chn-title">Open questions</span>
             <span class="chn-sub">Every ambiguity logged before it is answered, and traced to coverage.</span>
-            <div class="chn-rows">
-              <div class="chn-row">Design questions tracked</div>
-              <div class="chn-row">Requirement coverage traced</div>
-            </div>
             <span class="chn-path">synthesis/</span>
           </div>
           <div class="chain-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9m0 0-3.2-3.2M12 8l-3.2 3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -684,8 +705,6 @@
             <span class="chn-title">Decisions and design</span>
             <span class="chn-sub">Questions resolved into decisions, expressed as flows and states.</span>
             <div class="chn-rows">
-              <div class="chn-row">Approved decisions</div>
-              <div class="chn-row">Flows and states</div>
               <div class="chn-row">Blocker is not objection</div>
             </div>
             <span class="chn-path">decisions/ · design/</span>
@@ -698,7 +717,6 @@
             <span class="chn-sub">Behaviour and interfaces, not architecture.</span>
             <div class="chn-rows">
               <div class="chn-row">Given / When / Then</div>
-              <div class="chn-row">Implementation boundaries</div>
             </div>
             <span class="chn-path">handoff/</span>
           </div>
@@ -710,7 +728,7 @@
             <span class="chn-title">The prototype</span>
             <span class="chn-sub">Worklist and grouped protocol, running on mock data.</span>
             <div class="chn-rows">
-              <div class="chn-row"><span class="chn-chip ready">Ready</span> <span class="chn-chip obj">Objection</span></div>
+              <div class="chn-row"><span class="chn-chip ready">Ready for publishing</span> <span class="chn-chip obj">Objection</span></div>
               <div class="chn-row"><span class="chn-chip rej">Rejected</span></div>
             </div>
             <span class="chn-path">artifacts/</span>
@@ -725,7 +743,7 @@
     <div class="cs-section" data-beat="build" id="skill">
       <div class="cs-section-label">The multiplier</div>
       <h2>A skill I built turns a Jira story into a running prototype</h2>
-      <p>It reads a requirement already captured in a Jira story or a product repo, pulls out the entity, the primary action, the key fields and the user role, maps them to the right Fiori floor plan, and wires in realistic mock data. It can pause first for a short UX-readiness check, so the effort goes into the right thing before a line of code is written. The skill is one of a shared <a class="xlink" href="scaling-design-practice.html">UX Skills Registry <span aria-hidden="true">&rarr;</span></a>.</p>
+      <p>It reads a requirement already captured in a Jira story or a product repo, pulls out the entity, the primary action, the key fields and the user role, maps them to the right Fiori floor plan, and wires in realistic mock data. It can pause first for a short UX-readiness check, so the effort goes into the right thing before a line of code is written. The skill is one of a shared <a class="xlink" href="scaling-design-practice.html">UX Skills Registry</a>.</p>
       <details class="cs-details" id="flow">
         <summary><span class="sum-label">How it works</span><span class="sum-title">Capture, generate, validate</span><span class="sum-teaser">Three stages, from a captured requirement to a clickable app on realistic mock data.</span></summary>
         <div class="cs-details-body">
@@ -735,11 +753,10 @@
             <span class="sf-step">01 · Capture</span>
             <span class="sf-title">The requirement</span>
             <p class="sf-body">Whatever is already written down: a Jira story, a product repo on GitHub, or a Figma frame.</p>
-            <div class="sf-tags"><span class="sf-tag">Jira</span><span class="sf-tag">GitHub</span><span class="sf-tag">Figma</span></div>
           </div>
           <div class="sf-visual">
             <svg class="sf-ill" viewBox="0 0 280 170" fill="none" aria-hidden="true">
-              <rect class="surf s" x="40" y="16" width="200" height="138" rx="12"/>
+              <rect class="surf s" x="40" y="16" width="200" height="138" rx="6"/>
               <rect class="acc" x="58" y="34" width="46" height="14" rx="7"/>
               <rect class="ln" x="116" y="38" width="44" height="7" rx="3.5"/>
               <rect class="ln2" x="58" y="62" width="150" height="9" rx="4.5"/>
@@ -758,8 +775,7 @@
           <div class="sf-stage-text">
             <span class="sf-step">02 · Generate</span>
             <span class="sf-title">The prototype skill</span>
-            <p class="sf-body">Extracts the inputs, maps them to a Fiori floor plan, and wires in realistic mock data.</p>
-            <div class="sf-tags"><span class="sf-tag">Floor-plan match</span><span class="sf-tag">Mock data</span><span class="sf-tag">UI5 or lo-fi</span></div>
+            <p class="sf-body">Extracts the inputs, maps them to a Fiori floor plan, and wires in realistic mock data, as a UI5 or a lo-fi app.</p>
           </div>
           <div class="sf-visual">
             <div class="sf-file">
@@ -784,12 +800,11 @@
           <div class="sf-stage-text">
             <span class="sf-step">03 · Validate</span>
             <span class="sf-title">A running prototype</span>
-            <p class="sf-body">A clickable app in the browser, the real interaction on real mock data, ready to test the same day.</p>
-            <div class="sf-tags"><span class="sf-tag">Runs locally</span><span class="sf-tag">Clickable</span><span class="sf-tag">Eval-validated</span></div>
+            <p class="sf-body">A clickable app in the browser, the real interaction on real mock data, ready to test the same day. The skill itself is validated with evals.</p>
           </div>
           <div class="sf-visual">
             <svg class="sf-ill" viewBox="0 0 280 170" fill="none" aria-hidden="true">
-              <rect class="surf s" x="26" y="18" width="228" height="134" rx="12"/>
+              <rect class="surf s" x="26" y="18" width="228" height="134" rx="6"/>
               <circle class="ln2" cx="42" cy="33" r="3"/>
               <circle class="ln2" cx="52" cy="33" r="3"/>
               <circle class="ln2" cx="62" cy="33" r="3"/>
@@ -927,6 +942,7 @@
   var chips  = fig.querySelectorAll('.pd-chip');
   var btn    = fig.querySelector('.pd-run');
   var label  = fig.querySelector('.pd-run-label');
+  var replay = fig.querySelector('.demo-replay');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (reduce) {
@@ -940,7 +956,7 @@
   function resolveChip(c) {
     var f = c.getAttribute('data-final');
     c.classList.add(f);
-    c.textContent = f === 'ready' ? 'Ready' : f === 'obj' ? 'Objection' : 'Rejected';
+    c.textContent = f === 'ready' ? 'Ready for publishing' : f === 'obj' ? 'Objection' : 'Rejected';
   }
   function resetChip(c) {
     c.classList.remove('ready', 'obj', 'rej');
@@ -952,6 +968,7 @@
 
   function run() {
     timers.forEach(clearTimeout); timers = [];
+    if (replay) replay.hidden = true;
     // reset
     lines.forEach(function (l) { l.classList.remove('on'); });
     rows.forEach(function (r) { r.classList.remove('on'); });
@@ -982,10 +999,10 @@
     t += chips.length * 320 + 150;
     after(t, function () { btn.classList.remove('busy'); label.textContent = 'Done'; });
 
-    // 5. hold, then loop
-    t += 2400;
-    after(t, run);
+    // 5. play once: hold the end state and offer a replay
+    after(t + 300, function () { if (replay) replay.hidden = false; });
   }
+  if (replay) replay.addEventListener('click', run);
 
   if ('IntersectionObserver' in window) {
     var started = false;
@@ -1000,68 +1017,6 @@
   }
 })();
 (function () {
-  var flow = document.querySelector('.skill-flow');
-  if (!flow) return;
-  var stages = [].slice.call(flow.querySelectorAll('.sf-stage'));
-  if (!stages.length) return;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function nodeY(s) { return s.offsetTop + 28; }
-  function clearActive() { stages.forEach(function (s) { s.classList.remove('active'); }); }
-
-  if (reduce) {
-    // no motion: statically highlight the skill step, dot stays hidden
-    (flow.querySelector('.sf-stage.mid') || stages[0]).classList.add('active');
-    return;
-  }
-
-  var TRAVEL = 550, DWELL = 1150, GAP = 700; // move, pause-on-step, loop-reset pause
-  var i = 0, timer = null, started = false;
-
-  function place(idx) {
-    flow.style.setProperty('--dot-y', nodeY(stages[idx]) + 'px');
-    clearActive();
-    stages[idx].classList.add('active');
-  }
-  function tick() {
-    place(i);
-    var last = (i === stages.length - 1);
-    i = (i + 1) % stages.length;
-    if (last) {
-      // dwell on the final step, fade out, snap back to the top, resume
-      timer = setTimeout(function () {
-        flow.classList.remove('rail-on');
-        clearActive();
-        timer = setTimeout(function () {
-          flow.classList.add('rail-reset');
-          flow.style.setProperty('--dot-y', nodeY(stages[0]) + 'px');
-          void flow.offsetWidth;
-          flow.classList.remove('rail-reset');
-          flow.classList.add('rail-on');
-          timer = setTimeout(tick, GAP);
-        }, 320);
-      }, TRAVEL + DWELL);
-      return;
-    }
-    timer = setTimeout(tick, TRAVEL + DWELL);
-  }
-  function start() {
-    if (started) return;
-    started = true;
-    flow.style.setProperty('--dot-y', nodeY(stages[0]) + 'px');
-    flow.classList.add('rail-on');
-    timer = setTimeout(tick, 120);
-  }
-
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { start(); io.disconnect(); } });
-    }, { threshold: 0.35 });
-    io.observe(flow);
-  } else {
-    start();
-  }
-})();
-(function () {
   var fig = document.getElementById('termDemo');
   if (!fig) return;
   var lines = fig.querySelectorAll('.td-line');
@@ -1069,6 +1024,7 @@
   var frames = fig.querySelectorAll('.td-frame');
   var cursor = fig.querySelector('.td-cursor');
   var wait  = fig.querySelector('.td-wait');
+  var replay = fig.querySelector('.demo-replay');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) {
     lines.forEach(function (l) { l.classList.add('on'); });
@@ -1084,6 +1040,7 @@
     frames.forEach(function (f) { f.classList.remove('on'); });
     if (cursor) cursor.classList.remove('on', 'click');
     if (wait) wait.classList.remove('off');
+    if (replay) replay.hidden = true;
   }
   function run() {
     reset();
@@ -1106,8 +1063,10 @@
     }
     after(bootT + 1100, function () { go(1, 42, 46); });
     after(bootT + 2750, function () { go(2, 54, 39); });
-    after(bootT + 4700, run);
+    // play once: hold the last frame and offer a replay
+    after(bootT + 3600, function () { if (cursor) cursor.classList.remove('on'); if (replay) replay.hidden = false; });
   }
+  if (replay) replay.addEventListener('click', run);
   if ('IntersectionObserver' in window) {
     var started = false;
     var io = new IntersectionObserver(function (es) {
@@ -1115,6 +1074,19 @@
     }, { threshold: 0.3 });
     io.observe(fig);
   } else { run(); }
+})();
+(function () {
+  // open the disclosure a link points at (#chain, #flow, #compare ...)
+  function openFromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    var d = el.tagName === 'DETAILS' ? el : el.closest('details');
+    if (d && !d.open) { d.open = true; el.scrollIntoView(); }
+  }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
 })();
 </script>
 <footer class="site-footer">

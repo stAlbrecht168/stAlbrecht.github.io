@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>DesignOps: turning individual craft into how teams ship | Stephan Albrecht</title>
   <meta name="description" content="My DesignOps practice: turning individual craft into how teams ship. A 5-dimension design-readiness scorecard scored per epic at intake to move scope decisions earlier, and mentoring that makes the method outlast the lead, across six product teams at SAP Cloud ALM.">
+  <script>try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('ra-pre');}catch(e){}</script>
   <link rel="canonical" href="https://stalbrecht168.github.io/stAlbrecht.github.io/work/scaling-across-ux-teams.html">
   <style>
     @font-face { font-family:"72 Black";   src:url("../fonts/72-Black-full.woff") format("woff"); font-weight:900; font-display:swap; }
@@ -16,15 +17,15 @@
     a { color: inherit; text-decoration: none; }
     img { display:block; max-width:100%; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } html { scroll-behavior:auto; } }
-    :root { --bg:#fff; --bg-card:#fff; --bg-subtle:#f2f4f7; --band:#f2f4f7; --border:#e1e5ea; --line:#e1e5ea; --ink:#15191e; --text:#15191e; --body:#3d4652; --muted:#5d6772; --faint:#7a838d; --accent:#005cbf; --blue:#005cbf; --purple:#005cbf; --green:#2b6e3f; --amber:#8a6100; }
+    :root { --measure:68ch; --bg:#fff; --bg-card:#fff; --bg-subtle:#f2f4f7; --band:#f2f4f7; --border:#e1e5ea; --line:#e1e5ea; --ink:#15191e; --text:#15191e; --body:#3d4652; --muted:#5d6772; --faint:#7a838d; --accent:#005cbf; --blue:#005cbf; --purple:#005cbf; --green:#2b6e3f; --amber:#8a6100; }
     :focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:3px; }
     .wrap { max-width:900px; margin:0 auto; padding:0 2.5rem; }
     @media (max-width:640px){ .wrap{ padding:0 1.25rem; } }
     .topbar { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(255,255,255,.92); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); height:56px; display:flex; align-items:center; border-bottom:1px solid var(--line); }
     .topbar-inner { display:flex; align-items:center; justify-content:space-between; width:100%; }
-    .topbar-back { display:inline-flex; align-items:center; gap:.35rem; font-size:.78rem; color:var(--muted); padding:.3rem .55rem; border-radius:4px; transition:color .15s; }
+    .topbar-back { display:inline-flex; align-items:center; gap:.35rem; font-size:.8125rem; color:var(--muted); padding:.3rem .55rem; border-radius:4px; transition:color .15s; }
     .topbar-back:hover { color:var(--text); }
-    .topbar-title { font-family:"72 Black",sans-serif; font-size:.78rem; color:var(--muted); letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:50%; }
+    .topbar-title { font-family:"72 Black",sans-serif; font-size:.8125rem; color:var(--muted); letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:50%; }
     .cs-hero { padding:6.5rem 0 3.5rem; background:var(--band); }
     .cs-tag { display:inline-flex; align-items:center; gap:.4rem; font-family:var(--mono); font-size:.8125rem; font-weight:400; letter-spacing:.02em; color:var(--muted); margin-bottom:1rem; }
     .cs-tag-dot { width:5px; height:5px; border-radius:50%; background:currentColor; }
@@ -34,159 +35,156 @@
     .cs-summary-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:2.5rem; }
     @media (max-width:640px){ .cs-summary-grid{ grid-template-columns:1fr; } }
     .cs-summary-cell { background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:1rem 1.1rem; }
-    .cs-summary-label { font-family:"72 Black",sans-serif; font-size:.65rem; font-weight:900; color:var(--muted); margin-bottom:.35rem; }
-    .cs-summary-value { font-family:"72 Regular",sans-serif; font-size:.95rem; color:var(--text); line-height:1.5; }
+    .cs-summary-label { font-family:"72 Black",sans-serif; font-size:.8125rem; font-weight:900; color:var(--muted); margin-bottom:.35rem; }
+    .cs-summary-value { font-family:"72 Regular",sans-serif; font-size:.9375rem; color:var(--text); line-height:1.5; }
     .cs-hero-visual { margin-top:0; border-radius:6px; overflow:hidden; border:1px solid var(--line); background:var(--band); }
     .cs-hero-visual img { width:100%; height:auto; display:block; }
     .cs-body { padding:4.5rem 0 6rem; }
     .cs-section { margin-bottom:4.75rem; }
-    .cs-section-label { font-family:"72 Black",sans-serif; font-size:.74rem; font-weight:900; color:var(--muted); margin-bottom:.8rem; display:flex; align-items:center; gap:.4rem; }
+    .cs-section-label { font-family:"72 Black",sans-serif; font-size:.8125rem; font-weight:900; color:var(--muted); margin-bottom:.8rem; display:flex; align-items:center; gap:.4rem; }
     .cs-section-label::before { content:""; display:none; }
     .cs-section h2 { font-family:"72 Black",sans-serif; font-size:clamp(1.75rem,2.8vw,2.4rem); line-height:1.12; letter-spacing:-.025em; margin-bottom:1.1rem; color:var(--text); }
-    .cs-section p { font-family:"72 Regular",sans-serif; font-size:1.18rem; color:var(--muted); line-height:1.75; margin-bottom:.8rem; max-width:70ch; }
+    .cs-section p { font-family:"72 Regular",sans-serif; font-size:1.125rem; color:var(--muted); line-height:1.75; margin-bottom:.8rem; max-width:var(--measure); }
     .cs-section p:last-child { margin-bottom:0; }
     .cs-section a.inline { color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
     .cs-visual { margin:2rem 0 0; border-radius:6px; overflow:hidden; border:1px solid var(--border); background:var(--bg-subtle); }
     .cs-visual img { width:100%; height:auto; display:block; }
-    .cs-caption { font-family:"72 Regular",sans-serif; font-size:.8rem; color:var(--muted); padding:.65rem 1rem; border-top:1px solid var(--border); line-height:1.5; }
+    .cs-caption { font-family:"72 Regular",sans-serif; font-size:.9375rem; color:var(--muted); padding:.65rem 1rem; border-top:1px solid var(--border); line-height:1.5; }
     /* readiness scorecard dimensions */
     .dim-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:.85rem; margin-top:1.25rem; margin-bottom:1.5rem; }
     @media (max-width:640px){ .dim-grid { grid-template-columns:1fr; } }
     .dim-cell { background:transparent; border-top:1px solid var(--line); padding:1rem 0 0; }
-    .dim-num { font-family:var(--mono); font-size:.72rem; font-weight:400; color:var(--muted); margin-bottom:.4rem; letter-spacing:.06em; }
-    .dim-head { font-family:"72 Black",sans-serif; font-size:1.02rem; font-weight:900; color:var(--text); margin-bottom:.45rem; line-height:1.2; letter-spacing:-.01em; }
-    .dim-body { font-family:"72 Regular",sans-serif; font-size:.92rem; color:var(--muted); line-height:1.55; }
+    .dim-head { font-family:"72 Black",sans-serif; font-size:1.125rem; font-weight:900; color:var(--text); margin-bottom:.45rem; line-height:1.2; letter-spacing:-.01em; }
+    .dim-body { font-family:"72 Regular",sans-serif; font-size:1rem; color:var(--muted); line-height:1.55; }
     .band-row { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.5rem; }
-    .band { font-family:var(--mono); font-size:.75rem; color:var(--muted); border:1px solid var(--line); border-radius:3px; padding:.2rem .6rem; }
+    .band { font-family:var(--mono); font-size:.8125rem; color:var(--muted); border:1px solid var(--line); border-radius:3px; padding:.2rem .6rem; }
     .band b { font-family:var(--mono); font-weight:400; color:var(--ink); }
     .dim-ex { display:flex; align-items:center; gap:.6rem; margin-top:.7rem; }
-    .dim-ex-label { font-family:var(--mono); font-size:.75rem; font-weight:400; letter-spacing:.02em; color:var(--muted); }
-    .dim-why { font-family:"72 Regular",sans-serif; font-size:.92rem; color:var(--muted); line-height:1.55; margin-top:.55rem; }
+    .dim-ex-label { font-family:var(--mono); font-size:.8125rem; font-weight:400; letter-spacing:.02em; color:var(--muted); }
+    .dim-why { font-family:"72 Regular",sans-serif; font-size:1rem; color:var(--muted); line-height:1.55; margin-top:.55rem; }
     .dim-why b { color:var(--text); font-family:"72 Bold",sans-serif; }
-    .dim-proof { font-family:"72 Regular",sans-serif; font-size:.88rem; color:var(--body); line-height:1.5; margin-top:.5rem; padding:.5rem .7rem; background:var(--band); border-left:1px solid var(--line); border-radius:0; }
-    .dim-proof b { font-style:normal; font-family:"72 Bold",sans-serif; color:var(--ink); font-size:.88rem; letter-spacing:0; }
-    /* Body scorecard: a single-column numbered list, aligned with the page's vertical rhythm */
-    #raScorecard { grid-template-columns:1fr; gap:1.9rem; margin-top:1.4rem; }
-    #raScorecard .dim-num { display:inline-block; vertical-align:baseline; margin:0 .55rem 0 0; }
-    #raScorecard .dim-head { display:inline; }
-    #raScorecard .dim-body { margin-top:.55rem; max-width:64ch; }
-    #raScorecard .dim-why { max-width:64ch; }
-    #raScorecard .dim-proof { max-width:64ch; }
+    .dim-proof { font-family:"72 Regular",sans-serif; font-size:.9375rem; color:var(--body); line-height:1.5; margin-top:.5rem; padding:.5rem .7rem; background:var(--band); border:0; border-radius:3px; }
+    .dim-proof b { font-style:normal; font-family:"72 Bold",sans-serif; color:var(--ink); letter-spacing:0; }
+    /* Body scorecard: a single-column list, aligned with the page's vertical rhythm */
+    #raScorecard { grid-template-columns:1fr; gap:2rem; margin-top:1.5rem; }
+    #raScorecard .dim-body { margin-top:.55rem; max-width:var(--measure); }
+    #raScorecard .dim-why { max-width:var(--measure); }
+    #raScorecard .dim-proof { max-width:var(--measure); }
     #raScorecard .dim-ex { margin-top:.8rem; }
     .contribution-list { list-style:none; margin-top:.5rem; display:flex; flex-direction:column; gap:.75rem; }
     .contribution-list li { display:flex; gap:.75rem; align-items:flex-start; }
-    .cont-num { flex-shrink:0; width:24px; height:24px; background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:.72rem; font-weight:400; margin-top:.1rem; }
-    .cont-head { font-family:"72",sans-serif; font-size:1.08rem; font-weight:700; color:var(--ink); margin-bottom:.15rem; }
+    .cont-head { font-family:"72",sans-serif; font-size:1.125rem; font-weight:700; color:var(--ink); margin-bottom:.15rem; }
     .cont-body { font-family:"72 Regular",sans-serif; font-size:1rem; color:var(--body); line-height:1.65; }
     .learning-box { background:var(--band); border:0; border-radius:0; padding:1.9rem; margin-top:1rem; }
     .learning-box-label { font-family:var(--mono); font-size:.8125rem; font-weight:400; color:var(--muted); margin-bottom:.5rem; }
-    .learning-box p { font-family:"72 Regular",sans-serif; font-size:1.08rem; color:var(--body); line-height:1.75; max-width:unset; }
-    .status-note { font-family:"72 Regular",sans-serif; font-size:.92rem; color:var(--body); background:var(--band); border:0; border-left:1px solid var(--ink); border-radius:0; padding:.8rem 1rem; line-height:1.6; margin-top:1rem; max-width:70ch; }
+    .learning-box p { font-family:"72 Regular",sans-serif; font-size:1.125rem; color:var(--body); line-height:1.75; max-width:unset; }
+    .status-note { font-family:"72 Regular",sans-serif; font-size:1rem; color:var(--body); background:var(--band); border:0; border-left:1px solid var(--ink); border-radius:0; padding:.8rem 1rem; line-height:1.6; margin-top:1rem; max-width:var(--measure); }
     .status-note b { color:var(--ink); font-family:"72 Bold",sans-serif; }
     .cs-nav { border-top:1px solid var(--line); padding:2.5rem 0; }
     .cs-nav-inner { display:flex; justify-content:space-between; gap:1rem; width:100%; }
     .cs-nav-link { display:flex; flex-direction:column; gap:.2rem; }
-    .cs-nav-direction { font-family:"72 Black",sans-serif; font-size:.72rem; font-weight:900; color:var(--muted); }
-    .cs-nav-title { font-family:"72 Regular",sans-serif; font-size:1.1rem; color:var(--ink); }
+    .cs-nav-direction { font-family:"72 Black",sans-serif; font-size:.8125rem; font-weight:900; color:var(--muted); }
+    .cs-nav-title { font-family:"72 Regular",sans-serif; font-size:1.125rem; color:var(--ink); }
     .cs-nav-link:hover .cs-nav-title { text-decoration:underline; }
     .cs-nav-link.right { text-align:right; }
     /* readiness assessment console (animated) */
-    .ra { margin:2.25rem 0 0; }
+    .ra { margin:2rem 0 0; }
     .ra-card { background:#fff; border:1px solid var(--line); border-radius:6px; overflow:hidden; box-shadow:none; }
-    .ra-bar { display:flex; align-items:center; gap:.4rem; padding:.7rem .9rem; background:var(--band); border-bottom:1px solid var(--border); }
-    .ra-dot { width:8px; height:8px; border-radius:50%; background:#c4cad1 !important; }
-    .ra-bar-title { margin-left:.55rem; font-family:var(--mono); font-size:.78rem; color:var(--muted); }
-    .ra-body { padding:1.3rem 1.4rem 1.5rem; height:520px; max-height:62vh; overflow-y:auto; scroll-behavior:smooth; }
+    .ra-bar { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.6rem .9rem; background:var(--band); border-bottom:1px solid var(--border); }
+    .ra-bar-title { font-family:var(--mono); font-size:.8125rem; color:var(--muted); }
+    .ra-body { padding:1.3rem 1.4rem 1.5rem; height:520px; max-height:62vh; overflow-y:auto; scroll-behavior:smooth; scrollbar-width:thin; scrollbar-color:var(--line) transparent; scrollbar-gutter:stable; }
+    html.ra-pre #raConsole .ra-body { visibility:hidden; }
     /* artificial Jira ticket */
-    .ra-ticket { background:var(--band); border-radius:0; padding:.85rem 1rem; margin-bottom:1.1rem; }
-    .ra-ticket-src { display:inline-flex; align-items:center; gap:.3rem; font-family:var(--mono); font-size:.72rem; font-weight:400; letter-spacing:.02em; color:var(--accent); margin-bottom:.35rem; }
-    .ra-ticket-src:hover { text-decoration:underline; }
-    .ra-ticket-title { font-family:"72 Black",sans-serif; font-size:1.02rem; color:var(--text); margin-bottom:.2rem; line-height:1.25; }
-    .ra-ticket-meta { font-family:"72 Regular",sans-serif; font-size:.74rem; color:var(--muted); }
+    .ra-ticket { background:var(--band); border-radius:3px; padding:.85rem 1rem; margin-bottom:1.1rem; }
+    .ra-ticket-src { display:inline-flex; align-items:center; gap:.3rem; font-family:var(--mono); font-size:.8125rem; font-weight:400; letter-spacing:.02em; color:var(--muted); margin-bottom:.35rem; }
+    .ra-ticket-title { font-family:"72 Black",sans-serif; font-size:1rem; color:var(--text); margin-bottom:.2rem; line-height:1.25; }
+    .ra-ticket-meta { font-family:"72 Regular",sans-serif; font-size:.8125rem; color:var(--muted); }
     .ra-ticket-body { margin-top:.65rem; }
-    .ra-ticket-h { font-family:var(--mono); font-size:.7rem; font-weight:400; letter-spacing:.02em; color:var(--muted); margin:.55rem 0 .2rem; }
-    .ra-ticket-body p { font-family:"72 Regular",sans-serif; font-size:.86rem; color:var(--muted); line-height:1.5; margin:0; }
+    .ra-ticket-h { font-family:var(--mono); font-size:.8125rem; font-weight:400; letter-spacing:.02em; color:var(--muted); margin:.55rem 0 .2rem; }
+    .ra-ticket-body p { font-family:"72 Regular",sans-serif; font-size:.8125rem; color:var(--muted); line-height:1.5; margin:0; }
     .ra-ticket-ac { list-style:none; margin:.15rem 0 0; padding:0; display:flex; flex-direction:column; gap:.22rem; }
-    .ra-ticket-ac li { position:relative; padding-left:1.05rem; font-family:"72 Regular",sans-serif; font-size:.84rem; color:var(--muted); line-height:1.45; }
+    .ra-ticket-ac li { position:relative; padding-left:1.05rem; font-family:"72 Regular",sans-serif; font-size:.8125rem; color:var(--muted); line-height:1.45; }
     .ra-ticket-ac li::before { content:"\2610"; position:absolute; left:0; color:var(--muted); }
     .ra-ticket-labels { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.55rem; }
-    .ra-ticket-labels span { font-family:var(--mono); font-size:.68rem; color:var(--muted); background:#fff; border:1px solid var(--border); border-radius:4px; padding:.1rem .45rem; }
-    .ra-cmd { font-family:var(--mono); font-size:.86rem; color:var(--text); margin-bottom:.5rem; min-height:1.3em; }
+    .ra-ticket-labels span { font-family:var(--mono); font-size:.8125rem; color:var(--muted); background:#fff; border-radius:3px; padding:.1rem .45rem; }
+    .ra-cmd { font-family:var(--mono); font-size:.8125rem; color:var(--text); margin-bottom:.5rem; min-height:1.3em; }
     .ra-cmd .p { color:var(--muted); font-weight:400; }
     .ra-caret { display:inline-block; width:.5em; height:1.02em; vertical-align:-.15em; background:var(--ink); margin-left:.1em; animation:raBlink 1s steps(1) infinite; }
     @keyframes raBlink { 50% { opacity:0; } }
     /* thinking log */
-    .ra-log { font-family:var(--mono); font-size:.8rem; color:var(--muted); line-height:1.7; margin-bottom:1rem; }
+    .ra-log { font-family:var(--mono); font-size:.8125rem; color:var(--muted); line-height:1.7; margin-bottom:1rem; }
     .ra-log .ln { display:block; white-space:pre-wrap; }
     .ra-log .tk { color:var(--ink); }
     .ra-log .ok { color:var(--green); }
     /* rubric legend */
-    .ra-rubric { font-family:"72 Regular",sans-serif; font-size:.8rem; color:var(--muted); line-height:1.55; padding:.65rem .85rem; background:var(--band); border:0; border-radius:0; margin-bottom:1.15rem; }
+    .ra-rubric { font-family:"72 Regular",sans-serif; font-size:.8125rem; color:var(--muted); line-height:1.55; padding:0; background:transparent; border:0; border-radius:0; margin-bottom:1.15rem; }
     .ra-rubric b { color:var(--text); font-family:"72 Black",sans-serif; }
     .ra-dims { display:flex; flex-direction:column; gap:1rem; }
     .ra-dim { display:grid; grid-template-columns:1fr auto; grid-template-areas:"name right" "def def" "ev ev"; column-gap:.9rem; row-gap:.2rem; align-items:center; }
-    .ra-dim-name { grid-area:name; font-family:"72 Bold",sans-serif; font-size:.95rem; color:var(--text); }
-    .ra-dim-def { grid-area:def; font-family:"72 Regular",sans-serif; font-size:.78rem; color:var(--muted); line-height:1.4; }
+    .ra-dim-name { grid-area:name; font-family:"72 Bold",sans-serif; font-size:.9375rem; color:var(--text); }
+    .ra-dim-def { grid-area:def; font-family:"72 Regular",sans-serif; font-size:.8125rem; color:var(--muted); line-height:1.4; }
     .ra-right { grid-area:right; display:inline-flex; align-items:center; gap:.65rem; }
     .ra-pips { display:inline-flex; gap:.26rem; }
     .ra-pip { width:.62rem; height:.62rem; border-radius:50%; border:1px solid #b5bcc4; background:transparent; transition:background .3s ease, border-color .3s ease; }
     .ra-pip.is-on { background:var(--ink); border-color:var(--ink); }
-    .ra-score { font-family:var(--mono); font-size:.8rem; color:var(--ink); min-width:2.4em; text-align:right; }
-    .ra-ev { grid-area:ev; font-family:"72 Regular",sans-serif; font-size:.78rem; color:var(--muted); line-height:1.45; }
-    .ra-ev b { color:var(--ink); font-family:"72 Bold",sans-serif; font-size:.74rem; letter-spacing:0; }
+    .ra-score { font-family:var(--mono); font-size:.8125rem; color:var(--ink); min-width:2.4em; text-align:right; }
+    .ra-ev { grid-area:ev; font-family:"72 Regular",sans-serif; font-size:.8125rem; color:var(--muted); line-height:1.45; }
+    .ra-ev b { color:var(--ink); font-family:"72 Bold",sans-serif; letter-spacing:0; }
     .ra-sep { height:1px; background:var(--border); margin:1.1rem 0; }
     .ra-out { display:flex; flex-direction:column; gap:.75rem; }
     .ra-out-top { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
-    .ra-why { font-family:"72 Regular",sans-serif; font-size:.86rem; color:var(--muted); line-height:1.55; max-width:72ch; }
+    .ra-why { font-family:"72 Regular",sans-serif; font-size:.8125rem; color:var(--muted); line-height:1.55; max-width:var(--measure); }
     .ra-why b { color:var(--text); font-family:"72 Black",sans-serif; }
-    .ra-total { font-family:"72 Black",sans-serif; font-size:1.55rem; color:var(--ink); line-height:1; }
-    .ra-total span { font-size:.9rem; color:var(--muted); }
-    .ra-verdict { font-family:var(--mono); font-size:.75rem; font-weight:400; letter-spacing:.02em; padding:.22rem .6rem; border-radius:3px; background:transparent; color:var(--amber); border:1px solid currentColor; }
-    .ra-route { font-family:"72 Regular",sans-serif; font-size:.86rem; color:var(--muted); line-height:1.55; }
+    .ra-total { font-family:"72 Black",sans-serif; font-size:1.55rem; color:var(--ink); line-height:1; font-variant-numeric:tabular-nums; }
+    .ra-total .ra-n, .a-total .a-n { display:inline-block; min-width:2ch; text-align:right; }
+    .ra-total > span:last-child { font-size:.9375rem; color:var(--muted); }
+    .ra-verdict { font-family:var(--mono); font-size:.8125rem; font-weight:400; letter-spacing:.02em; padding:.22rem .6rem; border-radius:3px; background:transparent; color:var(--amber); border:1px solid currentColor; }
+    .ra-route { font-family:"72 Regular",sans-serif; font-size:.8125rem; color:var(--muted); line-height:1.55; }
     .ra-route b { color:var(--text); font-family:"72 Black",sans-serif; }
-    .ra-cap { font-family:"72 Regular",sans-serif; font-size:.8rem; color:var(--muted); margin-top:.9rem; line-height:1.5; max-width:70ch; }
+    .ra-cap { font-family:"72 Regular",sans-serif; font-size:.9375rem; color:var(--muted); margin-top:.9rem; line-height:1.5; max-width:var(--measure); }
     .ra-hide { display:none !important; }
     .ra-reveal { animation:raIn .42s ease both; }
     @keyframes raIn { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:none; } }
     .ra-body::-webkit-scrollbar { width:9px; }
     .ra-body::-webkit-scrollbar-thumb { background:var(--line); border-radius:5px; }
     @media (prefers-reduced-motion: reduce){ .ra-body { scroll-behavior:auto; } .ra-reveal { animation:none; } }
-    @media (max-width:640px){ .ra-body { height:440px; } .ra-dim-name { font-size:.9rem; } .ra-ev, .ra-dim-def { font-size:.74rem; } }
+    @media (max-width:640px){ .ra-body { height:440px; } }
     /* method section: score stacking animation */
-    .an { margin:1.6rem 0 0; }
+    .an { margin:2rem 0 0; }
+    .cs-section .an + p { margin-top:2rem; }
     .an-card { border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#fff; }
     .an-bar { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.6rem .9rem; background:var(--band); border-bottom:1px solid var(--border); }
-    .an-title { font-family:var(--mono); font-size:.78rem; color:var(--muted); }
-    .an-replay { font-family:var(--mono); font-size:.72rem; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:3px; padding:.15rem .6rem; cursor:pointer; }
-    .an-replay:hover { color:var(--ink); border-color:var(--muted); }
+    .an-title { font-family:var(--mono); font-size:.8125rem; color:var(--muted); }
+    .an-replay { font-family:var(--mono); font-size:.8125rem; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:3px; padding:.15rem .6rem; cursor:pointer; }
+    @media (hover: hover) { .an-replay:hover { color:var(--ink); border-color:var(--muted); } }
     .an-stage { padding:1.4rem 1.5rem 1.6rem; }
-    .an-cap { font-family:"72 Regular",sans-serif; font-size:.8rem; color:var(--muted); margin-top:.9rem; line-height:1.5; max-width:70ch; }
+    .an-cap { font-family:"72 Regular",sans-serif; font-size:.9375rem; color:var(--muted); margin-top:.9rem; line-height:1.5; max-width:var(--measure); }
     .a-rows { display:flex; flex-direction:column; gap:.7rem; }
     .a-row { display:grid; grid-template-columns:minmax(0,1fr) auto 2.6rem; align-items:center; column-gap:.9rem; transition:opacity .35s ease; }
     .a-row.is-idle { opacity:.32; }
     .a-row.is-quiet { opacity:.42; }
-    .a-name { font-family:"72 Bold",sans-serif; font-size:.92rem; color:var(--text); transition:color .3s ease; }
-    .a-sc { font-family:var(--mono); font-size:.8rem; color:var(--ink); text-align:right; }
+    .a-name { font-family:"72 Bold",sans-serif; font-size:.9375rem; color:var(--text); transition:color .3s ease; }
+    .a-sc { font-family:var(--mono); font-size:.8125rem; color:var(--ink); text-align:right; }
     .a-row.weak .a-name { color:var(--amber); }
     .a-row.weak .ra-pip.is-on { background:var(--amber); border-color:var(--amber); }
     .a-sum { display:flex; align-items:baseline; gap:.9rem; margin:1.4rem 0 .6rem; flex-wrap:wrap; }
-    .a-total { font-family:"72 Black",sans-serif; font-size:1.55rem; color:var(--ink); line-height:1; }
-    .a-total > span:last-child { font-size:.9rem; color:var(--muted); }
-    .a-verdict { font-family:var(--mono); font-size:.75rem; letter-spacing:.02em; padding:.22rem .6rem; border-radius:3px; color:var(--amber); border:1px solid currentColor; }
+    .a-total { font-family:"72 Black",sans-serif; font-size:1.55rem; color:var(--ink); line-height:1; font-variant-numeric:tabular-nums; }
+    .a-total > span:last-child { font-size:.9375rem; color:var(--muted); }
+    .a-verdict { font-family:var(--mono); font-size:.8125rem; letter-spacing:.02em; padding:.22rem .6rem; border-radius:3px; color:var(--amber); border:1px solid currentColor; }
     .a-bar { display:flex; height:22px; background:var(--band); border:1px solid var(--line); overflow:hidden; }
     .a-seg { display:block; width:0; height:100%; background:var(--ink); box-shadow:inset -2px 0 #fff; transition:width .12s linear, background .3s ease; }
     .a-seg.weak { background:var(--amber); }
-    .a-zones { display:grid; grid-template-columns:50% 28% 22%; margin-top:.45rem; font-family:var(--mono); font-size:.72rem; color:var(--faint); }
+    .a-zones { display:grid; grid-template-columns:50% 28% 22%; margin-top:.45rem; font-family:var(--mono); font-size:.8125rem; color:var(--faint); }
     .a-zone { padding:.15rem 0 .15rem .45rem; border-left:1px solid var(--line); transition:color .25s ease; }
     .a-zone b { font-weight:400; }
     .a-zone.on { color:var(--ink); }
-    .a-next { margin-top:1.1rem; font-family:"72 Regular",sans-serif; font-size:.9rem; color:var(--body); line-height:1.55; padding:.6rem .85rem; background:var(--band); border-left:1px solid var(--amber); max-width:68ch; }
+    .a-next { margin-top:1.1rem; font-family:"72 Regular",sans-serif; font-size:.9375rem; color:var(--body); line-height:1.55; padding:.6rem .85rem; background:var(--band); border-radius:3px; max-width:var(--measure); }
     .a-next b { font-family:"72 Bold",sans-serif; color:var(--ink); }
     .fade-in { opacity:0; transform:translateY(4px); transition:opacity .45s ease, transform .45s ease; }
     .fade-in.is-in { opacity:1; transform:none; }
     /* outcome section: when the scope question gets asked */
     .c-top { position:relative; height:4.3rem; }
-    .c-token { position:absolute; top:0; left:53%; white-space:nowrap; font-family:var(--mono); font-size:.74rem; color:var(--ink); background:#fff; border:1px solid var(--ink); border-radius:3px; padding:.3rem .65rem; opacity:0; transition:left .8s cubic-bezier(.5,0,.2,1), opacity .4s ease; }
+    .c-token { position:absolute; top:0; left:53%; white-space:nowrap; font-family:var(--mono); font-size:.8125rem; color:var(--ink); background:#fff; border:1px solid var(--ink); border-radius:3px; padding:.3rem .65rem; opacity:0; transition:left .8s cubic-bezier(.5,0,.2,1), opacity .4s ease; }
     .c-token::after { content:""; position:absolute; left:1rem; bottom:-7px; width:1px; height:7px; background:var(--ink); }
     .c-token.is-in { opacity:1; }
     .c-plot { position:relative; display:grid; grid-template-columns:repeat(4,1fr); height:150px; border-bottom:1px solid var(--ink); }
@@ -194,18 +192,18 @@
     .c-barx { width:100%; height:0; background:#c4cad1; border:1px solid transparent; transition:height .6s cubic-bezier(.2,.7,.2,1), background .4s ease, border-color .4s ease; }
     .c-barx.is-ink { background:var(--ink); }
     .c-barx.is-ghost { background:transparent; border:1px dashed #9aa3ad; border-bottom:0; }
-    .c-axis { display:grid; grid-template-columns:repeat(4,1fr); margin-top:.5rem; text-align:center; font-family:var(--mono); font-size:.76rem; color:var(--muted); }
+    .c-axis { display:grid; grid-template-columns:repeat(4,1fr); margin-top:.5rem; text-align:center; font-family:var(--mono); font-size:.8125rem; color:var(--muted); }
     .c-axis span { position:relative; padding-top:.15rem; transition:color .3s ease; }
     .c-axis span.on { color:var(--ink); }
-    .c-ylab { position:absolute; bottom:calc(100% + .35rem); right:0; font-family:var(--mono); font-size:.68rem; color:var(--faint); }
+    .c-ylab { position:absolute; bottom:calc(100% + .35rem); right:0; font-family:var(--mono); font-size:.8125rem; color:var(--faint); }
     .c-gate { position:absolute; left:0; width:25%; top:.4rem; display:flex; justify-content:flex-end; padding-right:.45rem; }
-    .c-gate-chip { font-family:var(--mono); font-size:.7rem; color:var(--amber); border:1px solid currentColor; border-radius:3px; padding:.12rem .5rem; background:#fff; white-space:nowrap; }
+    .c-gate-chip { font-family:var(--mono); font-size:.8125rem; color:var(--amber); border:1px solid currentColor; border-radius:3px; padding:.12rem .5rem; background:#fff; white-space:nowrap; }
     .c-gate-line { position:absolute; left:25%; top:0; bottom:0; border-left:1px dashed var(--amber); opacity:0; transition:opacity .5s ease; }
     .c-gate-line.is-in { opacity:1; }
-    .c-note { margin-top:1.1rem; min-height:2.9em; font-family:"72 Regular",sans-serif; font-size:.92rem; line-height:1.55; color:var(--body); transition:opacity .3s ease; max-width:66ch; }
+    .c-note { margin-top:1.1rem; min-height:2.9em; font-family:"72 Regular",sans-serif; font-size:.9375rem; line-height:1.55; color:var(--body); transition:opacity .3s ease; max-width:var(--measure); }
     .c-note b { font-family:"72 Bold",sans-serif; color:var(--ink); }
     @media (max-width:640px){ .c-gate { width:auto; padding-right:0; justify-content:flex-start; } .c-token { font-size:.64rem; padding:.25rem .45rem; } .c-plot { height:120px; } }
-    @media (max-width:640px){ .an-stage { padding:1.1rem 1rem 1.3rem; } .a-zones { font-size:.62rem; } .a-name { font-size:.86rem; } }
+    @media (max-width:640px){ .an-stage { padding:1.1rem 1rem 1.3rem; } .a-zones { font-size:.62rem; } }
   </style>
   <link rel="stylesheet" href="../theme.css">
   <link rel="stylesheet" href="../detail.css">
@@ -226,7 +224,7 @@
     .cs-details > summary:hover .sum-title { color:var(--accent); }
     .sum-label { display:block; font-family:var(--mono); font-size:.8125rem; letter-spacing:.02em; color:var(--muted); margin-bottom:.3rem; }
     .cs-section .cs-details > summary .sum-title { display:block; font-family:"72",system-ui,sans-serif; font-weight:600; font-size:clamp(1.25rem,2vw,1.5rem); line-height:1.25; letter-spacing:-.015em; color:var(--ink); margin:0 0 .3rem; transition:color .15s ease; }
-    .sum-teaser { display:block; font-size:1rem; line-height:1.55; color:var(--body); max-width:70ch; }
+    .sum-teaser { display:block; font-size:1rem; line-height:1.55; color:var(--body); max-width:var(--measure); }
     .cs-details-body { padding:.25rem 0 2rem; }
     .cs-details-body > .cs-visual:first-child { margin-top:.5rem; }
     @media (prefers-reduced-motion: reduce){ .cs-details > summary::after, .sum-title { transition:none; } }
@@ -238,8 +236,8 @@
   <nav class="wrap nav" aria-label="Main">
     <a class="wordmark" href="../index.html">Stephan<br>Albrecht</a>
     <ul>
-      <li><a href="../index.html#work" aria-current="page">Work</a></li>
       <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#work" aria-current="page">Work</a></li>
       <li><a href="../index.html#more">More work</a></li>
       <li><a href="../index.html#contact">Contact</a></li>
     </ul>
@@ -260,12 +258,12 @@
       <div class="cs-summary-cell" data-beat="outcome"><div class="cs-summary-label">Result</div><div class="cs-summary-value">Scope decided earlier, fewer late reversals, a shared language for readiness; qualitative, no headline metric</div></div>
       <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">My role</div><div class="cs-summary-value">Built the readiness scorecard, lead UX across six product teams, mentor four designers</div></div>
     </div>
-    <figure class="ra" id="raConsole" role="img" aria-label="An assessment console. The ux-assess skill fetches a mock Jira story DEMO-1487, 'Bulk-close resolved alerts from the worklist', reads its description and acceptance criteria, then scores five readiness dimensions one to five each: User Value 4, User Context 3, Scope Definition 2, Change Footprint 4, UX Risk and Unknowns 3, for a total of 16 out of 25. The verdict is Needs refinement, with Scope Definition the weakest dimension, so the next action is to run a story-assessment skill.">
+    <figure class="ra" id="raConsole" role="img" aria-label="An assessment console. The ux-assess skill fetches a mock Jira story DEMO-1487, 'Bulk-close resolved alerts from the worklist', reads its description and acceptance criteria, then scores five readiness dimensions 1 to 5 each: User Value 4, User Context 3, Scope Definition 2, Change Footprint 4, UX Risk and Unknowns 3, for a total of 16 out of 25. The verdict is Needs refinement, with Scope Definition the weakest dimension, so the next action is to tighten scope with the product owner and re-score before design starts.">
       <div class="ra-card">
-        <div class="ra-bar"><span class="ra-dot" style="background:#ff5f56"></span><span class="ra-dot" style="background:#ffbd2e"></span><span class="ra-dot" style="background:#27c93f"></span><span class="ra-bar-title">ux-assess &middot; readiness</span></div>
+        <div class="ra-bar"><span class="ra-bar-title">ux-assess &middot; readiness</span><button type="button" class="an-replay">Replay</button></div>
         <div class="ra-body">
           <div class="ra-ticket">
-            <a class="ra-ticket-src" href="#" target="_blank" rel="noopener">Jira &middot; DEMO-1487 <span aria-hidden="true">&#8599;</span></a>
+            <span class="ra-ticket-src">Jira &middot; DEMO-1487</span>
             <div class="ra-ticket-title">Bulk-close resolved alerts from the worklist</div>
             <div class="ra-ticket-meta">Story &middot; Alert Management &middot; 3 points &middot; status: In refinement</div>
             <div class="ra-ticket-body" id="raTicket">
@@ -282,35 +280,35 @@
           </div>
           <div class="ra-cmd" id="raCmd"><span class="p">$</span> /ux-assess "DEMO-1487"</div>
           <div class="ra-log" id="raLog" aria-hidden="true"></div>
-          <div class="ra-rubric" id="raRubric">Each dimension is scored <b>1</b> (absent) to <b>5</b> (fully clear): 1 missing, 2 vague, 3 partial, 4 mostly clear, 5 unambiguous. Readiness is the sum out of 25, read as <b>20 to 25</b> Ready, <b>13 to 19</b> Needs refinement, <b>12 or under</b> Blocked.</div>
+          <div class="ra-rubric" id="raRubric">Each dimension is scored <b>1</b> (absent) to <b>5</b> (fully clear): 1 missing, 2 vague, 3 partial, 4 mostly clear, 5 unambiguous. Readiness is the sum out of 25, read as <b>20&ndash;25</b> Ready, <b>13&ndash;19</b> Needs refinement, <b>5&ndash;12</b> Blocked.</div>
           <div class="ra-dims">
             <div class="ra-dim" data-score="4">
               <div class="ra-dim-name">User Value</div>
-              <div class="ra-dim-def">Stands for: is the user need clearly articulated and meaningful?</div>
+              <div class="ra-dim-def">Is the user need clearly articulated and meaningful?</div>
               <div class="ra-right"><span class="ra-pips"><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip"></i></span><span class="ra-score">4/5</span></div>
               <div class="ra-ev"><b>Score 4.</b> Clear user pain: worklist clutter is named, though its frequency is not quantified.</div>
             </div>
             <div class="ra-dim" data-score="3">
               <div class="ra-dim-name">User Context</div>
-              <div class="ra-dim-def">Stands for: do we know who the user is and the context they work in?</div>
+              <div class="ra-dim-def">Do we know who the user is and the context they work in?</div>
               <div class="ra-right"><span class="ra-pips"><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip"></i><i class="ra-pip"></i></span><span class="ra-score">3/5</span></div>
               <div class="ra-ev"><b>Score 3.</b> Operator persona is given, but the real worklist flow is implied, not shown.</div>
             </div>
             <div class="ra-dim" data-score="2">
               <div class="ra-dim-name">Scope Definition</div>
-              <div class="ra-dim-def">Stands for: is scope defined clearly enough to design with confidence?</div>
+              <div class="ra-dim-def">Is scope defined clearly enough to design with confidence?</div>
               <div class="ra-right"><span class="ra-pips"><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip"></i><i class="ra-pip"></i><i class="ra-pip"></i></span><span class="ra-score">2/5</span></div>
               <div class="ra-ev"><b>Score 2.</b> Which alert states qualify? No undo, and no selection limits are stated.</div>
             </div>
             <div class="ra-dim" data-score="4">
               <div class="ra-dim-name">Change Footprint</div>
-              <div class="ra-dim-def">Stands for: is the change proportionate to how well it is understood?</div>
+              <div class="ra-dim-def">Is the change proportionate to how well it is understood?</div>
               <div class="ra-right"><span class="ra-pips"><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip"></i></span><span class="ra-score">4/5</span></div>
               <div class="ra-ev"><b>Score 4.</b> An additive bulk action, contained and well understood.</div>
             </div>
             <div class="ra-dim" data-score="3">
               <div class="ra-dim-name">UX Risk &amp; Unknowns</div>
-              <div class="ra-dim-def">Stands for: how risky is it to proceed without more learning?</div>
+              <div class="ra-dim-def">How risky is it to proceed without more learning?</div>
               <div class="ra-right"><span class="ra-pips"><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip"></i><i class="ra-pip"></i></span><span class="ra-score">3/5</span></div>
               <div class="ra-ev"><b>Score 3.</b> Bulk-undo and partial-failure handling are still open questions.</div>
             </div>
@@ -318,7 +316,7 @@
           <div class="ra-sep"></div>
           <div class="ra-out">
             <div class="ra-out-top">
-              <div class="ra-total" id="raTotal">16<span>/25</span></div>
+              <div class="ra-total" id="raTotal"><span class="ra-n">16</span><span>/25</span></div>
               <div class="ra-verdict">Needs refinement</div>
             </div>
             <div class="ra-why"><b>Why this result:</b> strong User Value (4) and a contained Change Footprint (4) pull the score up, but a thin Scope Definition (2) and open UX risks (3) hold the total at 16, below the 20 needed for Ready, so it lands in the Needs-refinement band.</div>
@@ -326,7 +324,7 @@
           </div>
         </div>
       </div>
-      <figcaption class="ra-cap">The scorecard in action: ux-assess pulls a story from Jira, reads it, then scores all five dimensions and explains the verdict: which dimension is weak, why, and the skill to fix it with. Illustrative sample; the Jira link is not live.</figcaption>
+      <figcaption class="ra-cap">The scorecard in action: ux-assess pulls a story from Jira, reads it, then scores all five dimensions and explains the verdict: which dimension is weak, why, and what to do next. Illustrative sample; the story is a mock, not a live Jira ticket.</figcaption>
     </figure>
   </div>
 </section>
@@ -345,7 +343,7 @@
     <div class="cs-section" data-beat="approach" id="scorecard">
       <div class="cs-section-label">The method</div>
       <h2>Every epic is scored on five readiness dimensions before it goes into design</h2>
-      <p>Each dimension is scored one to five, for a total out of twenty-five. The score produces a shared read, Ready, Needs refinement, or Blocked, so the team decides what is ready to design <em>before</em> build, not during it. Every score is evidence-based, justified against a quote or a specific observation, so it's a conversation about the work, not a matter of taste.</p>
+      <p>Each dimension is scored 1 to 5, for a total out of 25. The score produces a shared read, Ready, Needs refinement, or Blocked, so the team decides what is ready to design <em>before</em> build, not during it. Every score is evidence-based, justified against a quote or a specific observation, so it's a conversation about the work, not a matter of taste.</p>
       <figure class="an" id="scoreStack" role="img" aria-label="Animation: five dimensions are scored 4, 3, 2, 4 and 3. Their scores stack into one bar that reaches 16 out of 25, landing in the Needs refinement band. Scope Definition, the weakest dimension at 2, is highlighted as the next to-do.">
         <div class="an-card">
           <div class="an-bar"><span class="an-title">readiness &middot; score and band</span><button type="button" class="an-replay">Replay</button></div>
@@ -359,19 +357,18 @@
             </div>
             <div class="a-sum"><div class="a-total"><span class="a-n">0</span><span>/25</span></div><div class="a-verdict fade-in">Needs refinement</div></div>
             <div class="a-bar"><i class="a-seg"></i><i class="a-seg"></i><i class="a-seg"></i><i class="a-seg"></i><i class="a-seg"></i></div>
-            <div class="a-zones"><span class="a-zone"><b>&le;12</b> Blocked</span><span class="a-zone"><b>13&ndash;19</b> Needs refinement</span><span class="a-zone"><b>20&ndash;25</b> Ready</span></div>
+            <div class="a-zones"><span class="a-zone"><b>5&ndash;12</b> Blocked</span><span class="a-zone"><b>13&ndash;19</b> Needs refinement</span><span class="a-zone"><b>20&ndash;25</b> Ready</span></div>
             <div class="a-next fade-in"><b>Weakest dimension: Scope Definition.</b> The low score is also the to-do, so scope gets tightened before design starts.</div>
           </div>
         </div>
         <figcaption class="an-cap">How a score is read: five dimensions add up to one total, the total lands in a band, and the weakest dimension becomes the to-do. Same sample story as the console above.</figcaption>
       </figure>
-      <p style="margin-top:1.4rem;">Because the scorecard names <em>which</em> dimension is weak, it doubles as a to-do: a low Scope Definition score is a different conversation from a low UX Risk score. It moves the expensive decisions, "is this clear enough to build?", to the cheapest possible moment.</p>
+      <p>Because the scorecard names <em>which</em> dimension is weak, it doubles as a to-do: a low Scope Definition score is a different conversation from a low UX Risk score. It moves the expensive decisions, "is this clear enough to build?", to the cheapest possible moment.</p>
       <details class="cs-details" id="dimensions">
-        <summary><span class="sum-label">The five dimensions</span><span class="sum-title">What each dimension checks, scored on DEMO-1487</span><span class="sum-teaser">The console above shows a full run; here is each dimension's question, why the sample story scored as it did, and the ticket line behind it.</span></summary>
+        <summary><span class="sum-label">The five dimensions</span><span class="sum-title">What each dimension checks, scored on DEMO-1487</span><span class="sum-teaser">Why the sample story scored as it did on each one, with the ticket line behind each score.</span></summary>
         <div class="cs-details-body">
       <div class="dim-grid" id="raScorecard">
         <div class="dim-cell">
-          <div class="dim-num">01</div>
           <div class="dim-head">User Value</div>
           <div class="dim-body">Is the user need clearly articulated and meaningful, or are we designing a solution in search of a problem?</div>
           <div class="dim-why"><b>Why 4:</b> Role, goal, and benefit are all present in clean user-story form, so the need is clear, but the payoff is a generic "faster" with no sense of frequency or time saved, so it stops short of 5.</div>
@@ -379,7 +376,6 @@
           <div class="dim-ex" data-ex="4"><span class="ra-pips"><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip"></i></span><span class="dim-ex-label">DEMO-1487 &middot; 4/5</span></div>
         </div>
         <div class="dim-cell">
-          <div class="dim-num">02</div>
           <div class="dim-head">User Context</div>
           <div class="dim-body">Do we know who the user is and the real context they operate in, or are we guessing at the persona?</div>
           <div class="dim-why"><b>Why 3:</b> The role "operator" and the worklist surface are named, which lifts it above absent, but no working conditions such as alert volume, frequency, or urgency are stated, so it stays off 4.</div>
@@ -387,7 +383,6 @@
           <div class="dim-ex" data-ex="3"><span class="ra-pips"><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip"></i><i class="ra-pip"></i></span><span class="dim-ex-label">DEMO-1487 &middot; 3/5</span></div>
         </div>
         <div class="dim-cell">
-          <div class="dim-num">03</div>
           <div class="dim-head">Scope Definition</div>
           <div class="dim-body">Is the scope defined clearly enough to design with confidence, or is it still open-ended?</div>
           <div class="dim-why"><b>Why 2:</b> The three acceptance criteria define only the happy-path click flow and pin down no boundary, which earns a 2, but not one edge case or constraint is defined, so it stays off 3.</div>
@@ -395,7 +390,6 @@
           <div class="dim-ex" data-ex="2"><span class="ra-pips"><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip"></i><i class="ra-pip"></i><i class="ra-pip"></i></span><span class="dim-ex-label">DEMO-1487 &middot; 2/5</span></div>
         </div>
         <div class="dim-cell">
-          <div class="dim-num">04</div>
           <div class="dim-head">Change Footprint</div>
           <div class="dim-body">Is the size of the change proportionate to how well it is understood? Big, under-understood changes are the risky ones.</div>
           <div class="dim-why"><b>Why 4:</b> The change is small and additive, a bulk-select control bolted onto the existing worklist at 3 points, so it stays proportionate, but the ticket never says whether bulk-close reuses the single-close path or needs a new backend action, so it falls short of 5.</div>
@@ -403,7 +397,6 @@
           <div class="dim-ex" data-ex="4"><span class="ra-pips"><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip is-on"></i><i class="ra-pip"></i></span><span class="dim-ex-label">DEMO-1487 &middot; 4/5</span></div>
         </div>
         <div class="dim-cell">
-          <div class="dim-num">05</div>
           <div class="dim-head">UX Risk &amp; Unknowns</div>
           <div class="dim-body">How risky is it to proceed without more learning, and what would the team need to resolve first?</div>
           <div class="dim-why"><b>Why 3:</b> AC3's confirmation shows the accidental mass-close risk was considered, which earns a 3, but no stated undo or reversal for a destructive bulk action leaves a real unknown that keeps it off 4.</div>
@@ -420,15 +413,15 @@
       <h2>Four designers learn the readiness call by scoring real epics with me</h2>
       <p>An operating model only scales if the people do. I mentor four designers, and the readiness reviews double as the teaching surface: we score real epics together, so judgment transfers through the work instead of through a document.</p>
       <ul class="contribution-list">
-        <li><span class="cont-num" aria-hidden="true">1</span><div>
+        <li><div>
           <p class="cont-head">Readiness reviews run as teaching moments</p>
           <p class="cont-body">Scoring an epic together is where the standard gets internalised: why this dimension is a 2, what would make it a 4. The scorecard gives the conversation common terms.</p>
         </div></li>
-        <li><span class="cont-num" aria-hidden="true">2</span><div>
+        <li><div>
           <p class="cont-head">Craft patterns written down and reused</p>
           <p class="cont-body">Recurring moves become runnable skills in the <a href="scaling-design-practice.html">UX Skills Registry</a>, so a designer picks up a vetted method instead of re-deriving it.</p>
         </div></li>
-        <li><span class="cont-num" aria-hidden="true">3</span><div>
+        <li><div>
           <p class="cont-head">Judgment handed over, not gatekept</p>
           <p class="cont-body">The goal is for designers to own the readiness call themselves. Mentoring is how the standard stops depending on me being in the room.</p>
         </div></li>
@@ -477,13 +470,13 @@
       <details class="cs-details" id="discipline">
         <summary><span class="sum-label">The discipline</span><span class="sum-title">What DesignOps means here</span><span class="sum-teaser">Four fronts: an intake gate, a shared scorecard, mentoring, and the tooling designers install and run.</span></summary>
         <div class="cs-details-body">
-      <p>DesignOps is the work of making design quality a property of how teams ship, not of who happens to be in the room. Across six product teams I run it on four fronts: an intake gate that scores design-readiness before build, a standard encoded as a shared scorecard rather than taste, the people who carry that standard through mentoring, and the tooling they install and run.</p>
+      <p>DesignOps is the work of making design quality a property of how teams ship, not of who happens to be in the room. Across six product teams, the gate scores design-readiness before build, the scorecard replaces taste with a shared standard, and mentoring grows the people who carry it.</p>
         </div>
       </details>
       <details class="cs-details" id="connects">
         <summary><span class="sum-label">How it connects</span><span class="sum-title">The scorecard is the gate; the Registry is the toolbox</span><span class="sum-teaser">Two layers of one practice: how teams decide what is ready, and what designers run.</span></summary>
         <div class="cs-details-body">
-      <p>The scorecard and the <a class="inline" href="scaling-design-practice.html">UX Skills Registry</a> are two layers of one practice. The scorecard is the operating model, how teams decide what is ready. The Registry is the tooling, what a designer installs and runs. They meet at the gap: a low-scoring dimension routes the designer to the matching runnable skill, a story-assessment skill for a thin requirement, a research skill for weak User Context.</p>
+      <p>The scorecard is the operating model and the <a class="inline" href="scaling-design-practice.html">UX Skills Registry</a> is the tooling. They meet at the gap: a low-scoring dimension routes the designer to the matching runnable skill, a story-assessment skill for a thin requirement, a research skill for weak User Context.</p>
       <p>So readiness isn't a report that gets filed. It's an intake gate that hands the designer their next concrete action, with the tool to do it already in reach.</p>
         </div>
       </details>
@@ -510,16 +503,17 @@
 /* Hero console: fetch a Jira story, think, then score and explain */
 (function(){
   var ra = document.getElementById('raConsole');
-  if (!ra) return;
+  if (!ra) { document.documentElement.classList.remove('ra-pre'); return; }
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) return;                       // keep the static, fully-scored fallback (scrollable window)
+  var replayBtn = ra.querySelector('.an-replay');
+  if (reduce) { if (replayBtn) replayBtn.hidden = true; return; }   // keep the static, fully-scored fallback (scrollable window)
 
   var body = ra.querySelector('.ra-body');
   var cmdEl = document.getElementById('raCmd');
   var logEl = document.getElementById('raLog');
   var ticket = document.getElementById('raTicket');
   var rubric = document.getElementById('raRubric');
-  var totalEl = document.getElementById('raTotal');
+  var totalEl = document.querySelector('#raTotal .ra-n');
   var cmdText = '/ux-assess "DEMO-1487"';
   var dims = [].slice.call(ra.querySelectorAll('.ra-dim'));
   var sep = ra.querySelector('.ra-sep');
@@ -537,7 +531,7 @@
     logEl.innerHTML = '';
     hideable.forEach(function(el){ if (el) { el.classList.add('ra-hide'); el.classList.remove('ra-reveal'); } });
     dims.forEach(function(d){ [].slice.call(d.querySelectorAll('.ra-pip')).forEach(function(p){ p.classList.remove('is-on'); }); });
-    if (totalEl.firstChild) totalEl.firstChild.nodeValue = '0';
+    if (totalEl) totalEl.textContent = '0';
   }
   function show(el){ if (!el) return; el.classList.remove('ra-hide'); el.classList.add('ra-reveal'); scrollEnd(); }
   function typeCmd(cb){
@@ -582,8 +576,8 @@
       show(out);
       var cur = 0;
       (function up(){
-        if (cur >= TARGET) { if (totalEl.firstChild) totalEl.firstChild.nodeValue = String(TARGET); scrollEnd(); cb(); return; }
-        cur++; if (totalEl.firstChild) totalEl.firstChild.nodeValue = String(cur); scrollEnd(); after(48, up);
+        if (cur >= TARGET) { if (totalEl) totalEl.textContent = String(TARGET); scrollEnd(); cb(); return; }
+        cur++; if (totalEl) totalEl.textContent = String(cur); scrollEnd(); after(48, up);
       })();
     });
   }
@@ -600,7 +594,7 @@
                   show(rubric);
                   after(450, function(){
                     revealDim(0, function(){
-                      after(320, function(){ showOutput(function(){ after(4800, run); }); });
+                      after(320, function(){ showOutput(function(){}); });   // play once, hold the end state
                     });
                   });
                 });
@@ -612,6 +606,9 @@
     });
   }
 
+  if (replayBtn) replayBtn.addEventListener('click', run);
+  try { reset(); }                          // start empty, so the scored state never flashes first
+  finally { document.documentElement.classList.remove('ra-pre'); }   // never leave the console hidden
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { io.disconnect(); run(); } }, { threshold: .2 });
     io.observe(ra);

@@ -28,9 +28,9 @@
     .cs-hero { padding:6.5rem 0 3.5rem; background: radial-gradient(65% 85% at 90% 4%, color-mix(in srgb, var(--green) 20%, transparent) 0%, transparent 70%), var(--bg); }
     .cs-tag { display:inline-flex; align-items:center; gap:.4rem; font-family:"72 Black",sans-serif; font-size:.74rem; font-weight:900; letter-spacing:.01em; color:var(--green); margin-bottom:1rem; }
     .cs-tag-dot { width:5px; height:5px; border-radius:50%; background:currentColor; }
-    .cs-title { font-family:"72 Black",sans-serif; font-size:clamp(2.4rem,5.5vw,4rem); line-height:1.02; letter-spacing:-.035em; margin-bottom:1.1rem; }
-    .cs-context { font-family:"72 Regular",sans-serif; font-size:1rem; color:var(--muted); margin-bottom:2.5rem; letter-spacing:.02em; }
-    .cs-summary-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:2.5rem; }
+    .cs-title { font-family:"72 Black",sans-serif; font-size:clamp(2.4rem,5.5vw,4rem); line-height:1.02; letter-spacing:-.035em; margin-bottom:1rem; }
+    .cs-context { font-family:"72 Regular",sans-serif; font-size:1rem; color:var(--muted); margin-bottom:0; letter-spacing:.02em; }
+    .cs-summary-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:2rem; }
     @media (max-width:640px){ .cs-summary-grid{ grid-template-columns:1fr; } }
     .cs-summary-cell { background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:1rem 1.1rem; }
     .cs-summary-label { font-family:"72 Black",sans-serif; font-size:.65rem; font-weight:900; color:var(--muted); margin-bottom:.35rem; }
@@ -44,18 +44,18 @@
     .cs-section p:last-child { margin-bottom:0; }
     .cs-visual { margin:2rem 0 0; border-radius:10px; overflow:hidden; border:1px solid var(--border); background:var(--bg-subtle); }
     .cs-visual img { width:100%; height:auto; display:block; }
-    .cs-caption { font-family:"72 Regular",sans-serif; font-size:.8rem; color:var(--muted); padding:.65rem 1rem; border-top:1px solid var(--border); line-height:1.5; font-style:italic; }
+    .cs-caption { font-family:"72 Regular",sans-serif; font-size:.9375rem; color:var(--muted); padding:.65rem 1rem; border-top:1px solid var(--border); line-height:1.5; font-style:italic; }
     .cs-hero-visual { margin-top:0; border-radius:10px; overflow:hidden; border:1px solid var(--border); background:#0a0e14; }
     .cs-hero-visual img { width:100%; height:auto; display:block; }
     .contribution-list { list-style:none; margin-top:.5rem; display:flex; flex-direction:column; gap:.75rem; }
     .contribution-list li { display:flex; gap:.75rem; align-items:flex-start; }
     .cont-num { flex-shrink:0; width:24px; height:24px; background:rgba(63,185,80,.15); color:var(--green); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:"72 Black",sans-serif; font-size:.7rem; font-weight:900; margin-top:.1rem; }
-    .cont-head { font-family:"72 Black",sans-serif; font-size:1.08rem; font-weight:900; color:var(--text); margin-bottom:.15rem; }
+    .cont-head { font-family:"72 Black",sans-serif; font-size:1.125rem; font-weight:900; color:var(--text); margin-bottom:.15rem; }
     .cont-body { font-family:"72 Regular",sans-serif; font-size:1rem; color:var(--muted); line-height:1.65; }
     .learning-box { background:var(--bg-card); border:1px solid rgba(63,185,80,.25); border-radius:8px; padding:1.9rem; margin-top:1rem; }
     .learning-box-label { font-family:"72 Black",sans-serif; font-size:.74rem; font-weight:900; color:var(--green); margin-bottom:.5rem; }
-    .learning-box p { font-family:"72 Regular",sans-serif; font-size:1.08rem; color:var(--muted); line-height:1.75; max-width:unset; }
-    .status-note { font-family:"72 Regular",sans-serif; font-size:.92rem; color:var(--muted); background:var(--bg-subtle); border:1px solid var(--border); border-left:3px solid var(--green); border-radius:6px; padding:.8rem 1rem; line-height:1.6; margin-top:1rem; max-width:70ch; }
+    .learning-box p { font-family:"72 Regular",sans-serif; font-size:1.125rem; color:var(--muted); line-height:1.75; max-width:unset; }
+    .status-note { font-family:"72 Regular",sans-serif; font-size:1rem; color:var(--muted); background:var(--bg-subtle); border:1px solid var(--border); border-left:3px solid var(--green); border-radius:6px; padding:.8rem 1rem; line-height:1.6; margin-top:1rem; max-width:70ch; }
     .status-note b { color:var(--text); font-family:"72 Black",sans-serif; }
     .cs-nav { border-top:1px solid var(--bg-subtle); padding:2.5rem 0; }
     .cs-nav-inner { display:flex; justify-content:space-between; gap:1rem; width:100%; }
@@ -68,8 +68,8 @@
     .sc-term { margin:2rem 0 0; background:#0a0e14; border:1px solid #30363d; border-radius:10px; overflow:hidden; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
     .sc-term-bar { display:flex; align-items:center; gap:.4rem; padding:.7rem .9rem; background:#161b22; border-bottom:1px solid #30363d; }
     .sc-term-dot { width:11px; height:11px; border-radius:50%; }
-    .sc-term-title { margin-left:.55rem; font-family:"72 Regular",sans-serif; font-size:.78rem; color:#8b949e; }
-    .sc-term-body { padding:1.1rem 1.25rem 1.35rem; font-size:.92rem; line-height:1.95; }
+    .sc-term-title { margin-left:.55rem; font-family:"72 Regular",sans-serif; font-size:.8125rem; color:#8b949e; }
+    .sc-term-body { padding:1.1rem 1.25rem 1.35rem; font-size:.9375rem; line-height:1.95; }
     .sc-term-body .l { white-space:pre-wrap; color:#c9d4de; }
     .sc-cmd { color:#e6edf3; } .sc-cmd .p { color:#3fb950; font-weight:700; }
     .sc-step { color:#8b949e; } .sc-step .a { color:#58a6ff; }
@@ -77,7 +77,7 @@
     .sc-caret { display:inline-block; width:.55em; height:1.05em; vertical-align:-.15em; background:#3fb950; margin-left:.12em; animation:scBlink 1s steps(1) infinite; }
     @keyframes scBlink { 50% { opacity:0; } }
     @media (prefers-reduced-motion: reduce) { .sc-caret { animation:none; } }
-    @media (max-width:640px){ .sc-term-body { font-size:.78rem; line-height:1.8; } }
+    @media (max-width:640px){ .sc-term-body { font-size:.8125rem; line-height:1.8; } }
     /* hero demo: router terminal + lifecycle drawn straight onto the page */
     .hero-demo { margin-top:0; display:flex; flex-direction:column; gap:1.75rem; }
     .sc-term--hero { margin:0; }
@@ -114,7 +114,7 @@
     .usl .q-box[data-node].active { stroke-opacity:1; filter:drop-shadow(0 0 5px color-mix(in srgb, var(--amber) 70%, transparent)); }
     .usl .pulse { transition:transform .55s cubic-bezier(.4,0,.2,1); }
     @media (prefers-reduced-motion: reduce){ .usl .pulse{ opacity:0; } }
-    .usl-cap { font-family:"72 Regular",sans-serif; font-size:.8rem; color:var(--muted); margin-top:.85rem; line-height:1.5; max-width:70ch; }
+    .usl-cap { font-family:"72 Regular",sans-serif; font-size:.9375rem; color:var(--muted); margin-top:.85rem; line-height:1.5; max-width:70ch; }
     /* light editorial overrides: hairline diagram, ink type, one blue highlight */
     html[data-theme="light"] .usl .g-title { font-family:var(--mono); font-weight:400; fill:var(--muted); }
     html[data-theme="light"] .usl .h { font-family:"72",sans-serif; font-weight:600; fill:var(--ink); }
@@ -165,7 +165,9 @@
     .sum-teaser { display:block; font-size:1rem; line-height:1.55; color:var(--body); max-width:70ch; }
     .cs-details-body { padding:.25rem 0 2rem; }
     .cs-details-body > .cs-visual:first-child, .cs-details-body > .sc-term:first-child { margin-top:.5rem; }
-    .cs-details-body > .proto-row { margin-top:.5rem; }
+    .cs-details-body > .proto-row { margin-top:.5rem; grid-template-columns:1fr; gap:1.25rem; }
+    .cs-details-body > .proto-row.reverse .proto-text, .cs-details-body > .proto-row.reverse .proto-stack { order:0; }
+    .cs-details-body > .proto-row .proto-text p { font-size:1.125rem; max-width:70ch; }
     /* the skill-creator caret only blinks once its block is open */
     .cs-details .sc-caret { animation-play-state:paused; }
     .cs-details[open] .sc-caret { animation-play-state:running; }
@@ -178,8 +180,8 @@
   <nav class="wrap nav" aria-label="Main">
     <a class="wordmark" href="../index.html">Stephan<br>Albrecht</a>
     <ul>
-      <li><a href="../index.html#work" aria-current="page">Work</a></li>
       <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#work" aria-current="page">Work</a></li>
       <li><a href="../index.html#more">More work</a></li>
       <li><a href="../index.html#contact">Contact</a></li>
     </ul>
@@ -195,7 +197,7 @@
     <p class="cs-context">SAP Cloud ALM UX chapter · 2024–present</p>
     <div class="cs-summary-grid">
       <div class="cs-summary-cell" data-beat="problem"><div class="cs-summary-label">What</div><div class="cs-summary-value">A registry of 28 AI-era UX skills, organized by design phase</div></div>
-      <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">Method</div><div class="cs-summary-value">A build → validate → auto-promote lifecycle, installable as a Claude Code marketplace</div></div>
+      <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">Method</div><div class="cs-summary-value">A lifecycle that builds, validates and auto-promotes skills, installable as a Claude Code marketplace</div></div>
       <div class="cs-summary-cell" data-beat="outcome"><div class="cs-summary-label">Result</div><div class="cs-summary-value">Live across the chapter, methods reused instead of re-invented; 28 skills promoted through an eval gate</div></div>
       <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">My role</div><div class="cs-summary-value">Built the registry, maintain its repo, and set up the automation that announces new skills</div></div>
     </div>
@@ -210,7 +212,7 @@
           <div class="l sc-ok">&#10003; routed &rarr; ux-agent-eval &middot; UX 15/18 &middot; D5 hard-fails 0</div>
           <div class="l sc-cmd" data-cmd="where did that skill come from?"><span class="p">$</span> <span class="t">where did that skill come from?</span></div>
           <div class="l sc-step">&#9656; installed from the <span class="r">UX Skills Registry</span> marketplace</div>
-          <div class="l sc-ok">&#10003; built &rarr; validated &rarr; auto-promoted &middot; see the lifecycle below &darr;<span class="sc-caret" id="ccCaret"></span></div>
+          <div class="l sc-ok">&#10003; built &rarr; validated &rarr; auto-promoted<span class="sc-caret" id="ccCaret"></span></div>
         </div>
       </div>
       <figure class="usl">
@@ -286,7 +288,7 @@
       <div class="cs-section-label">What I built</div>
       <h2>28 runnable skills across nine design phases, installed from one marketplace</h2>
       <p>The UX Skills Registry is a catalogue of Claude Code skills, not documents: assess a story for UX readiness, evaluate an agent's output on six dimensions, audit a UI5 view against Fiori guidelines, run an AI ethics check. Any designer gets the whole set from a slash command.</p>
-      <p>A CI gate promotes only skills that clear the bar (task pass-rate 0.75 or higher, no D5 hard fail); the rest go to quarantine. What ships is gated on evidence, not on who wrote it.</p>
+      <p>A CI gate promotes only skills that clear the bar (task pass-rate 0.75 or higher, no hard fail on trust); the rest go to quarantine. What ships is gated on evidence, not on who wrote it.</p>
       <details class="cs-details" id="authoring">
         <summary><span class="sum-label">Authoring a skill</span><span class="sum-title">The skill-creator grounds, evaluates and gates before anything ships</span><span class="sum-teaser">From draft to promoted skill in one guided loop.</span></summary>
         <div class="cs-details-body">
@@ -326,7 +328,7 @@
     <div class="cs-section" data-beat="build" id="scale">
       <div class="cs-section-label">How it scales</div>
       <h2>Scale judgment by making it reusable, not by reviewing everything</h2>
-      <p>The clearest signal it works is subtractive: a designer runs the agent-evaluation skill instead of asking me how to judge an agent; a story gets a <a href="scaling-across-ux-teams.html">UX-readiness pass</a> without a review call; a UI5 view gets a Fiori audit from the <code>ux-fiori-compliance</code> skill. Each is a method that now runs the same way for everyone, without a review call.</p>
+      <p>The clearest signal it works is subtractive: a designer runs the agent-evaluation skill instead of asking me how to judge an agent; a story gets a <a href="scaling-across-ux-teams.html">UX-readiness pass</a> without a review call; a UI5 view gets a Fiori audit from the <code>ux-fiori-compliance</code> skill. Each is a method that now runs the same way for everyone.</p>
       <details class="cs-details" id="catalogue">
         <summary><span class="sum-label">Live catalogue</span><span class="sum-title">Every skill, filterable</span><span class="sum-teaser">The registry as a list report, with identifiers redacted.</span></summary>
         <div class="cs-details-body">
@@ -346,7 +348,7 @@
       <div class="cs-section-label">Outcome &amp; status</div>
       <h2>Live across the chapter, with the registry itself as the evidence</h2>
       <p>It has an interactive catalogue and marketplace install, and it's the backbone of the agent-evaluation work in <a href="agentic-ux-practice.html#rubric">Agents you can supervise, and measuring whether it works</a>. It's ongoing practice that grows as new skills are validated.</p>
-      <p class="status-note"><b>Honest framing:</b> the impact is organisational and qualitative: adoption across the chapter, methods reused instead of re-invented. What is measurable is the gate: 28 skills live, each promoted only at a task pass-rate of 0.75 or higher with no D5 hard fail. The strongest evidence on request is the registry itself and its catalogue.</p>
+      <p class="status-note"><b>Honest framing:</b> the impact is organisational and qualitative: adoption across the chapter, methods reused instead of re-invented. What is measurable is the gate: 28 skills live, each promoted only at a task pass-rate of 0.75 or higher with no hard fail on trust. The strongest evidence on request is the registry itself and its catalogue.</p>
     </div>
 
     <div class="cs-section" data-beat="outcome" id="learned">
@@ -485,6 +487,8 @@
     await wait(SWITCH);
   }
   async function run(){
+    // reserve the static conversation's height so the shorter steps don't pull the diagram up
+    if(!body.style.minHeight) body.style.minHeight = body.offsetHeight + 'px';
     for(var i=0;i<STEPS.length;i++){ await playStep(STEPS[i]); }
     await wait(LOOP_GAP);
     run();

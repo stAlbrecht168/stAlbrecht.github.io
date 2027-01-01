@@ -63,10 +63,10 @@
     .rp .box { fill: #ffffff; stroke: #e1e5ea; stroke-width: 1; }
     .rp .hub { fill: #ffffff; stroke: #15191e; stroke-opacity: .45; stroke-width: 1; }
     .rp .out { fill: #ffffff; stroke: #005cbf; stroke-width: 1.2; }
-    .rp .h[fill] { fill: #005cbf; }
+    .rp .h.key { fill: #005cbf; }
     .rp .conn { stroke: #7a838d; stroke-opacity: .7; stroke-width: 1.2; fill: none; }
     .rp .arr { fill: #7a838d; opacity: .8; }
-    .rp-cap { font-family: "72 Regular", sans-serif; font-size: .8rem; color: var(--muted); font-style: normal; margin-top: .9rem; line-height: 1.5; max-width: 70ch; }
+    .rp-cap { font-family: "72 Regular", sans-serif; font-size: .9375rem; color: var(--muted); font-style: normal; margin-top: .9rem; line-height: 1.5; max-width: 70ch; }
     .cs-body { padding: 3.5rem 0 5rem; }
     .cs-section { margin-bottom: 3.5rem; }
     .cs-section-label {
@@ -85,9 +85,9 @@
     @media (max-width: 640px) { .insight-grid { grid-template-columns: 1fr; } }
     .insight-grid { gap: 1.5rem 2rem; }
     .insight-cell { background: transparent; border: 0; border-top: 1px solid var(--border); border-radius: 0; padding: 1rem 0 0; }
-    .insight-label { font-family: var(--mono, "72 Mono", ui-monospace, monospace); font-size: .75rem; font-weight: 400; letter-spacing: .02em; color: var(--muted); margin-bottom: .35rem; }
-    .insight-head { font-family: "72", system-ui, sans-serif; font-size: .9375rem; font-weight: 700; color: var(--text); margin-bottom: .3rem; }
-    .insight-body { font-family: "72 Regular", sans-serif; font-size: .82rem; color: var(--muted); line-height: 1.55; }
+    .insight-label { font-family: var(--mono, "72 Mono", ui-monospace, monospace); font-size: .8125rem; font-weight: 400; letter-spacing: .02em; color: var(--muted); margin-bottom: .35rem; }
+    .insight-head { font-family: "72", system-ui, sans-serif; font-size: 1.125rem; font-weight: 700; color: var(--text); margin-bottom: .3rem; }
+    .insight-body { font-family: "72 Regular", sans-serif; font-size: 1rem; color: var(--muted); line-height: 1.55; }
     .learning-box { background: var(--bg-subtle); border: 0; border-left: 1px solid #15191e; border-radius: 0; padding: 1.5rem; margin-top: 1rem; }
     .learning-box-label { font-family: "72 Black", sans-serif; font-size: .68rem; font-weight: 900; letter-spacing: .01em; color: var(--muted); margin-bottom: .5rem; }
     .learning-box p { font-family: "72 Regular", sans-serif; font-size: .9rem; color: var(--muted); line-height: 1.7; max-width: unset; }
@@ -106,16 +106,16 @@
     .cs-summary-value { font-size: .95rem; }
     .cs-body { padding: 4.5rem 0 6rem; }
     .cs-section { margin-bottom: 4.75rem; }
-    .cs-section-label { font-size: .74rem; margin-bottom: .8rem; }
+    .cs-section-label { font-size: .8125rem; margin-bottom: .8rem; }
     .cs-section h2 { font-size: clamp(1.75rem, 2.8vw, 2.4rem); line-height: 1.12; letter-spacing: -.025em; margin-bottom: 1.1rem; }
-    .cs-section p { font-size: 1.18rem; line-height: 1.75; max-width: 70ch; }
-    .cs-caption { font-size: .8rem; }
+    .cs-section p { font-size: 1.125rem; line-height: 1.75; max-width: 70ch; }
+    .cs-caption { font-size: .9375rem; }
     .cont-head { font-size: 1.08rem; }
     .cont-body { font-size: 1rem; line-height: 1.65; }
     .learning-box { padding: 1.9rem; }
-    .learning-box-label { font-size: .74rem; }
+    .learning-box-label { font-size: .8125rem; }
     .learning-box p { font-size: 1.08rem; line-height: 1.75; }
-    .cs-nav-title { font-size: 1.1rem; } .cs-nav-direction { font-size: .72rem; }
+    .cs-nav-title { font-size: 1.1rem; } .cs-nav-direction { font-size: .8125rem; }
   </style>
   <link rel="stylesheet" href="../theme.css">
   <link rel="stylesheet" href="../detail.css">
@@ -141,6 +141,7 @@
     .cs-details-body { padding:.25rem 0 2rem; }
     .cs-details-body > .cs-visual:first-child { margin-top:.5rem; }
     .cs-details-body > .insight-grid:first-child { margin-top:.25rem; }
+    .cs-details-body > p.after-grid { margin-top:1.5rem; }
     @media (prefers-reduced-motion: reduce){ .cs-details > summary::after, .sum-title { transition:none; } }
   </style>
 </head>
@@ -150,8 +151,8 @@
   <nav class="wrap nav" aria-label="Main">
     <a class="wordmark" href="../index.html">Stephan<br>Albrecht</a>
     <ul>
-      <li><a href="../index.html#work" aria-current="page">Work</a></li>
       <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#work" aria-current="page">Work</a></li>
       <li><a href="../index.html#more">More work</a></li>
       <li><a href="../index.html#contact">Contact</a></li>
     </ul>
@@ -174,17 +175,17 @@
     </div>
     <figure class="rp-hero rp">
       <svg viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="rp-title">
-        <title id="rp-title">Three research modes - contextual inquiry, discovery workshops, and validation (usability and concept testing) - feed one evidence synthesis, which informs product direction.</title>
+        <title id="rp-title">Contextual inquiry, discovery workshops and validation through usability and concept testing feed one evidence synthesis, which informs product direction.</title>
         <!-- input modes -->
         <rect class="box" x="10" y="24" width="146" height="40" rx="20"/>
         <text class="h" x="83" y="43" text-anchor="middle" font-size="8.5">Contextual inquiry</text>
         <text class="s" x="83" y="55" text-anchor="middle" font-size="7">in the field</text>
         <rect class="box" x="10" y="80" width="146" height="40" rx="20"/>
         <text class="h" x="83" y="99" text-anchor="middle" font-size="8.5">Discovery workshops</text>
-        <text class="s" x="83" y="111" text-anchor="middle" font-size="7">plan &middot; run &middot; capture</text>
+        <text class="s" x="83" y="111" text-anchor="middle" font-size="7">plan, run and capture</text>
         <rect class="box" x="10" y="136" width="146" height="40" rx="20"/>
         <text class="h" x="83" y="155" text-anchor="middle" font-size="8.5">Validation</text>
-        <text class="s" x="83" y="167" text-anchor="middle" font-size="7">usability &middot; concept</text>
+        <text class="s" x="83" y="167" text-anchor="middle" font-size="7">usability and concept</text>
         <!-- converging connectors -->
         <path class="conn" d="M156,44 C186,44 176,90 206,90"/>
         <polygon class="arr" points="200,87 206,90 200,93"/>
@@ -193,18 +194,18 @@
         <path class="conn" d="M156,156 C186,156 176,110 206,110"/>
         <polygon class="arr" points="200,107 206,110 200,113"/>
         <!-- synthesis hub -->
-        <rect class="hub" x="206" y="76" width="96" height="48" rx="24"/>
+        <rect class="hub" x="206" y="76" width="96" height="48" rx="14"/>
         <text class="h" x="254" y="97" text-anchor="middle" font-size="8.5">Synthesis</text>
         <text class="s" x="254" y="110" text-anchor="middle" font-size="7">evidence, traceable</text>
         <!-- hub to outcome -->
         <line class="conn" x1="302" y1="100" x2="350" y2="100"/>
         <polygon class="arr" points="344,97 350,100 344,103"/>
         <!-- outcome -->
-        <rect class="out" x="350" y="78" width="120" height="44" rx="22"/>
+        <rect class="out" x="350" y="78" width="120" height="44" rx="14"/>
         <text class="h" x="410" y="96" text-anchor="middle" font-size="8.5">Product</text>
         <text class="h" x="410" y="109" text-anchor="middle" font-size="8.5">direction</text>
       </svg>
-      <figcaption class="rp-cap">The throughline across every project: whichever method fits the question, the point is evidence that changes what the team decides to build, not only how a screen looks.</figcaption>
+      <figcaption class="rp-cap">Three research modes, chosen to fit the question, feed one traceable synthesis that informs product direction.</figcaption>
     </figure>
   </div>
 </section>
@@ -215,7 +216,7 @@
     <div class="cs-section" data-beat="problem" id="throughline">
       <div class="cs-section-label">The throughline</div>
       <h2>Research earns its place when it changes what a team decides to build</h2>
-      <p>Across seventeen years and a lot of domains, one belief holds the practice together: research matters when it changes what a team builds, not only how a screen looks. The method is chosen to fit the question in front of it, never the other way round.</p>
+      <p>Across seventeen years and a lot of domains, that belief holds the practice together. The method is chosen to fit the question in front of it, never the other way round.</p>
       <p>So I move between modes deliberately. Contextual inquiry when the constraints that matter live in the environment. Discovery workshops when I need the real as-is process before anyone argues about features. Usability testing and concept validation when a design is concrete enough to put in front of users and find out where it actually breaks.</p>
     </div>
 
@@ -253,15 +254,15 @@
       <h2>The findings turned a porting question into a product question</h2>
       <p>I presented the field research to the product team as a structured synthesis: operating constraints mapped to specific software failure modes, with what it would cost to retrofit the existing product versus design for field use from the ground up. It reframed the question from "can we port the existing software to a tablet?" to "what does field-service software actually need to be, and is that a different product?"</p>
       <figure class="rp-synth rp">
-        <svg viewBox="0 0 480 210" role="img" aria-label="Field synthesis: four operating-environment constraints, gloved use, time pressure, in-vehicle operation, and parallel task load, map to software failure modes, which reframe the product direction from 'port the software to a tablet?' to 'is field service a different product?'">
+        <svg viewBox="0 0 480 210" role="img" aria-label="Field synthesis: four operating-environment constraints, gloved use, road-closure windows, in-vehicle operation, and parallel task load, map to software failure modes, which reframe the product direction from 'port the software to a tablet?' to 'is field service a different product?'">
           <rect class="box" x="6" y="14" width="122" height="30" rx="15"/>
-          <text class="s" x="67" y="33" text-anchor="middle" font-size="8.5">Gloved use</text>
+          <text class="h" x="67" y="33" text-anchor="middle" font-size="8.5">Gloved use</text>
           <rect class="box" x="6" y="54" width="122" height="30" rx="15"/>
-          <text class="s" x="67" y="73" text-anchor="middle" font-size="8.5">Time pressure</text>
+          <text class="h" x="67" y="73" text-anchor="middle" font-size="8.5">Road-closure windows</text>
           <rect class="box" x="6" y="94" width="122" height="30" rx="15"/>
-          <text class="s" x="67" y="113" text-anchor="middle" font-size="8.5">In-vehicle</text>
+          <text class="h" x="67" y="113" text-anchor="middle" font-size="8.5">In-vehicle operation</text>
           <rect class="box" x="6" y="134" width="122" height="30" rx="15"/>
-          <text class="s" x="67" y="153" text-anchor="middle" font-size="8.5">Parallel load</text>
+          <text class="h" x="67" y="153" text-anchor="middle" font-size="8.5">Parallel task load</text>
           <text class="s" x="67" y="178" text-anchor="middle" font-size="7" opacity=".7">field constraints</text>
           <path class="conn" d="M128,29 C160,29 158,96 190,99"/>
           <polygon class="arr" points="184,96 190,99 184,102"/>
@@ -282,7 +283,7 @@
           <text class="s" x="402" y="107" text-anchor="middle" font-size="8.5" text-decoration="line-through">"port to a tablet?"</text>
           <path class="conn" d="M402,113 V125"/>
           <polygon class="arr" points="399,119 402,125 405,119"/>
-          <text class="h" x="402" y="143" text-anchor="middle" font-size="9" fill="var(--amber)">"a different product?"</text>
+          <text class="h key" x="402" y="143" text-anchor="middle" font-size="9">"a different product?"</text>
         </svg>
         <figcaption class="rp-cap">The field synthesis shown back to the product team. Reconstructed for this portfolio from the original project methodology; product-specific details omitted.</figcaption>
       </figure>
@@ -320,28 +321,28 @@
           <div class="insight-body">Findings ship as stakeholder decks and reports in English and German, grounded in evidence rather than opinion, so product and engineering can act on them directly.</div>
         </div>
       </div>
-      <p style="margin-top:1.25rem;">Structured this way, discovery compounds. Each engagement adds to a shared memory of pains, personas, and opportunities, so the next workshop starts from what the last one learned instead of from a blank page.</p>
+      <p class="after-grid">Structured this way, discovery compounds. Each engagement adds to a shared memory of pains, personas, and opportunities, so the next workshop starts from what the last one learned instead of from a blank page.</p>
         </div>
       </details>
       <details class="cs-details" id="usability">
-        <summary><span class="sum-label">Usability testing</span><span class="sum-title">Moderated depth, broad reach, honest claims</span><span class="sum-teaser">How the study keeps task evidence, demo sentiment and participant data honest.</span></summary>
+        <summary><span class="sum-label">Usability testing</span><span class="sum-title">Planning and running a customer usability study</span><span class="sum-teaser">How the study separates task evidence from demo sentiment and protects participant data.</span></summary>
         <div class="cs-details-body">
       <p>The questions are framed before anyone books a session: who needs the capability, where they expect to find it, whether they can finish the core tasks without help, and what blocks adoption.</p>
       <div class="insight-grid">
         <div class="insight-cell">
           <div class="insight-label">Depth</div>
-          <div class="insight-head">Moderated 1:1 sessions</div>
+          <div class="insight-head">Moderated one-to-one sessions</div>
           <div class="insight-body">Product and engineering observe. Task outcomes are captured as unaided, assisted, or not completed, so "it went fine" is never the unit of evidence.</div>
         </div>
         <div class="insight-cell">
           <div class="insight-label">Reach</div>
           <div class="insight-head">Demo plus live survey</div>
-          <div class="insight-body">The live UserZoom survey gathers broad directional feedback, extending signal well beyond the few people you can sit with one to one.</div>
+          <div class="insight-body">The live UserZoom survey gathers broad directional feedback, extending signal well beyond the few people you can sit with one-to-one.</div>
         </div>
         <div class="insight-cell">
           <div class="insight-label">Separation</div>
           <div class="insight-head">Evidence vs. reaction</div>
-          <div class="insight-body">Hands-on task performance and demo sentiment are reported separately. A well-received demo is directional signal, not proof that a task succeeded, and a per-method "intended evidence vs. limits" table keeps the claims honest.</div>
+          <div class="insight-body">Hands-on task performance and demo sentiment are reported separately. A well-received demo is directional signal, not proof that a task succeeded, and a per-method "intended evidence vs. limits" table keeps each claim within what its method can show.</div>
         </div>
         <div class="insight-cell">
           <div class="insight-label">Benchmark</div>
@@ -349,7 +350,7 @@
           <div class="insight-body">Where a benchmark helps, I use a standardized one. In earlier usability work a System Usability Scale score of 74, placed on an acceptability scale, gave a defensible read rather than a subjective "it felt fine."</div>
         </div>
       </div>
-      <p style="margin-top:1.25rem;">This study runs as a planning-and-evidence workspace of working drafts, not approved outcomes, so what I am showing is how I plan and run it, not a results headline. Participant data gets the same care: participant IDs instead of names, no raw recordings or transcripts in the planning repo, and consent and retention confirmed before any session.</p>
+      <p class="after-grid">This study runs as a planning-and-evidence workspace of working drafts, not approved outcomes, so what I am showing is how I plan and run it, not a results headline. Participant data gets the same care: participant IDs instead of names, no raw recordings or transcripts in the planning repo, and consent and retention confirmed before any session.</p>
         </div>
       </details>
       <details class="cs-details" id="concept">
@@ -358,19 +359,19 @@
       <p>Concept validation sits after ideation and before engineering commits to a solution. It treats a design concept as a hypothesis: put a concept or early prototype in front of real users on a working system, watch where it breaks or confuses, and let that evidence decide whether to build, revise, or drop it. A few sessions now cost far less than a release later.</p>
       <figure class="rp-synth rp">
         <svg viewBox="0 0 480 150" role="img" aria-label="Concept validation loop: a concept is a hypothesis, tested with users on a real system; the evidence drives a decision to build, revise, or drop, and the same discipline is used to validate the measure, not only the design.">
-          <rect class="box" x="8" y="52" width="118" height="46" rx="22"/>
+          <rect class="box" x="8" y="52" width="118" height="46" rx="23"/>
           <text class="h" x="67" y="72" text-anchor="middle" font-size="8.5">Concept</text>
           <text class="s" x="67" y="84" text-anchor="middle" font-size="7">a hypothesis</text>
           <line class="conn" x1="126" y1="75" x2="176" y2="75"/>
           <polygon class="arr" points="170,72 176,75 170,78"/>
-          <rect class="hub" x="176" y="49" width="130" height="52" rx="16"/>
+          <rect class="hub" x="176" y="49" width="130" height="52" rx="14"/>
           <text class="h" x="241" y="70" text-anchor="middle" font-size="8.5">Test with users</text>
           <text class="s" x="241" y="83" text-anchor="middle" font-size="6.8">moderated tasks, real system</text>
           <line class="conn" x1="306" y1="75" x2="356" y2="75"/>
           <polygon class="arr" points="350,72 356,75 350,78"/>
           <rect class="out" x="356" y="51" width="116" height="48" rx="14"/>
           <text class="h" x="414" y="71" text-anchor="middle" font-size="8.5">Decide</text>
-          <text class="s" x="414" y="84" text-anchor="middle" font-size="7">build &middot; revise &middot; drop</text>
+          <text class="s" x="414" y="84" text-anchor="middle" font-size="7">build, revise or drop</text>
           <text class="s" x="241" y="126" text-anchor="middle" font-size="7" opacity=".75">the same discipline validates the measure, not only the design</text>
         </svg>
         <figcaption class="rp-cap">When a team scores quality with a rubric, that rubric is itself expert judgment, so the measure needs calibrating against real behaviour before anyone trusts the number. I set up that study for the agent-output rubric; see <a href="agentic-ux-practice.html#validation" style="color:var(--accent);text-decoration:underline;">validating the agent-output rubric against real users</a>.</figcaption>
@@ -381,9 +382,8 @@
 
     <div class="cs-section" data-beat="outcome" id="learned">
       <div class="cs-section-label">What I've learned</div>
-      <h2>Reflections</h2>
+      <h2>Research changes what the team believes</h2>
       <div class="learning-box">
-        <div class="learning-box-label">Research changes what the team believes</div>
         <ul class="learning-list">
           <li>The outcome that matters most is rarely the list of usability fixes; it is the shift in how a team understands the problem they are actually solving.</li>
           <li>The cable-test reframing turned an implementation question into a product strategy question, which a usability audit of the existing software never could have.</li>

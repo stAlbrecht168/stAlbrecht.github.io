@@ -71,7 +71,7 @@
     .dim-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .85rem; margin-top: .75rem; margin-bottom: 1.5rem; }
     @media (max-width: 640px) { .dim-grid { grid-template-columns: 1fr; } }
     .dim-cell { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; border-left: 3px solid var(--purple); }
-    .dim-num { font-family: "72 Black", sans-serif; font-size: .68rem; font-weight: 900; color: var(--purple); margin-bottom: .3rem; letter-spacing: .04em; }
+    .dim-num { font-family: "72 Black", sans-serif; font-size: .8125rem; font-weight: 900; color: var(--purple); margin-bottom: .3rem; letter-spacing: .04em; }
     .dim-head { font-family: "72 Black", sans-serif; font-size: .875rem; font-weight: 900; color: var(--text); margin-bottom: .3rem; }
     .dim-body { font-family: "72 Regular", sans-serif; font-size: .82rem; color: var(--muted); line-height: 1.55; }
     .learning-box { background: var(--bg-card); border: 1px solid rgba(188,140,255,.25); border-radius: 8px; padding: 1.5rem; margin-top: 1rem; }
@@ -115,33 +115,19 @@
     .dim-body { font-size: 1.05rem; }
     /* skill pipeline, github-style (matches calm-ux-strategy) */
     .skill-flow { position:relative; display:flex; flex-direction:column; align-items:stretch; gap:1.1rem; margin:2.25rem 0 .9rem; padding-left:40px; }
-    .skill-flow::before { content:""; position:absolute; left:7px; top:var(--dot-y,28px); width:10px; height:10px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 4px color-mix(in srgb, var(--blue) 18%, transparent); opacity:0; z-index:2; transition:top .55s cubic-bezier(.65,0,.35,1), opacity .3s ease; }
-    .skill-flow.rail-on::before { opacity:1; }
-    .skill-flow.rail-reset::before { transition-property:opacity; }
-    @media (prefers-reduced-motion: reduce){ .skill-flow::before { display:none; } }
     .sf-stage { position:relative; background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:1.3rem 1.4rem; display:flex; flex-direction:column; align-items:stretch; gap:1rem; transition:border-color .35s ease, box-shadow .35s ease; }
     .sf-stage::before { content:""; position:absolute; left:-36px; top:20px; width:16px; height:16px; border-radius:50%; background:var(--bg-card); border:2px solid var(--border); box-sizing:border-box; z-index:1; transition:border-color .35s ease, background .35s ease, box-shadow .35s ease; }
     .sf-stage:not(:last-child)::after { content:""; position:absolute; left:-29px; top:28px; width:2px; height:calc(100% + 1.1rem); background:var(--border); z-index:0; }
-    .sf-stage.active { border-color:color-mix(in srgb, var(--blue) 50%, var(--border)); box-shadow:0 0 0 1px color-mix(in srgb, var(--blue) 24%, transparent); }
-    .sf-stage.active::before { border-color:var(--blue); background:var(--blue); box-shadow:0 0 0 4px color-mix(in srgb, var(--blue) 16%, transparent); }
     .sf-stage-text { display:flex; flex-direction:column; gap:.45rem; }
     .sf-step { font-family:"72 Black",sans-serif; font-size:.72rem; font-weight:900; letter-spacing:.06em; color:var(--muted); }
-    .sf-stage.active .sf-step { color:var(--blue); }
     .sf-title { font-family:"72 Black",sans-serif; font-size:1.2rem; color:var(--text); letter-spacing:-.015em; line-height:1.2; }
     .sf-body { font-family:"72 Regular",sans-serif; font-size:1rem; color:var(--muted); line-height:1.55; margin:0; max-width:unset; }
-    .sf-tags { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.15rem; }
-    .sf-tag { font-family:"72 Regular",sans-serif; font-size:.72rem; color:var(--text); background:var(--bg-subtle); border:1px solid var(--border); border-radius:20px; padding:.2rem .55rem; white-space:nowrap; }
     .sf-visual { width:100%; }
     .sf-file { border:1px solid var(--border); border-radius:8px; overflow:hidden; background:var(--bg); }
     .sf-file-bar { display:flex; align-items:center; gap:.4rem; padding:.4rem .6rem; border-bottom:1px solid var(--border); background:var(--bg-subtle); }
-    .sf-file-dot { width:8px; height:8px; border-radius:50%; background:var(--border); }
-    .sf-file-dot.r { background:#ff5f56; } .sf-file-dot.y { background:#ffbd2e; } .sf-file-dot.g { background:#27c93f; }
-    .sf-file-name { margin-left:.35rem; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.72rem; color:var(--muted); }
+    .sf-file-name { font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.72rem; color:var(--muted); }
     .sf-src { margin:0; padding:.7rem .85rem; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.78rem; line-height:1.7; color:var(--text); white-space:pre-wrap; word-break:break-word; }
     .sf-k { color:var(--blue); } .sf-str { color:var(--green); } .sf-dim { color:var(--muted); }
-    .sf-stage.is-meta.active { border-color:color-mix(in srgb, var(--amber) 55%, var(--border)); box-shadow:0 0 0 1px color-mix(in srgb, var(--amber) 26%, transparent); }
-    .sf-stage.is-meta.active::before { border-color:var(--amber); background:var(--amber); box-shadow:0 0 0 4px color-mix(in srgb, var(--amber) 18%, transparent); }
-    .sf-stage.is-meta.active .sf-step { color:var(--amber); }
     .sf-stage.is-meta .sf-k { color:var(--amber); }
     @media (max-width:640px){ .sf-src { font-size:.72rem; } }
     /* evidence beat: the process, measured */
@@ -185,7 +171,7 @@
     @keyframes cliBlink { 50% { opacity:0; } }
     @media (prefers-reduced-motion: reduce) { .cli-line { opacity:1; transform:none; transition:none; } .cli-caret { animation:none; } }
     /* light editorial pass: flat hairline panels, one blue accent, homepage terminal palette */
-    html[data-theme="light"] .cs-hero-term { background:#15191e; border-color:#15191e; border-radius:12px; box-shadow:none; }
+    html[data-theme="light"] .cs-hero-term { background:#15191e; border-color:#15191e; border-radius:6px; box-shadow:none; }
     html[data-theme="light"] .cli { background:#15191e; color:#d5dbe2; font-family:var(--mono); }
     html[data-theme="light"] .cli-dot { background:#4a535e !important; width:8px; height:8px; }
     html[data-theme="light"] .cli-bar { gap:.35rem; }
@@ -194,25 +180,16 @@
     html[data-theme="light"] .cli-warn { color:#e3c06b; }
     html[data-theme="light"] .cli-info { color:#8fb8e6; }
     html[data-theme="light"] .cli-caret { background:#d5dbe2; }
-    html[data-theme="light"] .skill-flow::before { box-shadow:none; }
-    html[data-theme="light"] .sf-stage { background:#fff; border-color:var(--line); border-radius:6px; box-shadow:none; }
+    html[data-theme="light"] .sf-stage { background:none; border:0; border-radius:0; box-shadow:none; padding:0; }
+    html[data-theme="light"] .sf-stage::before { top:2px; }
+    html[data-theme="light"] .sf-stage:not(:last-child)::after { top:10px; }
     html[data-theme="light"] .sf-stage::before { background:#fff; border-color:var(--line); }
     html[data-theme="light"] .sf-stage:not(:last-child)::after { background:var(--line); }
-    html[data-theme="light"] .sf-stage.active,
-    html[data-theme="light"] .sf-stage.is-meta.active { border-color:var(--ink); box-shadow:none; }
-    html[data-theme="light"] .sf-stage.active::before,
-    html[data-theme="light"] .sf-stage.is-meta.active::before { border-color:var(--accent); background:var(--accent); box-shadow:none; }
     html[data-theme="light"] .sf-step { font-family:var(--mono); font-weight:400; font-size:.8125rem; letter-spacing:.02em; color:var(--muted); }
-    html[data-theme="light"] .sf-stage.active .sf-step,
-    html[data-theme="light"] .sf-stage.is-meta.active .sf-step { color:var(--accent); }
     html[data-theme="light"] .sf-title { font-weight:600; color:var(--ink); }
     html[data-theme="light"] .sf-body { color:var(--body); }
-    html[data-theme="light"] .sf-tags { gap:.25rem 1.1rem; }
-    html[data-theme="light"] .sf-tag { font-family:var(--mono); font-size:.75rem; letter-spacing:.02em; color:var(--muted); background:none; border:0; border-radius:0; padding:0; }
     html[data-theme="light"] .sf-file { background:#fff; border-color:var(--line); border-radius:4px; }
     html[data-theme="light"] .sf-file-bar { background:var(--band); border-bottom-color:var(--line); }
-    html[data-theme="light"] .sf-file-dot, html[data-theme="light"] .sf-file-dot.r,
-    html[data-theme="light"] .sf-file-dot.y, html[data-theme="light"] .sf-file-dot.g { background:#c9cfd6; }
     html[data-theme="light"] .sf-file-name, html[data-theme="light"] .sf-src { font-family:var(--mono); }
     html[data-theme="light"] .sf-src { color:var(--ink); }
     html[data-theme="light"] .sf-k, html[data-theme="light"] .sf-stage.is-meta .sf-k { color:var(--accent); }
@@ -262,7 +239,7 @@
     .ec-count { margin-left:auto; font-family:"72 Bold",sans-serif; font-size:.72rem; color:var(--muted); white-space:nowrap; }
     .ec-count-n { font-family:"72 Black",sans-serif; color:var(--green); font-variant-numeric:tabular-nums; }
     .ec-body { display:grid; grid-template-columns:172px 1fr; min-height:304px; }
-    @media (max-width:640px){ .ec-body { grid-template-columns:1fr; min-height:0; } .ec-queue{ display:none; } }
+    @media (max-width:640px){ .ec-body { grid-template-columns:1fr; min-height:17rem; } .ec-queue{ display:none; } }
     .ec-queue { list-style:none; margin:0; padding:1.1rem .9rem; border-right:1px solid var(--border); display:flex; flex-direction:column; gap:.6rem; }
     .ec-queue li { position:relative; font-family:"72 Regular",sans-serif; font-size:.82rem; color:var(--faint); padding-left:1.4rem; transition:color .3s ease; }
     .ec-queue li::before { content:""; position:absolute; left:0; top:.26rem; width:10px; height:10px; border-radius:50%; border:1.5px solid var(--border); box-sizing:border-box; transition:border-color .3s ease, background .3s ease, box-shadow .3s ease; }
@@ -278,7 +255,7 @@
     .ec-field { display:flex; flex-direction:column; gap:.4rem; }
     .ec-field-label { font-family:"72 Black",sans-serif; font-size:.6rem; font-weight:900; letter-spacing:.05em; color:var(--muted); }
     .ec-field-label em { font-style:normal; color:var(--faint); font-family:"72 Regular",sans-serif; letter-spacing:0; }
-    .ec-prompt { font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.9rem; color:var(--text); line-height:1.5; margin:0; min-height:1.35em; }
+    .ec-prompt { font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.9rem; color:var(--text); line-height:1.5; margin:0; min-height:3em; }
     .ec-resp { display:flex; flex-direction:column; gap:.42rem; }
     .ec-resp span { height:9px; border-radius:5px; background:linear-gradient(90deg,var(--bg-subtle),color-mix(in srgb,var(--faint) 32%,var(--bg-subtle)),var(--bg-subtle)); background-size:200% 100%; opacity:0; transform:translateX(-6px); transition:opacity .5s ease, transform .5s ease; }
     .ec-resp span:nth-child(1){width:93%;} .ec-resp span:nth-child(2){width:72%;} .ec-resp span:nth-child(3){width:84%;}
@@ -352,6 +329,8 @@
     .cs-details-body > .cs-visual:first-child { margin-top:.5rem; }
     .cs-details-body > .skill-flow:first-child { margin-top:.75rem; }
     @media (prefers-reduced-motion: reduce){ .cs-details > summary::after, .sum-title { transition:none; } }
+    body { overflow-x:clip; }
+    .cs-section p a { text-decoration:underline; text-underline-offset:2px; }
   </style>
 </head>
 <body>
@@ -360,8 +339,8 @@
   <nav class="wrap nav" aria-label="Main">
     <a class="wordmark" href="../index.html">Stephan<br>Albrecht</a>
     <ul>
-      <li><a href="../index.html#work" aria-current="page">Work</a></li>
       <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#work" aria-current="page">Work</a></li>
       <li><a href="../index.html#more">More work</a></li>
       <li><a href="../index.html#contact">Contact</a></li>
     </ul>
@@ -420,22 +399,18 @@
       <p>How much should the person see and control right now? The question comes back at every turn, for any agent, and these four recurring decisions answer it.</p>
       <div class="dim-grid">
         <div class="dim-cell">
-          <div class="dim-num">01</div>
           <div class="dim-head">Make the work visible</div>
           <div class="dim-body">Every risk comes back with its drivers and a link to the source the agent read it from, so the lead is checking reasoning, not taking a verdict on faith.</div>
         </div>
         <div class="dim-cell">
-          <div class="dim-num">02</div>
           <div class="dim-head">Gate control at the point of consequence</div>
           <div class="dim-body">Asking is free. The moment it turns into an action, reassign, notify, change a status, the agent shows exactly what it will do and to whom, and waits for approval.</div>
         </div>
         <div class="dim-cell">
-          <div class="dim-num">03</div>
           <div class="dim-head">Signal uncertainty</div>
           <div class="dim-body">A risk grounded in a hard date reads differently from one inferred from thin signals; when the evidence is sparse the agent says so and hands the call back.</div>
         </div>
         <div class="dim-cell">
-          <div class="dim-num">04</div>
           <div class="dim-head">Keep errors reversible</div>
           <div class="dim-body">Everything the agent does through a gate is inspectable and undoable afterward, so approving is low-stakes and the lead stays in a fast loop with it.</div>
         </div>
@@ -449,17 +424,16 @@
       <details class="cs-details" id="skills">
         <summary><span class="sum-label">The two skills and the rubric</span><span class="sum-title">What each skill does, with an excerpt from its SKILL.md</span><span class="sum-teaser">Summary-first drafting, a per-turn audit with line-level fixes, and a shared rubric with a trust hard-fail.</span></summary>
         <div class="cs-details-body">
-      <div class="skill-flow" aria-label="The review loop: three skills that write, audit, and score each reply">
+      <div class="skill-flow" aria-label="The review loop: two skills that write and audit each reply, and the rubric that scores it">
         <div class="sf-stage">
           <div class="sf-stage-text">
-            <span class="sf-step">01 · Write</span>
+            <span class="sf-step">Step 1</span>
             <span class="sf-title">Write the reply</span>
             <p class="sf-body">Drafts each answer summary-first: the answer, then grouped detail, then an explicit next action. The "how" stays out unless the person asks.</p>
-            <div class="sf-tags"><span class="sf-tag">Summary-first</span><span class="sf-tag">Grouped detail</span><span class="sf-tag">Next action</span></div>
           </div>
           <div class="sf-visual">
             <div class="sf-file">
-              <div class="sf-file-bar"><span class="sf-file-dot r"></span><span class="sf-file-dot y"></span><span class="sf-file-dot g"></span><span class="sf-file-name">conversation-writing/SKILL.md</span></div>
+              <div class="sf-file-bar"><span class="sf-file-name">conversation-writing/SKILL.md</span></div>
               <pre class="sf-src" aria-label="Excerpt of the conversation-writing skill"><span class="sf-dim">---</span>
 <span class="sf-k">name:</span> conversation-writing
 <span class="sf-k">description:</span> <span class="sf-dim">&gt;</span>
@@ -476,14 +450,13 @@
         </div>
         <div class="sf-stage">
           <div class="sf-stage-text">
-            <span class="sf-step">02 · Audit</span>
+            <span class="sf-step">Step 2</span>
             <span class="sf-title">Audit the turn</span>
             <p class="sf-body">Checks the draft against those writing principles and reports findings with line-level fixes before anything is shown.</p>
-            <div class="sf-tags"><span class="sf-tag">Per-turn checks</span><span class="sf-tag">Line-level fixes</span></div>
           </div>
           <div class="sf-visual">
             <div class="sf-file">
-              <div class="sf-file-bar"><span class="sf-file-dot r"></span><span class="sf-file-dot y"></span><span class="sf-file-dot g"></span><span class="sf-file-name">conversation-review/SKILL.md</span></div>
+              <div class="sf-file-bar"><span class="sf-file-name">conversation-review/SKILL.md</span></div>
               <pre class="sf-src" aria-label="Excerpt of the conversation-review skill"><span class="sf-dim">---</span>
 <span class="sf-k">name:</span> conversation-review
 <span class="sf-k">description:</span> <span class="sf-dim">&gt;</span>
@@ -500,14 +473,13 @@
         </div>
         <div class="sf-stage">
           <div class="sf-stage-text">
-            <span class="sf-step">03 · Score</span>
+            <span class="sf-step">Step 3</span>
             <span class="sf-title">Hold it to the rubric</span>
-            <p class="sf-body">Holds every reply to a shared UX rubric with a trust hard-fail. It is the same rubric that measures the result further down: <a href="#rubric" style="color:var(--blue);text-decoration:underline;text-underline-offset:2px;">six dimensions, 18 points</a>.</p>
-            <div class="sf-tags"><span class="sf-tag">Shared rubric</span><span class="sf-tag">Trust hard-fail</span><span class="sf-tag">Caught before ship</span></div>
+            <p class="sf-body">Holds every reply to a shared UX rubric with a trust hard-fail. It is the same rubric that measures the result further down: <a href="#rubric">six dimensions, 18 points</a>.</p>
           </div>
           <div class="sf-visual">
             <div class="sf-file">
-              <div class="sf-file-bar"><span class="sf-file-dot r"></span><span class="sf-file-dot y"></span><span class="sf-file-dot g"></span><span class="sf-file-name">ux-agent-eval/SKILL.md</span></div>
+              <div class="sf-file-bar"><span class="sf-file-name">ux-agent-eval/SKILL.md</span></div>
               <pre class="sf-src" aria-label="Excerpt of the ux-agent-eval skill"><span class="sf-dim">---</span>
 <span class="sf-k">name:</span> ux-agent-eval
 <span class="sf-k">description:</span> <span class="sf-dim">&gt;</span>
@@ -523,7 +495,7 @@
       </div>
         </div>
       </details>
-      <p>I didn't hand-write those skills; my skill-creator did, which is its own story in <a href="scaling-design-practice.html" style="color:var(--blue);text-decoration:underline;text-underline-offset:2px;">A shared UX Skills Registry</a>.</p>
+      <p>I didn't hand-write those skills; my skill-creator did, which is its own story in <a href="scaling-design-practice.html">A shared UX Skills Registry</a>.</p>
     </div>
 
     <div class="cs-section" data-beat="build">
@@ -539,13 +511,13 @@
     <div class="cs-section" data-beat="approach" id="rubric">
       <div class="cs-section-label">The rubric</div>
       <h2>Six UX dimensions, 18 points, and a trust score of 0 fails the response</h2>
-      <p>The mock shows the method on invented data. Whether it helps real agents needs an instrument, so the scorer from the review loop, <code>ux-agent-eval</code>, became one: a rubric I authored that scores any agent prompt-and-response on six dimensions, 0 to 3 each. Each is a distinct quality axis, so scoring one doesn't contaminate another:</p>
+      <p>The mock shows the method on invented data. Whether it helps real agents needs an instrument, so the scorer from the review loop, <code>ux-agent-eval</code>, became one: a rubric I authored that scores any agent prompt-and-response on six dimensions, 0–3 each. Each is a distinct quality axis, so scoring one doesn't contaminate another:</p>
       <div class="dim-grid">
         <div class="dim-cell"><div class="dim-num">D1</div><div class="dim-head">Intent alignment</div><div class="dim-body">Does the output address the real user goal, not just the literal query?</div></div>
         <div class="dim-cell"><div class="dim-num">D2</div><div class="dim-head">Output completeness</div><div class="dim-body">Is everything needed to act present, without padding that adds load?</div></div>
         <div class="dim-cell"><div class="dim-num">D3</div><div class="dim-head">Structural &amp; format accuracy</div><div class="dim-body">Is it in a form that fits the use, scannable vs. narrative, right granularity?</div></div>
         <div class="dim-cell"><div class="dim-num">D4</div><div class="dim-head">Clarity &amp; cognitive load</div><div class="dim-body">Can the user act without heavy interpretation? Are decisions disambiguated?</div></div>
-        <div class="dim-cell hardfail"><div class="dim-num">D5 · hard-fail</div><div class="dim-head">Trust &amp; reliability</div><div class="dim-body">Is confidence signalled honestly? A score of 0 here is a hard fail, whatever the rest.</div></div>
+        <div class="dim-cell hardfail"><div class="dim-num">D5 (hard-fail)</div><div class="dim-head">Trust &amp; reliability</div><div class="dim-body">Is confidence signalled honestly? A score of 0 here is a hard fail, whatever the rest.</div></div>
         <div class="dim-cell"><div class="dim-num">D6</div><div class="dim-head">Interaction efficiency</div><div class="dim-body">How many steps to act? Could safe parts be automated while keeping control?</div></div>
       </div>
       <p>It also carries seven functional benchmark categories (discovery, correctness, error handling, unsupported requests, complexity handling, bulk handling, explainability), so a run probes the agent across the situations that actually matter.</p>
@@ -592,10 +564,10 @@
           <path class="conn" d="M150 120 V150 H186"/><polygon class="arr" points="186,147 191,150 186,153"/>
 
           <text class="ti-base"  x="235" y="74" text-anchor="middle" font-size="9">Baseline arm</text>
-          <text class="s"        x="235" y="86" text-anchor="middle" font-size="7">captured live &#183; no UX skills</text>
+          <text class="s"        x="235" y="86" text-anchor="middle" font-size="7">captured live, no UX skills</text>
 
           <text class="ti-treat" x="235" y="152" text-anchor="middle" font-size="9">Treatment arm</text>
-          <text class="s"        x="235" y="164" text-anchor="middle" font-size="7">same prompts &#183; UX skills applied</text>
+          <text class="s"        x="235" y="164" text-anchor="middle" font-size="7">same prompts, UX skills applied</text>
 
           <path class="off-l" d="M235 92 V106"/><polygon points="232,106 235,111 238,106" fill="var(--muted)" fill-opacity=".8"/>
           <text class="off" x="235" y="122" text-anchor="middle" font-size="7">wrong agent &#8594; not scored</text>
@@ -606,7 +578,7 @@
           <text class="hf" x="400" y="76" text-anchor="middle" font-size="7">D5 trust = 0 &#8594; hard fail</text>
           <text class="ti-score" x="400" y="100" text-anchor="middle" font-size="9.5">Blind scorer</text>
           <text class="s" x="400" y="112" text-anchor="middle" font-size="7">arm label hidden</text>
-          <text class="s" x="400" y="121" text-anchor="middle" font-size="7">D1&#8211;D6 &#183; 0&#8211;3 each</text>
+          <text class="s" x="400" y="121" text-anchor="middle" font-size="7">D1&#8211;D6, 0&#8211;3 each</text>
 
           <path class="conn" d="M400 130 V158"/><polygon class="arr" points="397,158 400,163 403,158"/>
           <text class="ti-rep" x="400" y="176" text-anchor="middle" font-size="8.5">+&#916; comparison report</text>
@@ -652,25 +624,7 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
             #aeProc .ab{fill:var(--purple);font-weight:700}  #aeProc .ab-l{stroke:var(--purple);stroke-opacity:.5;fill:none}
             #aeProc .hf{fill:var(--amber);font-weight:700}   #aeProc .hf-l{stroke:var(--amber);stroke-opacity:.5;fill:none}
             #aeProc .off{fill:var(--muted);font-weight:700}       #aeProc .off-l{stroke:var(--muted);stroke-opacity:.6;stroke-dasharray:3 3;fill:none}
-            #aeProc .glow{opacity:0;animation-play-state:paused !important}
-            .cs-details[open] #aeProc .glow{animation-play-state:running !important}
-            #aeProc .g1{animation:aeP 15s linear infinite 0s}
-            #aeProc .g2{animation:aeP 15s linear infinite 2.4s}
-            #aeProc .g3{animation:aeP 15s linear infinite 4.8s}
-            #aeProc .g4{animation:aeP 15s linear infinite 7.2s}
-            #aeProc .g5{animation:aeP 15s linear infinite 9.6s}
-            #aeProc .g6{animation:aeP 15s linear infinite 12s}
-            @keyframes aeP{0%,17%{opacity:0}5%{opacity:.55}11%{opacity:.16}}
-            @media (prefers-reduced-motion:reduce){#aeProc .glow{animation:none;opacity:0}}
           </style>
-          <defs><filter id="aeProcSoft" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="6"/></filter></defs>
-
-          <circle class="glow g1" cx="40"  cy="70" r="13" fill="var(--faint)"  filter="url(#aeProcSoft)"/>
-          <circle class="glow g2" cx="120" cy="70" r="13" fill="var(--faint)"  filter="url(#aeProcSoft)"/>
-          <circle class="glow g3" cx="200" cy="70" r="13" fill="var(--muted)"  filter="url(#aeProcSoft)"/>
-          <circle class="glow g4" cx="280" cy="70" r="13" fill="var(--purple)" filter="url(#aeProcSoft)"/>
-          <circle class="glow g5" cx="360" cy="70" r="13" fill="var(--blue)"   filter="url(#aeProcSoft)"/>
-          <circle class="glow g6" cx="440" cy="70" r="13" fill="var(--green)"  filter="url(#aeProcSoft)"/>
 
           <line class="rail" x1="40" y1="70" x2="440" y2="70"/>
           <polygon class="chev" points="78,67 84,70 78,73"/>
@@ -678,7 +632,7 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
           <polygon class="chev" points="318,67 324,70 318,73"/>
           <polygon class="chev" points="398,67 404,70 398,73"/>
 
-          <text class="ab" x="240" y="22" text-anchor="middle" font-size="7.2">A/B &#183; with vs. without skills</text>
+          <text class="ab" x="240" y="22" text-anchor="middle" font-size="7.2">A/B: with vs. without skills</text>
           <path class="ab-l" d="M200 58 V52 H280 V58"/>
           <text class="hf" x="360" y="22" text-anchor="middle" font-size="7.2">D5 = 0 &#8594; hard fail</text>
           <path class="hf-l" d="M360 26 V58"/>
@@ -739,7 +693,7 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
       <img src="../img/proto/agent-eval-card.png?v=2" alt="Agent output quality scorecard: +3.71 of 18 average lift with the UX skills across six dimensions, zero hard fails">
       <figcaption class="cs-caption">The headline: with-skills vs. without across the six dimensions. Grey is the baseline, green the lift. Simulation from one in-session run; no customer identifiers shown.</figcaption>
     </figure>
-      <figure class="cs-visual evalconsole" id="evalConsole" role="img" aria-label="A blind-scoring console validating 14 paired prompt-and-response pairs across seven benchmark categories: discovery, correctness, error handling, unsupported requests, complexity handling, performance and bulk handling, and explainability. Each captured response is scored on the six UX dimensions D1 to D6, with a D5 trust hard-fail gate. All pairs pass, zero hard fails.">
+      <figure class="cs-visual evalconsole" id="evalConsole" role="img" aria-label="A blind-scoring console validating 14 paired prompt-and-response pairs across seven benchmark categories: discovery, correctness, error handling, unsupported requests, complexity handling, bulk handling, and explainability. Each captured response is scored on the six UX dimensions D1 to D6, with a D5 trust hard-fail gate. All pairs pass, zero hard fails.">
         <div class="ec-bar" aria-hidden="true">
           <span class="ec-dot r"></span><span class="ec-dot y"></span><span class="ec-dot g"></span>
           <span class="ec-bar-label">ux-agent-eval · blind scorer</span>
@@ -762,7 +716,7 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
               <p class="ec-prompt"></p>
             </div>
             <div class="ec-field">
-              <span class="ec-field-label">Response <em>· representative sample</em></span>
+              <span class="ec-field-label">Response <em>(representative sample)</em></span>
               <div class="ec-resp"><span></span><span></span><span></span></div>
             </div>
             <div class="ec-dims">
@@ -785,7 +739,6 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
       <div class="cs-section-label">What I learned</div>
       <h2>The value was a method and a shared vocabulary, not one agent or one number</h2>
       <div class="learning-box">
-        <div class="learning-box-label">What I took from it</div>
         <ul class="learning-list">
           <li>Designing a supervisable agent turns out to be designing a conversation a human can supervise.</li>
           <li>Building the review loop as reusable skills is what makes the four decisions repeatable, not a matter of taste each turn.</li>
@@ -827,8 +780,8 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
           <text class="hd-t" x="74" y="22" text-anchor="middle" font-size="9">Any agent</text>
           <text class="s"    x="74" y="33" text-anchor="middle" font-size="7">capture, any transport</text>
           <g font-size="7.3">
-            <rect class="chip" x="16" y="42" width="116" height="18" rx="4"/><text class="chip-t" x="74" y="54" text-anchor="middle">a2a agent &#183; live</text>
-            <rect class="chip" x="16" y="66" width="116" height="18" rx="4"/><text class="chip-t" x="74" y="78" text-anchor="middle">transcripts &#183; offline</text>
+            <rect class="chip" x="16" y="42" width="116" height="18" rx="4"/><text class="chip-t" x="74" y="54" text-anchor="middle">a2a agent (live)</text>
+            <rect class="chip" x="16" y="66" width="116" height="18" rx="4"/><text class="chip-t" x="74" y="78" text-anchor="middle">transcripts (offline)</text>
             <rect class="chip" x="16" y="90" width="116" height="18" rx="4"/><text class="chip-t" x="74" y="102" text-anchor="middle">openai-chat</text>
             <rect class="chip" x="16" y="114" width="116" height="18" rx="4"/><text class="chip-t" x="74" y="126" text-anchor="middle">http-json</text>
           </g>
@@ -846,9 +799,9 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
           <rect class="core" x="182" y="46" width="132" height="104" rx="9"/>
           <text class="hd-b" x="248" y="60" text-anchor="middle" font-size="8.5">Agent-neutral core</text>
           <g font-size="7.3">
-            <rect class="chip" x="192" y="68" width="112" height="20" rx="4"/><text class="chip-t" x="248" y="81" text-anchor="middle">ux-agent-eval &#183; 6 dims</text>
-            <rect class="chip" x="192" y="94" width="112" height="20" rx="4"/><text class="chip-t" x="248" y="107" text-anchor="middle">blind scorer &#183; <tspan class="amber">D5 hard-fail</tspan></text>
-            <rect class="chip" x="192" y="120" width="112" height="20" rx="4"/><text class="chip-t" x="248" y="133" text-anchor="middle">report math &#183; deltas</text>
+            <rect class="chip" x="192" y="68" width="112" height="20" rx="4"/><text class="chip-t" x="248" y="81" text-anchor="middle">ux-agent-eval (6 dims)</text>
+            <rect class="chip" x="192" y="94" width="112" height="20" rx="4"/><text class="chip-t" x="248" y="107" text-anchor="middle">blind scorer (<tspan class="amber">D5 hard-fail</tspan>)</text>
+            <rect class="chip" x="192" y="120" width="112" height="20" rx="4"/><text class="chip-t" x="248" y="133" text-anchor="middle">report math (deltas)</text>
           </g>
 
           <path class="conn" d="M314 96 H344"/><polygon class="arr" points="344,93 349,96 344,99"/>
@@ -859,13 +812,13 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
           <path class="conn" d="M350 96 H362"/>
           <path class="conn" d="M350 132 H362"/>
           <g font-size="7.3">
-            <rect class="chip" x="362" y="51" width="104" height="18" rx="4"/><text class="chip-t" x="414" y="63" text-anchor="middle">1 arm &#183; score card</text>
-            <rect class="chip" x="362" y="87" width="104" height="18" rx="4"/><text class="chip-t" x="414" y="99" text-anchor="middle">2 arms &#183; A/B</text>
-            <rect class="chip" x="362" y="123" width="104" height="18" rx="4"/><text class="chip-t" x="414" y="135" text-anchor="middle">N arms &#183; comparison</text>
+            <rect class="chip" x="362" y="51" width="104" height="18" rx="4"/><text class="chip-t" x="414" y="63" text-anchor="middle">1 arm (score card)</text>
+            <rect class="chip" x="362" y="87" width="104" height="18" rx="4"/><text class="chip-t" x="414" y="99" text-anchor="middle">2 arms (A/B)</text>
+            <rect class="chip" x="362" y="123" width="104" height="18" rx="4"/><text class="chip-t" x="414" y="135" text-anchor="middle">N arms (comparison)</text>
           </g>
 
           <path class="conn" d="M248 150 V168"/>
-          <text class="s" x="248" y="182" text-anchor="middle" font-size="7">stdlib-only &#183; runs offline in CI via the transcripts transport</text>
+          <text class="s" x="248" y="182" text-anchor="middle" font-size="7">stdlib-only, runs offline in CI via the transcripts transport</text>
         </svg>
         <figcaption class="cs-caption">The same kit, generalised: any agent captured over one of four transports into an agent-neutral core, a configurable intervention feeding the pipeline, and a report engine that renders one, two, or N arms. The CALM six-skills comparison is now just one configuration of it.</figcaption>
       </figure>
@@ -884,7 +837,7 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
       <p>So I set up a research project to validate it, using the same <a href="research-practice.html#concept">concept validation discipline</a> I use for designs. It calibrates the per-dimension scoring anchors against real user behaviour and looks for the quality problems the six dimensions don't yet capture. It deliberately keeps two questions apart that are easy to conflate: <em>what</em> we measure, the rubric, which is the part I own, and <em>how</em> the judging runs, which is already well understood.</p>
       <p>The groundwork is already in the kit: the rubric is a machine-readable contract, the six dimensions and the trust hard-fail rule live in one file the scorer and the report read, so a calibrated version can be dropped in without the scoring logic silently drifting.</p>
       <div class="dim-grid">
-        <div class="dim-cell"><div class="dim-head">What users notice</div><div class="dim-body">Which parts of a response people consciously register as helpful or disruptive, so the 0-to-3 anchors reflect real reactions instead of assumptions.</div></div>
+        <div class="dim-cell"><div class="dim-head">What users notice</div><div class="dim-body">Which parts of a response people consciously register as helpful or disruptive, so the 0–3 anchors reflect real reactions instead of assumptions.</div></div>
         <div class="dim-cell"><div class="dim-head">Where they get stuck</div><div class="dim-body">Whether the moments users stall or re-prompt line up with low rubric scores. The hardest question, and still open: no desk source can answer it.</div></div>
         <div class="dim-cell"><div class="dim-head">What the rubric misses</div><div class="dim-body">Quality problems users raise that no current dimension covers, including whether six dimensions fit enterprise and multi-agent use at all.</div></div>
         <div class="dim-cell"><div class="dim-head">Which failures hurt most</div><div class="dim-body">Which dimensions are least tolerable when they score low, so weighting reflects real stakes rather than equal points everywhere.</div></div>
@@ -895,7 +848,7 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
       <details class="cs-details" id="workflow">
         <summary><span class="sum-label">As a runnable workflow</span><span class="sum-title">The same six dimensions, running in n8n</span><span class="sum-teaser">Same rubric, applied to scoring skills rather than agent replies.</span></summary>
         <div class="cs-details-body">
-      <p>The six-dimension rubric also drives a running workflow I built in n8n, applied there to scoring skills rather than agent replies. How designing for n8n's node canvas becomes a UX problem in its own right, where an adopted engine's paradigm structurally breaks and where SAP would wrap a layer around it, is its own case study: <a href="n8n-embedded.html" style="color:var(--blue);text-decoration:underline;text-underline-offset:2px;">n8n: designing the SAP experience around it</a>.</p>
+      <p>The six-dimension rubric also drives a running workflow I built in n8n. How designing for n8n's node canvas becomes a UX problem in its own right, where an adopted engine's paradigm structurally breaks and where SAP would wrap a layer around it, is its own case study: <a href="n8n-embedded.html">n8n: designing the SAP experience around it</a>.</p>
         </div>
       </details>
     </div>
@@ -918,68 +871,6 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
 </article>
 
 </main>
-<script>
-(function () {
-  var flow = document.querySelector('.skill-flow');
-  if (!flow) return;
-  var stages = [].slice.call(flow.querySelectorAll('.sf-stage'));
-  if (!stages.length) return;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function nodeY(s) { return s.offsetTop + 28; }
-  function clearActive() { stages.forEach(function (s) { s.classList.remove('active'); }); }
-
-  if (reduce) {
-    stages[0].classList.add('active');
-    return;
-  }
-
-  var TRAVEL = 550, DWELL = 1150, GAP = 700;
-  var i = 0, timer = null, started = false;
-
-  function place(idx) {
-    flow.style.setProperty('--dot-y', nodeY(stages[idx]) + 'px');
-    clearActive();
-    stages[idx].classList.add('active');
-  }
-  function tick() {
-    place(i);
-    var last = (i === stages.length - 1);
-    i = (i + 1) % stages.length;
-    if (last) {
-      timer = setTimeout(function () {
-        flow.classList.remove('rail-on');
-        clearActive();
-        timer = setTimeout(function () {
-          flow.classList.add('rail-reset');
-          flow.style.setProperty('--dot-y', nodeY(stages[0]) + 'px');
-          void flow.offsetWidth;
-          flow.classList.remove('rail-reset');
-          flow.classList.add('rail-on');
-          timer = setTimeout(tick, GAP);
-        }, 320);
-      }, TRAVEL + DWELL);
-      return;
-    }
-    timer = setTimeout(tick, TRAVEL + DWELL);
-  }
-  function start() {
-    if (started) return;
-    started = true;
-    flow.style.setProperty('--dot-y', nodeY(stages[0]) + 'px');
-    flow.classList.add('rail-on');
-    timer = setTimeout(tick, 120);
-  }
-
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { start(); io.disconnect(); } });
-    }, { threshold: 0.35 });
-    io.observe(flow);
-  } else {
-    start();
-  }
-})();
-</script>
 <script>
 (function () {
   var term = document.querySelector('.cs-hero-term');
