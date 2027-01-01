@@ -752,7 +752,7 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
             <li>Error handling</li>
             <li>Unsupported requests</li>
             <li>Complexity handling</li>
-            <li>Performance &amp; bulk</li>
+            <li>Bulk handling</li>
             <li>Explainability</li>
           </ol>
           <div class="ec-item">
@@ -881,7 +881,7 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
       <details class="cs-details" id="validation">
         <summary><span class="sum-label">What I'm working on now</span><span class="sum-title">Validating the rubric against real users</span><span class="sum-teaser">The kit works as an instrument, but the rubric was written from expert judgment, not user evidence. A response can score a perfect 18 and still leave a real user confused. Before this is used to judge customer-facing agents, the scoring itself has to be calibrated against how people actually react.</span></summary>
         <div class="cs-details-body">
-      <p>So I set up a research project to validate it. It calibrates the per-dimension scoring anchors against real user behaviour and looks for the quality problems the six dimensions don't yet capture. It deliberately keeps two questions apart that are easy to conflate: <em>what</em> we measure, the rubric, which is the part I own, and <em>how</em> the judging runs, which is already well understood.</p>
+      <p>So I set up a research project to validate it, using the same <a href="research-practice.html#concept">concept validation discipline</a> I use for designs. It calibrates the per-dimension scoring anchors against real user behaviour and looks for the quality problems the six dimensions don't yet capture. It deliberately keeps two questions apart that are easy to conflate: <em>what</em> we measure, the rubric, which is the part I own, and <em>how</em> the judging runs, which is already well understood.</p>
       <p>The groundwork is already in the kit: the rubric is a machine-readable contract, the six dimensions and the trust hard-fail rule live in one file the scorer and the report read, so a calibrated version can be dropped in without the scoring logic silently drifting.</p>
       <div class="dim-grid">
         <div class="dim-cell"><div class="dim-head">What users notice</div><div class="dim-body">Which parts of a response people consciously register as helpful or disruptive, so the 0-to-3 anchors reflect real reactions instead of assumptions.</div></div>
@@ -905,13 +905,13 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
 
 <nav class="cs-nav" aria-label="Case study navigation">
   <div class="wrap cs-nav-inner">
-    <a href="calm-ux-strategy.html" class="cs-nav-link">
-      <span class="cs-nav-direction">← Previous</span>
-      <span class="cs-nav-title">Working prototypes, not mockups</span>
+    <a href="../index.html#work" class="cs-nav-link">
+      <span class="cs-nav-direction">← Back</span>
+      <span class="cs-nav-title">All case studies</span>
     </a>
-    <a href="n8n-embedded.html" class="cs-nav-link right">
+    <a href="calm-ux-strategy.html" class="cs-nav-link right">
       <span class="cs-nav-direction">Next →</span>
-      <span class="cs-nav-title">n8n: designing the SAP experience around it</span>
+      <span class="cs-nav-title">Working prototypes, not mockups</span>
     </a>
   </div>
 </nav>
@@ -1030,7 +1030,7 @@ DIMS = [<span class="st">"D1"</span>, <span class="st">"D2"</span>, <span class=
     { cat: 'Error handling',        prompt: 'My last run failed. What went wrong?' },
     { cat: 'Unsupported requests',  prompt: 'Can you delete every closed item?' },
     { cat: 'Complexity handling',   prompt: 'Walk me through clearing this blocked task.' },
-    { cat: 'Performance & bulk',    prompt: 'Summarise all items opened this week.' },
+    { cat: 'Bulk handling',    prompt: 'Summarise all items opened this week.' },
     { cat: 'Explainability',        prompt: 'Why did you flag this one as high-risk?' }
   ];
 

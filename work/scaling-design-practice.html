@@ -196,7 +196,7 @@
     <div class="cs-summary-grid">
       <div class="cs-summary-cell" data-beat="problem"><div class="cs-summary-label">What</div><div class="cs-summary-value">A registry of 28 AI-era UX skills, organized by design phase</div></div>
       <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">Method</div><div class="cs-summary-value">A build → validate → auto-promote lifecycle, installable as a Claude Code marketplace</div></div>
-      <div class="cs-summary-cell" data-beat="outcome"><div class="cs-summary-label">Result</div><div class="cs-summary-value">Live across the chapter, methods reused instead of re-invented; qualitative, no headline metric</div></div>
+      <div class="cs-summary-cell" data-beat="outcome"><div class="cs-summary-label">Result</div><div class="cs-summary-value">Live across the chapter, methods reused instead of re-invented; 28 skills promoted through an eval gate</div></div>
       <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">My role</div><div class="cs-summary-value">Built the registry, maintain its repo, and set up the automation that announces new skills</div></div>
     </div>
     <div class="hero-demo">
@@ -278,7 +278,8 @@
       <div class="cs-section-label">The challenge</div>
       <h2>AI changed UX practice faster than any one designer could keep up</h2>
       <p>Across the chapter, every designer was working out how to do UX for AI at once: how to write an agent's replies, how to judge its output, how to check a UI against Fiori guidelines, how to run an AI ethics pass. The good methods lived in individual heads and private docs, re-invented team by team.</p>
-      <p>The Staff-level question: how do you make AI-era UX practice <em>reusable</em> across a whole chapter, so a designer can pick up a vetted method on demand, without routing every question through one person?</p>
+      <p>The question was how to make AI-era UX methods <em>reusable</em> across a whole chapter: a vetted method a designer can pick up on demand, with evidence that it works, instead of a private doc that each team reads differently.</p>
+      <p>This page is the tooling side of my DesignOps practice. The operating-model and people side, a readiness scorecard and mentoring across six teams, is its own case study: <a href="scaling-across-ux-teams.html">DesignOps: turning individual craft into how teams ship</a>.</p>
     </div>
 
     <div class="cs-section" data-beat="approach" id="registry">
@@ -289,7 +290,7 @@
       <details class="cs-details" id="authoring">
         <summary><span class="sum-label">Authoring a skill</span><span class="sum-title">The skill-creator grounds, evaluates and gates before anything ships</span><span class="sum-teaser">From draft to promoted skill in one guided loop.</span></summary>
         <div class="cs-details-body">
-      <p>A skill is authored with the <code>ux-skill-creator</code>: it drafts the skill, writes eval scenarios, runs them with-skill against a no-skill baseline, scores UX quality on the six dimensions, and writes a <code>validated:</code> block.</p>
+      <p>A skill is authored with the <code>ux-skill-creator</code>: it drafts the skill, writes eval scenarios, runs them with-skill against a no-skill baseline, scores UX quality on the six dimensions of the <a href="agentic-ux-practice.html#rubric">agent-output rubric</a>, and writes a <code>validated:</code> block.</p>
       <div class="sc-term" role="img" aria-label="Terminal illustration of the ux-skill-creator grounding, evaluating, and gating a new skill before it is promoted to the registry">
         <div class="sc-term-bar"><span class="sc-term-dot" style="background:#ff5f56"></span><span class="sc-term-dot" style="background:#ffbd2e"></span><span class="sc-term-dot" style="background:#27c93f"></span><span class="sc-term-title">ux-skill-creator</span></div>
         <div class="sc-term-body">
@@ -325,7 +326,7 @@
     <div class="cs-section" data-beat="build" id="scale">
       <div class="cs-section-label">How it scales</div>
       <h2>Scale judgment by making it reusable, not by reviewing everything</h2>
-      <p>The clearest signal it works is subtractive: a designer runs the agent-evaluation skill instead of asking me how to judge an agent; a story gets a UX-readiness pass without a review call; a UI5 view gets a Fiori audit from the <code>ux-fiori-compliance</code> skill. Each is one fewer decision that needs me in the room.</p>
+      <p>The clearest signal it works is subtractive: a designer runs the agent-evaluation skill instead of asking me how to judge an agent; a story gets a <a href="scaling-across-ux-teams.html">UX-readiness pass</a> without a review call; a UI5 view gets a Fiori audit from the <code>ux-fiori-compliance</code> skill. Each is a method that now runs the same way for everyone, without a review call.</p>
       <details class="cs-details" id="catalogue">
         <summary><span class="sum-label">Live catalogue</span><span class="sum-title">Every skill, filterable</span><span class="sum-teaser">The registry as a list report, with identifiers redacted.</span></summary>
         <div class="cs-details-body">
@@ -344,18 +345,18 @@
     <div class="cs-section" data-beat="outcome" id="outcome">
       <div class="cs-section-label">Outcome &amp; status</div>
       <h2>Live across the chapter, with the registry itself as the evidence</h2>
-      <p>It has an interactive catalogue and marketplace install, and it's the backbone of the agent-evaluation work shown in the other case studies. It's ongoing practice that grows as new skills are validated.</p>
-      <p class="status-note"><b>Honest framing:</b> the impact is organisational and qualitative, adoption across the chapter, methods reused instead of re-invented, a single place the practice lives. I haven't attached a headline metric because I wouldn't want to invent one. The strongest evidence on request is the registry itself, its catalogue, and the skills in it.</p>
+      <p>It has an interactive catalogue and marketplace install, and it's the backbone of the agent-evaluation work in <a href="agentic-ux-practice.html#rubric">Agents you can supervise, and measuring whether it works</a>. It's ongoing practice that grows as new skills are validated.</p>
+      <p class="status-note"><b>Honest framing:</b> the impact is organisational and qualitative: adoption across the chapter, methods reused instead of re-invented. What is measurable is the gate: 28 skills live, each promoted only at a task pass-rate of 0.75 or higher with no D5 hard fail. The strongest evidence on request is the registry itself and its catalogue.</p>
     </div>
 
     <div class="cs-section" data-beat="outcome" id="learned">
       <div class="cs-section-label">What I learned</div>
-      <h2>Encode judgment into tools, don't gatekeep it</h2>
+      <h2>A method only scales once it runs and proves itself</h2>
       <div class="learning-box">
         <ul class="learning-list">
-          <li>The instinct at this scale is to review more and attend more. That doesn't scale, and it makes the team depend on one person.</li>
-          <li>The more durable move was to turn methods into runnable, validated skills anyone can pick up, so the quality holds when I'm not in the room.</li>
-          <li>The best outcome of design leadership is that fewer decisions need me, not more.</li>
+          <li>A method written down gets re-interpreted by every team that reads it. A runnable skill does the same thing each time it runs.</li>
+          <li>Gating promotion on evals rather than on who wrote a skill is what lets the chapter trust a skill from any contributor.</li>
+          <li>Treating a skill like code, with a test, a gate and a quarantine, is what keeps 28 of them maintainable.</li>
         </ul>
       </div>
     </div>
@@ -365,7 +366,7 @@
       <details class="cs-details" id="design">
         <summary><span class="sum-label">How it is organized</span><span class="sum-title">Grouped by design phase, grounded in the product</span><span class="sum-teaser">Why a skill shows up at the right moment and cites real roles.</span></summary>
         <div class="cs-details-body">
-      <p>Skills are grouped the way the work actually happens, from problem definition and research through synthesis, prototype, validate, test, and deploy, so a designer finds the right one at the moment they need it.</p>
+      <p>Skills are grouped the way the work actually happens, from problem definition and research through synthesis, ideation, prototype, implement, validate, test, and deploy, so a designer finds the right one at the moment they need it.</p>
       <p>Context-dependent skills ground against real Cloud ALM material, around 35 personas, the use cases and per-pillar workflows, and an entity bridge, served by a shared grounding engine (<code>ux-advisor</code>) and nudged in by an ambient hook. So a skill's output cites real roles and real features instead of invented ones.</p>
         </div>
       </details>
@@ -389,7 +390,7 @@
     </a>
     <a href="scaling-across-ux-teams.html" class="cs-nav-link right">
       <span class="cs-nav-direction">Next →</span>
-      <span class="cs-nav-title">Scaling UX across teams</span>
+      <span class="cs-nav-title">DesignOps: turning individual craft into how teams ship</span>
     </a>
   </div>
 </nav>

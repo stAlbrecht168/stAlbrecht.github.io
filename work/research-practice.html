@@ -353,7 +353,7 @@
         </div>
       </details>
       <details class="cs-details" id="concept">
-        <summary><span class="sum-label">Concept validation</span><span class="sum-title">The concept validation loop, and validating the measure</span><span class="sum-teaser">Before anyone trusts a quality score, the rubric behind it is itself expert judgment that needs validating.</span></summary>
+        <summary><span class="sum-label">Concept validation</span><span class="sum-title">The concept validation loop</span><span class="sum-teaser">A concept is a hypothesis: test it with users on a real system, then build, revise, or drop it.</span></summary>
         <div class="cs-details-body">
       <p>Concept validation sits after ideation and before engineering commits to a solution. It treats a design concept as a hypothesis: put a concept or early prototype in front of real users on a working system, watch where it breaks or confuses, and let that evidence decide whether to build, revise, or drop it. A few sessions now cost far less than a release later.</p>
       <figure class="rp-synth rp">
@@ -373,7 +373,7 @@
           <text class="s" x="414" y="84" text-anchor="middle" font-size="7">build &middot; revise &middot; drop</text>
           <text class="s" x="241" y="126" text-anchor="middle" font-size="7" opacity=".75">the same discipline validates the measure, not only the design</text>
         </svg>
-        <figcaption class="rp-cap">When a team scores quality with a rubric, that rubric is itself expert judgment, so I calibrate the measure against real behaviour before anyone trusts the number. I go deeper into that in <a href="agentic-ux-practice.html#validation" style="color:var(--accent);text-decoration:underline;">validating the agent-output rubric against real users</a>.</figcaption>
+        <figcaption class="rp-cap">When a team scores quality with a rubric, that rubric is itself expert judgment, so the measure needs calibrating against real behaviour before anyone trusts the number. I set up that study for the agent-output rubric; see <a href="agentic-ux-practice.html#validation" style="color:var(--accent);text-decoration:underline;">validating the agent-output rubric against real users</a>.</figcaption>
       </figure>
         </div>
       </details>
@@ -386,7 +386,7 @@
         <div class="learning-box-label">Research changes what the team believes</div>
         <ul class="learning-list">
           <li>The outcome that matters most is rarely the list of usability fixes; it is the shift in how a team understands the problem they are actually solving.</li>
-          <li>The cable-test reframing changed the scope, timeline, and investment logic of the roadmap in ways a usability audit of the existing software never could have.</li>
+          <li>The cable-test reframing turned an implementation question into a product strategy question, which a usability audit of the existing software never could have.</li>
           <li>The right method is the one that reaches the constraints that matter, and choosing between them is a strategic decision, not a logistics one.</li>
           <li>Field research tells you what the thing even needs to be; lab usability testing would have found interaction issues but never gloved use, road-closure time pressure, or in-vehicle ergonomics, because those only exist where the work happens.</li>
           <li>Used together, the modes move research upstream, from polishing a screen to setting the direction.</li>
@@ -412,7 +412,7 @@
   <div class="wrap cs-nav-inner">
     <a href="scaling-across-ux-teams.html" class="cs-nav-link">
       <span class="cs-nav-direction">← Previous</span>
-      <span class="cs-nav-title">Scaling UX across teams</span>
+      <span class="cs-nav-title">DesignOps: turning individual craft into how teams ship</span>
     </a>
     <a href="../index.html#work" class="cs-nav-link right">
       <span class="cs-nav-direction">Next →</span>
@@ -433,5 +433,15 @@
     </ul>
   </div>
 </footer>
+<script>
+/* Open a collapsed section when a link points at it (e.g. #concept). */
+(function () {
+  function openHash() {
+    var el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+  }
+  openHash(); window.addEventListener('hashchange', openHash);
+})();
+</script>
 </body>
 </html>
