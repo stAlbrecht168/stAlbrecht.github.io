@@ -37,7 +37,7 @@
       font-family: "72 Regular", sans-serif; font-size: .78rem; color: var(--muted);
       padding: .3rem .55rem; border-radius: 4px; transition: color .15s;
     }
-    .topbar-back:hover { color: var(--text); }
+    @media (hover: hover) { .topbar-back:hover { color: var(--text); } }
     .topbar-title { font-family: "72 Black", sans-serif; font-size: .78rem; color: var(--muted); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 50%; }
     .cs-hero { padding: 3rem 0 3rem; background: var(--bg-subtle); }
     .cs-tag {
@@ -95,7 +95,7 @@
     .cs-nav-link { display: flex; flex-direction: column; gap: .2rem; }
     .cs-nav-direction { font-family: "72 Black", sans-serif; font-size: .68rem; font-weight: 900; letter-spacing: .01em; color: var(--muted); }
     .cs-nav-title { font-family: "72 Regular", sans-serif; font-size: .9rem; color: var(--text); transition: text-decoration .15s; }
-    .cs-nav-link:hover .cs-nav-title { text-decoration: underline; }
+    @media (hover: hover) { .cs-nav-link:hover .cs-nav-title { text-decoration: underline; } }
     .cs-nav-link.right { text-align: right; }
     /* ── Modern scale-up (consistent with homepage) ── */
     .wrap { max-width: 900px; }
@@ -132,7 +132,7 @@
     .cs-details > summary::-webkit-details-marker { display:none; }
     .cs-details > summary::after { content:""; position:absolute; right:.35rem; top:1.6rem; width:.6rem; height:.6rem; border-right:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(45deg); transition:transform .2s ease; }
     .cs-details[open] > summary::after { transform:rotate(-135deg); top:1.9rem; }
-    .cs-details > summary:hover .sum-title { color:var(--accent); }
+    @media (hover: hover) { .cs-details > summary:hover .sum-title { color:var(--accent); } }
     .sum-label { display:block; font-family:var(--mono); font-size:.8125rem; letter-spacing:.02em; color:var(--muted); margin-bottom:.3rem; }
     .cs-section .cs-details > summary .sum-title { display:block; font-family:"72",system-ui,sans-serif; font-weight:600; font-size:clamp(1.25rem,2vw,1.5rem); line-height:1.25; letter-spacing:-.015em; color:var(--ink); margin:0 0 .3rem; transition:color .15s ease; }
     .sum-teaser { display:block; font-size:1rem; line-height:1.55; color:var(--body); max-width:70ch; }

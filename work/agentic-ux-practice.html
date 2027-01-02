@@ -37,7 +37,7 @@
       font-family: "72 Regular", sans-serif; font-size: .78rem; color: var(--muted);
       padding: .3rem .55rem; border-radius: 4px; transition: color .15s;
     }
-    .topbar-back:hover { color: var(--text); }
+    @media (hover: hover) { .topbar-back:hover { color: var(--text); } }
     .topbar-title { font-family: "72 Black", sans-serif; font-size: .78rem; color: var(--muted); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 50%; }
     .cs-hero { padding: 5.5rem 0 3rem; background: radial-gradient(65% 85% at 90% 4%, color-mix(in srgb, var(--purple) 20%, transparent) 0%, transparent 70%), var(--bg); }
     .cs-tag {
@@ -81,7 +81,7 @@
     .cs-nav-link { display: flex; flex-direction: column; gap: .2rem; }
     .cs-nav-direction { font-family: "72 Black", sans-serif; font-size: .68rem; font-weight: 900; letter-spacing: .01em; color: var(--muted); }
     .cs-nav-title { font-family: "72 Regular", sans-serif; font-size: .9rem; color: var(--purple); transition: text-decoration .15s; }
-    .cs-nav-link:hover .cs-nav-title { text-decoration: underline; }
+    @media (hover: hover) { .cs-nav-link:hover .cs-nav-title { text-decoration: underline; } }
     .cs-nav-link.right { text-align: right; }
     /* ── Modern scale-up (consistent with homepage) ── */
     .wrap { max-width: 900px; }
@@ -151,9 +151,9 @@
     .ev-note { font-family:"72 Regular",sans-serif; font-size:.98rem; color:var(--muted); line-height:1.7; max-width:72ch; margin:1.7rem 0 0; padding-top:1.15rem; border-top:1px solid var(--border); }
     .ev-note b { color:var(--text); font-family:"72 Black",sans-serif; }
     .ev-handoff { display:inline-flex; align-items:center; gap:.5rem; margin-top:1.8rem; font-family:"72 Black",sans-serif; font-size:1.08rem; letter-spacing:-.01em; color:var(--purple); }
-    .ev-handoff:hover { text-decoration:underline; text-underline-offset:3px; }
+    @media (hover: hover) { .ev-handoff:hover { text-decoration:underline; text-underline-offset:3px; } }
     .ev-handoff svg { flex-shrink:0; transition:transform .15s ease; }
-    .ev-handoff:hover svg { transform:translateX(3px); }
+    @media (hover: hover) { .ev-handoff:hover svg { transform:translateX(3px); } }
     /* two-tier hero headline + agent-review terminal (ported from the landing card) */
     .cs-subtitle { font-family:"72 Regular",sans-serif; font-size:clamp(1.35rem,2.6vw,2rem); line-height:1.18; letter-spacing:-.02em; color:var(--text); margin:-.35rem 0 1.5rem; }
     .cs-hero-term { position:relative; max-width:640px; margin:.4rem 0 0; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:#0d1117; box-shadow:0 1px 2px rgba(0,0,0,.2), 0 26px 52px -20px rgba(0,0,0,.62); }
@@ -319,7 +319,7 @@
     .cs-details > summary::-webkit-details-marker { display:none; }
     .cs-details > summary::after { content:""; position:absolute; right:.35rem; top:1.6rem; width:.6rem; height:.6rem; border-right:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(45deg); transition:transform .2s ease; }
     .cs-details[open] > summary::after { transform:rotate(-135deg); top:1.9rem; }
-    .cs-details > summary:hover .sum-title { color:var(--accent); }
+    @media (hover: hover) { .cs-details > summary:hover .sum-title { color:var(--accent); } }
     .sum-label { display:block; font-family:var(--mono); font-size:.8125rem; letter-spacing:.02em; color:var(--muted); margin-bottom:.3rem; }
     .cs-section .cs-details > summary .sum-title { display:block; font-family:"72",system-ui,sans-serif; font-weight:600; font-size:clamp(1.25rem,2vw,1.5rem); line-height:1.25; letter-spacing:-.015em; color:var(--ink); margin:0 0 .3rem; transition:color .15s ease; }
     .sum-teaser { display:block; font-size:1rem; line-height:1.55; color:var(--body); max-width:70ch; }

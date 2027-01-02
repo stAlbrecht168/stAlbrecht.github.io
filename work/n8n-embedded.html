@@ -23,7 +23,7 @@
     .topbar { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(13,17,23,.88); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); height:56px; display:flex; align-items:center; border-bottom:1px solid rgba(48,54,61,.6); }
     .topbar-inner { display:flex; align-items:center; justify-content:space-between; width:100%; }
     .topbar-back { display:inline-flex; align-items:center; gap:.35rem; font-size:.78rem; color:var(--muted); padding:.3rem .55rem; border-radius:4px; transition:color .15s; }
-    .topbar-back:hover { color:var(--text); }
+    @media (hover: hover) { .topbar-back:hover { color:var(--text); } }
     .topbar-title { font-family:"72 Black",sans-serif; font-size:.78rem; color:var(--muted); letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:50%; }
     .cs-hero { padding:6.5rem 0 3.5rem; background: radial-gradient(65% 85% at 90% 4%, color-mix(in srgb, var(--coral) 18%, transparent) 0%, transparent 70%), var(--bg); }
     .cs-tag { display:inline-flex; align-items:center; gap:.4rem; font-family:"72 Black",sans-serif; font-size:.74rem; font-weight:900; letter-spacing:.01em; color:var(--coral); margin-bottom:1rem; }
@@ -66,7 +66,7 @@
     .cs-nav-link { display:flex; flex-direction:column; gap:.2rem; }
     .cs-nav-direction { font-family:"72 Black",sans-serif; font-size:.72rem; font-weight:900; color:var(--muted); }
     .cs-nav-title { font-family:"72 Regular",sans-serif; font-size:1.125rem; color:var(--coral); }
-    .cs-nav-link:hover .cs-nav-title { text-decoration:underline; }
+    @media (hover: hover) { .cs-nav-link:hover .cs-nav-title { text-decoration:underline; } }
     .cs-nav-link.right { text-align:right; }
 
     /* hero: the layer model, each layer's glyph sits in the same row as its real screenshot */
@@ -154,7 +154,7 @@
     .cs-details > summary::-webkit-details-marker { display:none; }
     .cs-details > summary::after { content:""; position:absolute; right:.35rem; top:1.6rem; width:.6rem; height:.6rem; border-right:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(45deg); transition:transform .2s ease; }
     .cs-details[open] > summary::after { transform:rotate(-135deg); top:1.9rem; }
-    .cs-details > summary:hover .sum-title { color:var(--accent); }
+    @media (hover: hover) { .cs-details > summary:hover .sum-title { color:var(--accent); } }
     .sum-label { display:block; font-family:var(--mono); font-size:.8125rem; letter-spacing:.02em; color:var(--muted); margin-bottom:.3rem; }
     .cs-section .cs-details > summary .sum-title { display:block; font-family:"72",system-ui,sans-serif; font-weight:600; font-size:clamp(1.25rem,2vw,1.5rem); line-height:1.25; letter-spacing:-.015em; color:var(--ink); margin:0 0 .3rem; transition:color .15s ease; }
     .sum-teaser { display:block; font-size:1rem; line-height:1.55; color:var(--body); max-width:70ch; }
