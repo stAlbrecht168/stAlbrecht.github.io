@@ -76,11 +76,6 @@
     /* Two-tone headings: the second clause reads as a quieter grey line */
     html[data-theme="light"] .cs-section h2 .tone { color:var(--muted); }
     /* Key numbers under the summary grid */
-    .facts { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin:2.5rem 0 0; padding:0; list-style:none; }
-    .facts li { border-left:1px solid var(--line); padding-left:1rem; }
-    .facts strong { display:block; font-family:"72",system-ui,sans-serif; font-size:clamp(1.75rem,3.2vw,2.5rem); font-weight:600; color:var(--ink); line-height:1.05; letter-spacing:-.02em; }
-    .facts span { font-size:.875rem; color:var(--muted); line-height:1.5; }
-    @media (max-width:900px){ .facts { grid-template-columns:1fr 1fr; } }
     /* Figures: scrollable diagram and screenshot tile */
     .figure { margin:2rem 0 0; min-width:0; }
     .figure figcaption { margin-top:.75rem; font-size:.9375rem; line-height:1.5; color:var(--muted); max-width:72ch; }
@@ -108,13 +103,544 @@
     .ledger ul { margin:0; padding-left:1.1rem; }
     .ledger li { margin-bottom:.6rem; font-size:1rem; line-height:1.6; color:var(--body); }
     @media (max-width:640px){
-      .facts, .ledger { grid-template-columns:1fr; }
+      .ledger { grid-template-columns:1fr; }
       .adr thead { display:none; }
       .adr caption { display:block; }
       .adr, .adr tbody, .adr tr, .adr th, .adr td { display:block; width:auto !important; }
       .adr tr { border-top:1px solid var(--line); padding:1rem 0; }
       .adr th, .adr td { border-top:0; padding:0 0 .4rem; }
     }
+  </style>
+  <style>
+  /* Walkthrough animations: pipe (hmp-), POC loop (hmo-), stale approval (hme-), honest status (hms-), next step (hmn-) */
+  /* Harness Manager pipeline walkthrough (hmp-) */
+  html[data-theme="light"] .hmp-fig .hmp-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  html[data-theme="light"] .hmp-fig .hmp-svg .hmp-el,
+  html[data-theme="light"] .hmp-fig .hmp-svg .hmp-box rect,
+  html[data-theme="light"] .hmp-fig .hmp-svg .hmp-gate rect,
+  html[data-theme="light"] .hmp-fig .hmp-svg .hmp-rail,
+  html[data-theme="light"] .hmp-fig .hmp-svg .hmp-loop path,
+  html[data-theme="light"] .hmp-fig .hmp-svg .hmp-loop text { transition: opacity .5s ease, fill .4s ease, stroke .4s ease, stroke-width .4s ease; }
+
+  /* Pending state, only once the script runs (without it the full diagram shows) */
+  html[data-theme="light"] .hmp-fig.hmp-js .hmp-el { opacity:.28; }
+  html[data-theme="light"] .hmp-fig.hmp-js .hmp-el.hmp-on { opacity:1; }
+  html[data-theme="light"] .hmp-fig.hmp-js .hmp-chip { opacity:0; }
+  html[data-theme="light"] .hmp-fig.hmp-js .hmp-chip.hmp-on { opacity:1; }
+  html[data-theme="light"] .hmp-fig.hmp-js .hmp-box rect { fill:#ffffff; stroke:#b9c1ca; }
+  html[data-theme="light"] .hmp-fig.hmp-js .hmp-box.hmp-cur rect { fill:#e8f0fa; stroke:#005cbf; }
+  html[data-theme="light"] .hmp-fig.hmp-js .hmp-box.hmp-back rect { fill:#ffffff; stroke:#8a6100; }
+  html[data-theme="light"] .hmp-fig.hmp-js .hmp-gate rect { fill:#ffffff; stroke:#005cbf; stroke-width:1.5; }
+  html[data-theme="light"] .hmp-fig.hmp-js .hmp-gate.hmp-on rect { fill:#005cbf; }
+  html[data-theme="light"] .hmp-fig.hmp-js .hmp-rail.hmp-cur { stroke-dasharray:none; stroke-width:2; }
+  html[data-theme="light"] .hmp-fig.hmp-js .hmp-ring { opacity:0; }
+  html[data-theme="light"] .hmp-fig.hmp-js .hmp-ring.hmp-cur { opacity:1; }
+  html[data-theme="light"] .hmp-fig.hmp-js .hmp-loop.hmp-cur path { stroke:#8a6100; stroke-width:2; marker-end:url(#hmp-arr-b); }
+  html[data-theme="light"] .hmp-fig.hmp-js .hmp-loop.hmp-cur text { fill:#8a6100; }
+  html[data-theme="light"] .hmp-fig .hmp-dot { opacity:0; transition-property: transform, opacity; transition-timing-function: linear; transition-duration: 0s, .2s; }
+  html[data-theme="light"] .hmp-fig .hmp-dot.hmp-show { opacity:1; }
+
+  /* Step caption: all captions share one grid cell, so the box keeps the height of the longest and nothing shifts */
+  html[data-theme="light"] .hmp-fig .hmp-cap { display:grid; margin-top:1rem; }
+  html[data-theme="light"] .hmp-fig .hmp-c { grid-area:1 / 1; visibility:hidden; opacity:0; transition:opacity .3s ease; max-width:64ch; }
+  html[data-theme="light"] .hmp-fig .hmp-c.hmp-now { visibility:visible; opacity:1; }
+  html[data-theme="light"] .hmp-fig .hmp-step { display:block; font-family:var(--mono); font-size:.8125rem; letter-spacing:.02em; color:var(--muted); margin-bottom:.2rem; }
+  html[data-theme="light"] .hmp-fig .hmp-say { display:block; font-family:"72",system-ui,sans-serif; font-size:1rem; line-height:1.55; color:var(--body); }
+
+  /* Replay, same pattern as .demo-replay */
+  /* The bar reserves the button's height, so showing Replay at the end does not move the page */
+  html[data-theme="light"] .hmp-fig .hmp-bar { min-height:3rem; padding-top:.75rem; }
+  html[data-theme="light"] .hmp-fig .hmp-replay { display:inline-flex; margin:0; font:inherit; font-size:.9375rem; color:var(--accent); background:transparent; border:1px solid var(--line); border-radius:4px; padding:.35rem .8rem; cursor:pointer; }
+  html[data-theme="light"] .hmp-fig .hmp-replay[hidden] { display:none; }
+  @media (hover: hover) { html[data-theme="light"] .hmp-fig .hmp-replay:hover { border-color:currentColor; } }
+
+  /* Static list: reduced motion shows every step as text under the final diagram */
+  html[data-theme="light"] .hmp-fig .hmp-list { margin:0; padding:0; list-style:none; counter-reset:hmp; }
+  html[data-theme="light"] .hmp-fig.hmp-static .hmp-cap,
+  html[data-theme="light"] .hmp-fig.hmp-static .hmp-bar { display:none; }
+  html[data-theme="light"] .hmp-fig.hmp-static .hmp-list { position:static; width:auto; height:auto; margin:1rem 0 0; overflow:visible; clip:auto; white-space:normal; }
+  html[data-theme="light"] .hmp-fig.hmp-static .hmp-list li { margin-bottom:.6rem; max-width:64ch; }
+  html[data-theme="light"] .hmp-fig.hmp-static .hmp-list li:last-child { margin-bottom:0; }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-theme="light"] .hmp-fig .hmp-svg *, html[data-theme="light"] .hmp-fig .hmp-c { transition:none !important; }
+  }
+  /* Harness Manager POC loop animation (hmo-) */
+  html[data-theme="light"] .hmo-fig { margin: 2rem 0 0; min-width: 0; outline: none; container: hmo / inline-size; }
+  .hmo-fig *, .hmo-fig *::before, .hmo-fig *::after { box-sizing: border-box; }
+  .hmo-frame { background: var(--band); border: 1px solid var(--line); border-radius: 6px; padding: clamp(.6rem, 2.4vw, 1.5rem); }
+  .hmo-stage { position: relative; height: 430px; overflow: hidden; display: grid; grid-template-columns: 158px minmax(0, 1fr); background: #ffffff; border: 1px solid var(--line); border-radius: 3px; font-family: "72", system-ui, sans-serif; font-size: 12px; line-height: 1.4; color: var(--body); }
+
+  /* Sidebar */
+  .hmo-side { background: var(--ink); color: #dfe3e8; padding: 14px 10px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .hmo-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 12.5px; line-height: 1.15; color: #ffffff; margin-bottom: 14px; }
+  .hmo-logo { width: 22px; height: 22px; border-radius: 4px; border: 1px solid #5d6772; flex-shrink: 0; position: relative; }
+  .hmo-logo::before, .hmo-logo::after { content: ""; position: absolute; left: 5px; right: 5px; height: 2px; background: #c9d0d8; }
+  .hmo-logo::before { top: 7px; } .hmo-logo::after { top: 12px; }
+  .hmo-sgl { font-size: .75rem; color: #9aa3ad; margin: 6px 6px 2px; }
+  .hmo-nav { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px; border-radius: 4px; color: #dfe3e8; white-space: nowrap; min-width: 0; }
+  .hmo-nav > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+  .hmo-nav.hmo-on { background: rgba(255,255,255,.09); color: #ffffff; }
+  .hmo-count { font-family: var(--mono); font-size: .75rem; color: #c9d0d8; border: 1px solid #5d6772; border-radius: 3px; padding: 0 4px; }
+  .hmo-prod { display: flex; align-items: center; gap: 7px; padding: 4px 6px; color: #c9d0d8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hmo-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: #9aa3ad; transition: background-color .3s ease; }
+  .hmo-dot.hmo-c-appr { background: #7fb2ea; }
+  .hmo-dot.hmo-c-fail { background: #d9b25c; }
+  .hmo-dot.hmo-c-ok { background: #7fbf8f; }
+
+  /* Main area */
+  .hmo-main { position: relative; min-width: 0; padding: 12px 16px; overflow: hidden; }
+  .hmo-crumb { font-size: .75rem; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--line); margin: 0 -16px 14px; padding-left: 16px; }
+  .hmo-crumb b { color: var(--ink); font-weight: 400; }
+  .hmo-h { font-size: 17px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
+  .hmo-sub { font-size: .75rem; color: var(--muted); margin: 2px 0 12px; }
+  .hmo-table { border: 1px solid var(--line); border-radius: 3px; }
+  .hmo-tr { display: grid; grid-template-columns: 1.25fr .85fr .95fr 1.9fr .95fr; gap: 10px; align-items: center; padding: 9px 12px; border-top: 1px solid var(--line); transition: background-color .3s ease; }
+  .hmo-tr:first-child { border-top: 0; }
+  .hmo-th { font-size: .75rem; color: var(--muted); padding-top: 7px; padding-bottom: 7px; background: #fafbfc; }
+  .hmo-tr.hmo-sel { background: #eef4fb; }
+  .hmo-name { font-weight: 600; color: var(--ink); min-width: 0; }
+  .hmo-name small { display: block; font-weight: 400; font-size: .75rem; color: var(--muted); }
+  .hmo-stg { color: var(--ink); }
+  .hmo-act { color: var(--accent); min-width: 0; }
+  .hmo-own { color: var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hmo-chip { display: inline-flex; align-items: center; gap: 5px; font-size: .75rem; line-height: 1.2; padding: 2px 6px; border-radius: 3px; white-space: nowrap; background: var(--band); color: var(--muted); transition: background-color .3s ease, color .3s ease; }
+  .hmo-chip::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+  .hmo-chip.hmo-c-appr { background: #e8f0fa; color: var(--accent); }
+  .hmo-chip.hmo-c-fail { background: #f6efdf; color: var(--amber); }
+  .hmo-chip.hmo-c-ok { background: #e6f0e9; color: var(--green); }
+  .hmo-foot { font-size: .75rem; color: var(--muted); text-align: right; padding: 7px 12px; border-top: 1px solid var(--line); }
+  .hmo-flash { animation: hmo-flash .6s ease; }
+  @keyframes hmo-flash { from { opacity: .25; } to { opacity: 1; } }
+
+  /* Review drawer */
+  .hmo-drawer { position: absolute; top: 0; right: 0; bottom: 0; width: 300px; max-width: 100%; background: #ffffff; border-left: 1px solid var(--line); padding: 12px 16px; transform: translateX(102%); transition: transform .45s ease; display: flex; flex-direction: column; gap: 10px; }
+  .hmo-stage.hmo-open .hmo-drawer { transform: translateX(0); }
+  .hmo-act, .hmo-th > span:nth-child(4) { transition: opacity .25s ease; }
+  .hmo-stage.hmo-open .hmo-act, .hmo-stage.hmo-open .hmo-th > span:nth-child(4) { opacity: 0; }
+  .hmo-dhead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+  .hmo-dname { font-weight: 600; color: var(--ink); font-size: 12.5px; }
+  .hmo-dstage { font-size: .75rem; color: var(--muted); }
+  .hmo-panel { display: none; flex-direction: column; gap: 8px; }
+  .hmo-stage[data-hmo-panel="review"] .hmo-panel[data-hmo-p="review"],
+  .hmo-stage[data-hmo-panel="test"] .hmo-panel[data-hmo-p="test"],
+  .hmo-stage[data-hmo-panel="fix"] .hmo-panel[data-hmo-p="fix"],
+  .hmo-stage[data-hmo-panel="release"] .hmo-panel[data-hmo-p="release"] { display: flex; animation: hmo-flash .4s ease; }
+  .hmo-plabel { font-size: .75rem; color: var(--muted); }
+  .hmo-ptitle { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .hmo-ev { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 3px; }
+  .hmo-ev > div { display: flex; justify-content: space-between; gap: 8px; padding: 5px 8px; border-top: 1px solid var(--line); }
+  .hmo-ev > div:first-child { border-top: 0; }
+  .hmo-mono { font-family: var(--mono); font-size: .75rem; color: var(--ink); white-space: nowrap; }
+  .hmo-flabel { font-size: .75rem; color: var(--ink); margin-top: 2px; }
+  .hmo-flabel span { color: var(--muted); }
+  .hmo-note { min-height: 30px; border: 1px solid #b9c1ca; border-radius: 3px; padding: 6px 8px; color: var(--ink); }
+  .hmo-caret { display: inline-block; width: 1px; height: 12px; background: var(--ink); vertical-align: -2px; margin-left: 1px; opacity: 0; }
+  .hmo-typing .hmo-caret { opacity: 1; }
+  .hmo-btn { align-self: flex-start; font: inherit; font-size: .75rem; padding: 5px 12px; border-radius: 4px; border: 1px solid var(--line); background: var(--band); color: var(--faint); transition: background-color .25s ease, color .25s ease, border-color .25s ease; }
+  .hmo-btn.hmo-ready { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .hmo-btn.hmo-press { background: #004a9a; }
+  .hmo-res { display: flex; align-items: center; gap: 6px; font-size: .75rem; opacity: 0; transition: opacity .3s ease; }
+  .hmo-res.hmo-show { opacity: 1; }
+  .hmo-res.hmo-ok { color: var(--green); }
+  .hmo-res.hmo-warn { color: var(--amber); }
+  .hmo-res::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+  /* Pointer */
+  .hmo-cursor { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--ink); background: rgba(255,255,255,.6); opacity: 0; transition: transform .6s ease, opacity .25s ease; pointer-events: none; z-index: 5; }
+  .hmo-cursor.hmo-show { opacity: 1; }
+  .hmo-cursor.hmo-click { animation: hmo-click .35s ease; }
+  @keyframes hmo-click { 50% { width: 10px; height: 10px; margin: -5px 0 0 -5px; } }
+
+  /* Step caption, replay and text steps */
+  .hmo-bar { display: flex; flex-direction: column; align-items: flex-start; gap: 0; margin-top: 1rem; }
+  .hmo-cap { min-width: 0; min-height: 4.9rem; font-size: 1rem; line-height: 1.5; color: var(--body); max-width: 62ch; transition: opacity .25s ease; }
+  .hmo-cap.hmo-fade { opacity: .2; }
+  .hmo-capn { display: block; font-family: var(--mono); font-size: .8125rem; letter-spacing: .02em; color: var(--muted); margin-bottom: .15rem; }
+  html[data-theme="light"] .hmo-fig .hmo-replay { flex-shrink: 0; display: inline-flex; margin-top: .75rem; font: inherit; font-size: .9375rem; color: var(--accent); background: transparent; border: 1px solid var(--line); border-radius: 4px; padding: .35rem .8rem; cursor: pointer; }
+  html[data-theme="light"] .hmo-fig .hmo-replay[hidden] { visibility: hidden; }
+  @media (hover: hover) { html[data-theme="light"] .hmo-fig .hmo-replay:hover { border-color: currentColor; } }
+  .hmo-steps { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  html[data-theme="light"] .hmo-fig figcaption { margin-top: .5rem; }
+
+  /* Reduced motion: final frame plus every step as a static list */
+  .hmo-static .hmo-bar { display: none; }
+  .hmo-static .hmo-steps { position: static; width: auto; height: auto; margin: 1rem 0 0; padding: 0; list-style: none; overflow: visible; clip: auto; clip-path: none; white-space: normal; }
+  .hmo-static .hmo-steps li { font-size: 1rem; line-height: 1.55; color: var(--body); margin-bottom: .6rem; max-width: 66ch; }
+  .hmo-static .hmo-cursor { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .hmo-fig *, .hmo-fig *::before, .hmo-fig *::after { transition: none !important; animation: none !important; }
+  }
+
+  /* Medium container widths: drop the owner column */
+  @container hmo (max-width: 800px) {
+    .hmo-stage { grid-template-columns: 132px minmax(0, 1fr); }
+    .hmo-tr { grid-template-columns: 1.2fr .9fr 1fr 1.8fr; }
+    .hmo-own { display: none; }
+    .hmo-drawer { width: 280px; }
+  }
+  /* Small container widths: top bar instead of sidebar, rows as stacked cards, full-width drawer */
+  @container hmo (max-width: 600px) {
+    .hmo-stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 430px; }
+    .hmo-side { flex-direction: row; align-items: center; padding: 8px 10px; gap: 8px; }
+    .hmo-brand { margin: 0; font-size: 12px; }
+    .hmo-brand br { display: none; }
+    .hmo-sgl, .hmo-prod, .hmo-nav.hmo-rev { display: none; }
+    .hmo-nav { margin-left: auto; padding: 3px 6px; font-size: .75rem; }
+    .hmo-main { padding: 10px 10px; }
+    .hmo-crumb { margin: 0 -10px 10px; padding-left: 10px; }
+    .hmo-sub { margin-bottom: 8px; }
+    .hmo-th { display: none; }
+    .hmo-tr { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name chip" "stg stg" "act act"; gap: 2px 8px; padding: 8px 10px; }
+    .hmo-tr:nth-child(2) { border-top: 0; }
+    .hmo-name { grid-area: name; }
+    .hmo-name small { display: none; }
+    .hmo-stg { grid-area: stg; color: var(--muted); font-size: .75rem; }
+    .hmo-st { grid-area: chip; }
+    .hmo-act { grid-area: act; }
+    .hmo-foot { text-align: left; }
+    .hmo-drawer { width: 100%; top: 0; border-left: 0; padding: 10px 12px; gap: 8px; }
+    .hmo-dhead { margin: 0 -12px; padding-left: 12px; padding-right: 12px; }
+    .hmo-cap { min-height: 7.6rem; }
+  }
+  /* Stale approval animation (hme-): a mock of the review drawer */
+  html[data-theme="light"] .hme-fig { margin:2rem 0 0; min-width:0; }
+  html[data-theme="light"] .hme-fig:focus { outline:none; }
+  html[data-theme="light"] .hme-fig figcaption { margin-top:.75rem; font-size:.9375rem; line-height:1.5; color:var(--muted); max-width:72ch; }
+  .hme-stage { container:hme-stage / inline-size; background:var(--band); border:1px solid var(--line); border-radius:6px; padding:clamp(.75rem,3vw,1.75rem); }
+  .hme-drawer { background:#fff; border:1px solid var(--line); border-radius:6px; font-family:"72",system-ui,sans-serif; color:var(--body); font-size:.875rem; line-height:1.45; overflow:hidden; }
+  .hme-head { display:flex; align-items:flex-start; justify-content:space-between; gap:.75rem; padding:.9rem 1rem .8rem; border-bottom:1px solid var(--line); }
+  .hme-crumb { display:block; font-size:.75rem; color:var(--muted); margin-bottom:.15rem; }
+  .hme-title { display:block; font-size:1.0625rem; font-weight:700; color:var(--ink); letter-spacing:-.01em; }
+  /* status chip: three labels stacked in one cell, so its width never changes */
+  .hme-chip { display:inline-flex; flex-shrink:0; min-width:8.25rem; font-size:.75rem; font-weight:700; border-radius:3px; padding:.2rem .5rem; background:var(--band); color:var(--muted); transition:background-color .35s ease, color .35s ease; }
+  .hme-chip > span { display:none; align-items:center; gap:.35rem; white-space:nowrap; }
+  .hme-chip > span::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
+  .hme-chip .hme-c-wait { display:inline-flex; }
+  .hme-body { padding:.9rem 1rem 1rem; }
+  .hme-label { display:block; font-size:.75rem; font-weight:700; color:var(--muted); margin-bottom:.4rem; }
+  .hme-rows { border:1px solid var(--line); border-radius:3px; }
+  .hme-row { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr) 7.5rem; gap:.5rem; align-items:center; padding:.5rem .7rem; border-top:1px solid var(--line); transition:background-color .35s ease; }
+  .hme-row:first-child { border-top:0; }
+  .hme-row.hme-rh { font-size:.75rem; color:var(--muted); padding-top:.4rem; padding-bottom:.4rem; }
+  .hme-name { color:var(--ink); font-weight:700; }
+  .hme-sha { font-family:var(--mono); font-size:.8125rem; color:var(--body); display:grid; }
+  .hme-sha > span { grid-area:1/1; transition:opacity .3s ease, color .3s ease; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  .hme-sha .hme-k { display:none; font-family:"72",system-ui,sans-serif; font-size:.75rem; color:var(--muted); }
+  .hme-mark { display:grid; font-size:.75rem; font-weight:700; }
+  .hme-mark > span { grid-area:1/1; display:inline-flex; align-items:center; gap:.3rem; opacity:0; transition:opacity .3s ease; white-space:nowrap; }
+  .hme-mark > span::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
+  .hme-ok { color:var(--green); }
+  .hme-no { color:var(--amber); }
+  .hme-none, .hme-chk { color:var(--muted); }
+  .hme-mark .hme-none { opacity:1; }
+  .hme-a-empty { color:var(--faint); }
+  .hme-a-val, .hme-a-new, .hme-n-new { opacity:0; }
+  /* what changed: two contents stacked in one cell, so the height is fixed */
+  .hme-diffwrap { display:grid; margin-top:.9rem; }
+  .hme-diffwrap > div { grid-area:1/1; transition:opacity .35s ease; }
+  .hme-diff { opacity:0; }
+  .hme-diffbox { border:1px solid var(--line); border-radius:3px; padding:.55rem .7rem; font-family:var(--mono); font-size:.8125rem; line-height:1.5; }
+  .hme-del, .hme-add { display:block; padding:.1rem .4rem; border-radius:3px; }
+  .hme-del { color:var(--muted); text-decoration:line-through; }
+  .hme-add { color:var(--ink); background:#f6efdc; margin-top:.2rem; }
+  .hme-same { display:block; font-family:"72",system-ui,sans-serif; font-size:.75rem; color:var(--muted); margin-top:.45rem; }
+  .hme-nochange .hme-diffbox { font-family:"72",system-ui,sans-serif; color:var(--muted); display:flex; align-items:center; }
+  .hme-nochange { display:flex; flex-direction:column; }
+  .hme-nochange .hme-diffbox { flex:1; }
+  .hme-rv { display:inline-block; font-family:"72",system-ui,sans-serif; font-weight:700; font-size:.75rem; color:var(--green); margin-left:.4rem; opacity:0; transition:opacity .3s ease; }
+  /* footer and the Run again confirmation share one cell */
+  .hme-footwrap { display:grid; border-top:1px solid var(--line); background:#fff; }
+  .hme-footwrap > div { grid-area:1/1; display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap; padding:.75rem 1rem; transition:opacity .35s ease; }
+  .hme-who { display:grid; color:var(--body); min-width:0; flex:1 1 14rem; }
+  .hme-who > span { grid-area:1/1; opacity:0; transition:opacity .3s ease; }
+  .hme-who .hme-w0 { opacity:1; color:var(--muted); }
+  .hme-btns { display:flex; gap:.5rem; }
+  .hme-btn { display:inline-grid; font-size:.8125rem; font-weight:700; border-radius:4px; padding:.35rem .75rem; border:1px solid var(--line); color:var(--ink); background:#fff; transition:background-color .3s ease, color .3s ease, border-color .3s ease; }
+  .hme-btn > span { grid-area:1/1; opacity:0; transition:opacity .3s ease; text-align:center; white-space:nowrap; }
+  .hme-btn .hme-b0 { opacity:1; }
+  .hme-btn.hme-pri { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .hme-confirm { opacity:0; visibility:hidden; background:#fff; }
+  .hme-confirm .hme-q { flex:1 1 14rem; min-width:0; }
+  .hme-q strong { color:var(--ink); }
+
+  /* step states, cumulative classes on the drawer */
+  .hme-s1 .hme-chip { background:#e6f0e9; color:var(--green); }
+  .hme-s1 .hme-chip .hme-c-wait { display:none; }
+  .hme-s1 .hme-chip .hme-c-ok { display:inline-flex; }
+  .hme-s1 .hme-a-empty { opacity:0; }
+  .hme-s1 .hme-a-val { opacity:1; }
+  .hme-s1 .hme-r2 .hme-a-val { transition-delay:.25s; }
+  .hme-s1 .hme-r3 .hme-a-val { transition-delay:.5s; }
+  .hme-s1 .hme-mark .hme-none { opacity:0; }
+  .hme-s1 .hme-mark .hme-ok { opacity:1; }
+  .hme-s1 .hme-r2 .hme-mark .hme-ok { transition-delay:.25s; }
+  .hme-s1 .hme-r3 .hme-mark .hme-ok { transition-delay:.5s; }
+  .hme-s1 .hme-who .hme-w0 { opacity:0; }
+  .hme-s1 .hme-who .hme-w1 { opacity:1; }
+  .hme-s1 .hme-btn .hme-b0 { opacity:0; }
+  .hme-s1 .hme-btn .hme-b1 { opacity:1; }
+  .hme-s1 .hme-foot .hme-btn.hme-pri { background:#fff; border-color:var(--line); color:var(--muted); }
+
+  .hme-s2 .hme-r1 { background:var(--band); }
+  .hme-s2 .hme-r1 .hme-n-old { opacity:0; }
+  .hme-s2 .hme-r1 .hme-n-new { opacity:1; color:var(--ink); font-weight:700; }
+
+  .hme-s2 .hme-r1 .hme-mark .hme-ok { opacity:0; transition-delay:0s; }
+  .hme-s2 .hme-r1 .hme-mark .hme-chk { opacity:1; }
+  .hme-s3 .hme-r1 .hme-mark .hme-chk { opacity:0; }
+  .hme-s3 .hme-r1 .hme-mark .hme-no { opacity:1; }
+
+  .hme-s4 .hme-chip { background:#f6efdc; color:var(--amber); }
+  .hme-s4 .hme-chip .hme-c-ok { display:none; }
+  .hme-s4 .hme-chip .hme-c-stale { display:inline-flex; }
+  .hme-s4 .hme-nochange { opacity:0; }
+  .hme-s4 .hme-diff { opacity:1; }
+  .hme-s4 .hme-who .hme-w1 { opacity:0; }
+  .hme-s4 .hme-who .hme-w2 { opacity:1; }
+  .hme-s4 .hme-btn .hme-b1 { opacity:0; }
+  .hme-s4 .hme-btn .hme-b2 { opacity:1; }
+  .hme-s4 .hme-foot .hme-btn.hme-pri { background:var(--accent); border-color:var(--accent); color:#fff; }
+
+  .hme-s5 .hme-chip { background:#e6f0e9; color:var(--green); }
+  .hme-s5 .hme-chip .hme-c-stale { display:none; }
+  .hme-s5 .hme-chip .hme-c-ok2 { display:inline-flex; }
+  .hme-s5 .hme-r1 { background:#fff; }
+  .hme-s5 .hme-r1 .hme-n-new { font-weight:400; color:var(--body); }
+  .hme-s5 .hme-r1 .hme-a-val { opacity:0; transition-delay:0s; }
+  .hme-s5 .hme-r1 .hme-a-new { opacity:1; }
+  .hme-s5 .hme-r1 .hme-mark .hme-no { opacity:0; }
+  .hme-s5 .hme-r1 .hme-mark .hme-ok { opacity:1; transition-delay:.2s; }
+  .hme-s5 .hme-rv { opacity:1; }
+  .hme-s5 .hme-who .hme-w2 { opacity:0; }
+  .hme-s5 .hme-who .hme-w3 { opacity:1; }
+  .hme-s5 .hme-btn .hme-b2 { opacity:0; }
+  .hme-s5 .hme-btn .hme-b3 { opacity:1; }
+  .hme-s5 .hme-foot .hme-btn.hme-pri { background:#fff; border-color:var(--line); color:var(--muted); }
+
+  .hme-drawer .hme-foot .hme-btn.hme-pri.hme-press { background:#004a99; border-color:#004a99; }
+  .hme-s6 .hme-foot { opacity:0; }
+  .hme-s6 .hme-confirm { opacity:1; visibility:visible; }
+
+  /* step caption: every caption stacked in one cell, so the height never changes */
+  .hme-caps { display:grid; margin-top:1rem; }
+  .hme-cap { grid-area:1/1; opacity:0; transition:opacity .35s ease; max-width:62ch; }
+  .hme-cap.hme-on { opacity:1; }
+  .hme-step { display:block; font-family:var(--mono); font-size:.8125rem; letter-spacing:.02em; color:var(--muted); margin-bottom:.2rem; }
+  .hme-say { display:block; font-size:1rem; line-height:1.55; color:var(--body); }
+
+  /* the same steps as text: visually hidden while animated, a plain list with reduced motion */
+  .hme-list { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0; }
+  html[data-theme="light"] .hme-fig .hme-replay { display:inline-flex; margin-top:.75rem; font:inherit; font-size:.9375rem; color:var(--accent); background:transparent; border:1px solid var(--line); border-radius:4px; padding:.35rem .8rem; cursor:pointer; }
+  html[data-theme="light"] .hme-fig .hme-replay[hidden] { visibility:hidden; }
+  html[data-theme="light"] .hme-fig.hme-static .hme-replay { display:none; }
+  @media (hover: hover) { html[data-theme="light"] .hme-fig .hme-replay:hover { border-color:currentColor; } }
+
+  @container hme-stage (max-width:620px) {
+    .hme-row { grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; row-gap:.25rem; }
+    .hme-row .hme-name { grid-column:1 / -1; }
+    .hme-row.hme-rh { display:none; }
+    .hme-sha .hme-k { display:block; }
+    .hme-sha { grid-template-rows:auto auto; }
+    .hme-sha .hme-k { grid-row:1; }
+    .hme-sha > span:not(.hme-k) { grid-row:2; }
+    .hme-mark { justify-self:end; }
+  }
+
+  /* reduced motion: final frame, no caption swap, all steps as a visible list */
+  .hme-fig.hme-static .hme-caps { display:none; }
+  html[data-theme="light"] .hme-fig.hme-static .hme-list { position:static; width:auto; height:auto; margin:1rem 0 0; padding:0; list-style:none; overflow:visible; clip:auto; clip-path:none; white-space:normal; }
+  html[data-theme="light"] .hme-fig.hme-static .hme-list li { font-size:1rem; line-height:1.55; color:var(--body); margin-bottom:.6rem; max-width:66ch; }
+  .hme-fig.hme-static * { transition:none !important; }
+  @media (prefers-reduced-motion: reduce) { .hme-fig * { transition:none !important; } }
+  /* Honest status animation (prefix hms-) */
+  html[data-theme="light"] .hms-fig { margin:2rem 0 0; min-width:0; container:hms-fig / inline-size; }
+  html[data-theme="light"] .hms-fig:focus { outline:none; }
+  html[data-theme="light"] .hms-fig .hms-stage { background:var(--band); border:1px solid var(--line); border-radius:6px; padding:clamp(.75rem,3vw,2rem); }
+  html[data-theme="light"] .hms-fig .hms-panel { background:#ffffff; border:1px solid var(--line); border-radius:6px; font-family:"72",system-ui,sans-serif; color:var(--body); font-size:.875rem; line-height:1.4; }
+  html[data-theme="light"] .hms-fig .hms-head { display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding:.85rem 1.1rem; border-bottom:1px solid var(--line); }
+  html[data-theme="light"] .hms-fig .hms-title { font-weight:600; font-size:.9375rem; color:var(--ink); }
+  html[data-theme="light"] .hms-fig .hms-pill { display:inline-flex; align-items:center; gap:.35rem; font-size:.75rem; padding:.2rem .55rem; border-radius:3px; white-space:nowrap; }
+  html[data-theme="light"] .hms-fig .hms-pill::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
+  html[data-theme="light"] .hms-fig .hms-pill-kit { color:var(--green); background:color-mix(in srgb, var(--green) 10%, #ffffff); }
+  html[data-theme="light"] .hms-fig .hms-grid { display:grid; grid-template-columns:1fr 1.15fr 1fr; }
+  html[data-theme="light"] .hms-fig .hms-col { padding:1rem 1.1rem 1.15rem; min-width:0; }
+  html[data-theme="light"] .hms-fig .hms-col + .hms-col { border-left:1px solid var(--line); }
+  html[data-theme="light"] .hms-fig .hms-col-label { font-family:var(--mono); font-size:.75rem; letter-spacing:.02em; color:var(--muted); margin-bottom:.75rem; }
+  html[data-theme="light"] .hms-fig .hms-crit { border:1px solid var(--line); border-radius:3px; padding:.6rem .7rem; margin-bottom:.55rem; }
+  html[data-theme="light"] .hms-fig .hms-crit-name { display:block; font-size:.75rem; color:var(--muted); }
+  html[data-theme="light"] .hms-fig .hms-crit-val { display:block; font-weight:600; color:var(--ink); font-size:.9375rem; margin:.1rem 0 .35rem; }
+  html[data-theme="light"] .hms-fig .hms-tag { display:inline-block; font-family:var(--mono); font-size: .75rem; color:var(--amber); border:1px solid color-mix(in srgb, var(--amber) 35%, #ffffff); border-radius:3px; padding:.05rem .35rem; }
+  html[data-theme="light"] .hms-fig .hms-people { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:.4rem; margin-bottom:.7rem; }
+  html[data-theme="light"] .hms-fig .hms-p { display:flex; flex-direction:column; align-items:center; gap:.3rem; }
+  html[data-theme="light"] .hms-fig .hms-pid { flex:none; display:flex; align-items:center; justify-content:center; width:1.9rem; height:1.9rem; border-radius:50%; background:var(--band); border:1px solid var(--line); font-size: .75rem; font-weight:600; color:var(--ink); }
+  html[data-theme="light"] .hms-fig .hms-order { display:flex; flex-direction:column; gap:.2rem; width:100%; max-width:2.6rem; }
+  html[data-theme="light"] .hms-fig .hms-sc { display:block; text-align:center; font-family:var(--mono); font-size: .75rem; border-radius:3px; padding:.1rem 0; }
+  html[data-theme="light"] .hms-fig .hms-sc-a { color:var(--accent); background:color-mix(in srgb, var(--accent) 9%, #ffffff); }
+  html[data-theme="light"] .hms-fig .hms-sc-b { color:var(--ink); background:var(--band); }
+  html[data-theme="light"] .hms-fig .hms-kit-row { display:flex; align-items:center; gap:.45rem; font-size:.75rem; color:var(--body); margin-top:.35rem; }
+  html[data-theme="light"] .hms-fig .hms-seed { width:.5rem; height:.5rem; background:var(--ink); transform:rotate(45deg); flex:none; }
+  html[data-theme="light"] .hms-fig .hms-seeds { display:inline-flex; gap:.35rem; margin-right:.2rem; }
+  html[data-theme="light"] .hms-fig .hms-slot { border:1.5px dashed var(--ink); border-radius:3px; padding:.75rem .7rem; }
+  html[data-theme="light"] .hms-fig .hms-slot-row { display:flex; flex-direction:column; gap:.3rem; margin-bottom:.7rem; font-size:.75rem; color:var(--muted); }
+  html[data-theme="light"] .hms-fig .hms-blank { display:block; height:1.2rem; border-bottom:1px solid var(--line); }
+  html[data-theme="light"] .hms-fig .hms-slot-state { font-weight:600; font-size:1.0625rem; color:var(--ink); }
+  html[data-theme="light"] .hms-fig .hms-slot-note { font-size:.75rem; color:var(--muted); margin-top:.15rem; }
+
+  /* Animated mode: hidden until its step is reached (no layout change, only opacity) */
+  html[data-theme="light"] .hms-fig.hms-anim [data-hms-at] { transition:opacity .5s ease, transform .5s ease; }
+  html[data-theme="light"] .hms-fig.hms-anim .hms-p { transition-delay:calc(var(--hms-i) * 110ms); }
+  html[data-theme="light"] .hms-fig.hms-anim [data-hms-at]:not(.hms-on) { opacity:0; transform:translateY(4px); }
+  html[data-theme="light"] .hms-fig.hms-anim .hms-order[data-hms-at]:not(.hms-on) { opacity:.25; transform:none; }
+  /* The empty result slot is present from the start, faint until the last step */
+  html[data-theme="light"] .hms-fig.hms-anim .hms-result[data-hms-at]:not(.hms-on) { opacity:.45; transform:none; }
+  html[data-theme="light"] .hms-fig .hms-result .hms-slot { transition:border-color .5s ease; }
+  html[data-theme="light"] .hms-fig.hms-anim .hms-result:not(.hms-on) .hms-slot { border-color:var(--line); }
+  html[data-theme="light"] .hms-fig.hms-anim .hms-result:not(.hms-on) .hms-slot-state,
+  html[data-theme="light"] .hms-fig.hms-anim .hms-result:not(.hms-on) .hms-slot-note { opacity:0; }
+  html[data-theme="light"] .hms-fig .hms-slot-state, html[data-theme="light"] .hms-fig .hms-slot-note { transition:opacity .5s ease .25s; }
+
+  /* Step captions */
+  html[data-theme="light"] .hms-fig .hms-cap { display:none; }
+  html[data-theme="light"] .hms-fig.hms-anim .hms-cap { display:grid; margin-top:1rem; }
+  html[data-theme="light"] .hms-fig .hms-cap-item { grid-area:1 / 1; opacity:0; transition:opacity .2s ease; }
+  html[data-theme="light"] .hms-fig .hms-cap-item.hms-on { opacity:1; transition:opacity .35s ease .22s; }
+  html[data-theme="light"] .hms-fig .hms-cap-n, html[data-theme="light"] .hms-fig .hms-steps-n { display:block; font-family:var(--mono); font-size:.8125rem; letter-spacing:.02em; color:var(--muted); margin-bottom:.2rem; }
+  html[data-theme="light"] .hms-fig .hms-cap-t { display:block; font-size:1rem; line-height:1.55; color:var(--body); max-width:66ch; }
+  html[data-theme="light"] .hms-fig .hms-steps { margin:1rem 0 0; padding-left:0; list-style:none; }
+  html[data-theme="light"] .hms-fig .hms-steps li { font-size:1rem; line-height:1.55; color:var(--body); margin-bottom:.6rem; max-width:66ch; }
+  html[data-theme="light"] .hms-fig.hms-anim .hms-steps { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  html[data-theme="light"] .hms-fig .hms-replay { display:inline-flex; margin-top:.75rem; font:inherit; font-size:.9375rem; color:var(--accent); background:transparent; border:1px solid var(--line); border-radius:4px; padding:.35rem .8rem; cursor:pointer; }
+  html[data-theme="light"] .hms-fig .hms-replay[hidden] { visibility:hidden; }
+  html[data-theme="light"] .hms-fig:not(.hms-anim) .hms-replay { display:none; }
+  html[data-theme="light"] .hms-fig .hms-replay:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  @media (hover: hover) { html[data-theme="light"] .hms-fig .hms-replay:hover { border-color:currentColor; } }
+  html[data-theme="light"] .hms-fig figcaption { margin-top:.75rem; font-size:.9375rem; line-height:1.5; color:var(--muted); max-width:72ch; }
+
+  @container hms-fig (max-width:640px){
+    html[data-theme="light"] .hms-fig .hms-grid { grid-template-columns:1fr; }
+    html[data-theme="light"] .hms-fig .hms-col + .hms-col { border-left:0; border-top:1px solid var(--line); }
+    html[data-theme="light"] .hms-fig .hms-bar .hms-crits { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
+    html[data-theme="light"] .hms-fig .hms-bar .hms-crit { margin-bottom:0; }
+    html[data-theme="light"] .hms-fig .hms-slot-rows { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+    html[data-theme="light"] .hms-fig .hms-head { padding:.75rem .85rem; }
+    html[data-theme="light"] .hms-fig .hms-col { padding:.85rem; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html[data-theme="light"] .hms-fig [data-hms-at], html[data-theme="light"] .hms-fig .hms-cap-item, html[data-theme="light"] .hms-fig .hms-slot, html[data-theme="light"] .hms-fig .hms-slot-state, html[data-theme="light"] .hms-fig .hms-slot-note { transition:none; }
+  }
+  html[data-theme="light"] .hmn-fig { margin:2rem 0 0; min-width:0; }
+  html[data-theme="light"] .hmn-fig:focus { outline:none; }
+  html[data-theme="light"] .hmn-fig .hmn-stage { background:var(--band); border:1px solid var(--line); border-radius:6px; padding:clamp(.75rem,2.5vw,1.5rem); font-family:"72",system-ui,sans-serif; color:var(--ink); }
+  html[data-theme="light"] .hmn-fig .hmn-win { background:#ffffff; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  html[data-theme="light"] .hmn-fig .hmn-bar { display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding:.6rem .9rem; border-bottom:1px solid var(--line); font-size:.875rem; }
+  html[data-theme="light"] .hmn-fig .hmn-bar-t { font-weight:700; color:var(--ink); }
+  html[data-theme="light"] .hmn-fig .hmn-bar-t span { font-weight:400; color:var(--muted); }
+  html[data-theme="light"] .hmn-fig .hmn-chip { display:inline-flex; align-items:center; gap:.35rem; font-size:.75rem; line-height:1.3; padding:.15rem .5rem; border-radius:3px; white-space:nowrap; }
+  html[data-theme="light"] .hmn-fig .hmn-chip::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; flex-shrink:0; }
+  html[data-theme="light"] .hmn-fig .hmn-chip-amber { color:var(--amber); background:#fbf3e2; }
+  html[data-theme="light"] .hmn-fig .hmn-chip-green { color:var(--green); background:#e9f3ec; }
+  html[data-theme="light"] .hmn-fig .hmn-chip-muted { color:var(--muted); background:var(--band); }
+
+  html[data-theme="light"] .hmn-fig .hmn-grid { display:grid; grid-template-columns:minmax(0,1.2fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1.15fr); align-items:stretch; gap:0; padding:.9rem; }
+  html[data-theme="light"] .hmn-fig .hmn-panel { border:1px solid var(--line); border-radius:3px; padding:.75rem; min-width:0; transition:border-color .4s ease, background-color .4s ease; }
+  html[data-theme="light"] .hmn-fig .hmn-lbl { display:block; font-family:var(--mono); font-size:.75rem; letter-spacing:.02em; color:var(--muted); margin-bottom:.5rem; }
+  html[data-theme="light"] .hmn-fig .hmn-meta { font-size:.75rem; line-height:1.45; color:var(--body); margin-bottom:.6rem; transition:color .4s ease; }
+
+  html[data-theme="light"] .hmn-fig .hmn-rows { list-style:none; margin:0; padding:0; display:grid; gap:.4rem; }
+  html[data-theme="light"] .hmn-fig .hmn-row { display:grid; grid-template-columns:1.6rem minmax(0,1fr) auto; grid-template-rows:auto auto; column-gap:.5rem; row-gap:.25rem; align-items:center; font-size:.8125rem; }
+  html[data-theme="light"] .hmn-fig .hmn-av { grid-row:1 / span 2; width:1.6rem; height:1.6rem; border-radius:3px; background:#e8f0fa; color:var(--accent); font-size: .75rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  html[data-theme="light"] .hmn-fig .hmn-nm { color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  html[data-theme="light"] .hmn-fig .hmn-ord { font-family:var(--mono); font-size: .75rem; color:var(--muted); white-space:nowrap; }
+  html[data-theme="light"] .hmn-fig .hmn-track { grid-column:2 / span 2; height:4px; background:var(--line); border-radius:2px; overflow:hidden; }
+  html[data-theme="light"] .hmn-fig .hmn-fill { display:block; height:100%; width:100%; background:var(--accent); transform-origin:left center; }
+  html[data-theme="light"] .hmn-fig .hmn-foot { margin-top:.6rem; font-size:.75rem; color:var(--muted); }
+
+  html[data-theme="light"] .hmn-fig .hmn-arrow { display:flex; align-items:center; justify-content:center; color:var(--faint); }
+  html[data-theme="light"] .hmn-fig .hmn-arrow svg { width:1.25rem; height:.75rem; display:block; transform-origin:left center; transition:transform .45s ease, color .45s ease; }
+
+  html[data-theme="light"] .hmn-fig .hmn-conds { display:grid; gap:.35rem; }
+  html[data-theme="light"] .hmn-fig .hmn-cond { display:flex; align-items:flex-start; gap:.5rem; font-size:.8125rem; line-height:1.4; color:var(--ink); border:1px solid var(--line); border-radius:3px; padding:.45rem .55rem; background:#ffffff; transition:border-color .35s ease; }
+  html[data-theme="light"] .hmn-fig .hmn-cond::before { content:""; width:7px; height:7px; margin-top:.35rem; border-radius:50%; border:1.5px solid var(--faint); flex-shrink:0; transition:background-color .35s ease, border-color .35s ease; }
+  html[data-theme="light"] .hmn-fig .hmn-and { font-family:var(--mono); font-size: .75rem; color:var(--muted); padding-left:.6rem; }
+  html[data-theme="light"] .hmn-fig .hmn-res { margin-top:.6rem; font-family:var(--mono); font-size: .75rem; color:var(--muted); }
+
+  html[data-theme="light"] .hmn-fig .hmn-paths { display:grid; gap:.4rem; }
+  html[data-theme="light"] .hmn-fig .hmn-path { border:1px solid var(--line); border-radius:3px; padding:.5rem .6rem; background:#ffffff; }
+  html[data-theme="light"] .hmn-fig .hmn-path-t { display:block; font-size:.8125rem; font-weight:700; line-height:1.3; color:var(--ink); margin-bottom:.3rem; }
+  html[data-theme="light"] .hmn-fig .hmn-pilot { border-color:#b9cfe8; }
+  html[data-theme="light"] .hmn-fig .hmn-just { margin-top:.5rem; padding-top:.45rem; border-top:1px dashed var(--line); }
+  html[data-theme="light"] .hmn-fig .hmn-just-l { display:block; font-size: .75rem; color:var(--muted); margin-bottom:.3rem; }
+  html[data-theme="light"] .hmn-fig .hmn-inv { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.3rem; }
+  html[data-theme="light"] .hmn-fig .hmn-inv li { font-size: .75rem; line-height:1.3; color:var(--accent); border:1px solid #b9cfe8; border-radius:3px; padding:.15rem .4rem; background:#f4f8fd; }
+
+  /* Step captions: a plain ordered list by default (no script, reduced motion) */
+  html[data-theme="light"] .hmn-fig .hmn-caps { list-style:none; margin:1rem 0 0; padding:0; display:grid; gap:.6rem; }
+  html[data-theme="light"] .hmn-fig .hmn-cap { max-width:66ch; }
+  html[data-theme="light"] .hmn-fig .hmn-cap-n { display:block; font-family:var(--mono); font-size:.8125rem; letter-spacing:.02em; color:var(--muted); margin-bottom:.15rem; }
+  html[data-theme="light"] .hmn-fig .hmn-cap-s { display:block; font-size:1rem; line-height:1.55; color:var(--body); }
+  html[data-theme="light"] .hmn-fig figcaption { margin-top:.75rem; font-size:.9375rem; line-height:1.5; color:var(--muted); max-width:72ch; }
+  html[data-theme="light"] .hmn-fig .hmn-replay { display:inline-flex; margin-top:.75rem; font:inherit; font-size:.9375rem; color:var(--accent); background:transparent; border:1px solid var(--line); border-radius:4px; padding:.35rem .8rem; cursor:pointer; }
+  html[data-theme="light"] .hmn-fig .hmn-replay[hidden] { display:none; }
+  html[data-theme="light"] .hmn-anim .hmn-replay[hidden] { display:inline-flex; visibility:hidden; } /* keeps its space: no shift when it appears */
+  @media (hover: hover) { html[data-theme="light"] .hmn-fig .hmn-replay:hover { border-color:currentColor; } }
+
+  /* Animated mode: everything keeps its place, only opacity and transforms change */
+  html[data-theme="light"] .hmn-anim .hmn-caps { display:grid; gap:0; }
+  html[data-theme="light"] .hmn-anim .hmn-cap { grid-area:1 / 1; opacity:0; transition:opacity .15s ease; }
+  html[data-theme="light"] .hmn-anim .hmn-cap.hmn-cur { opacity:1; transition:opacity .35s ease .2s; }
+  html[data-theme="light"] .hmn-anim .hmn-row,
+  html[data-theme="light"] .hmn-anim .hmn-cond,
+  html[data-theme="light"] .hmn-anim .hmn-res,
+  html[data-theme="light"] .hmn-anim .hmn-and,
+  html[data-theme="light"] .hmn-anim .hmn-path,
+  html[data-theme="light"] .hmn-anim .hmn-just,
+  html[data-theme="light"] .hmn-anim .hmn-inv li { opacity:0; transform:translateY(4px); transition:opacity .4s ease, transform .4s ease, border-color .35s ease; }
+  html[data-theme="light"] .hmn-anim .hmn-fill { transform:scaleX(0); }
+  html[data-theme="light"] .hmn-anim .hmn-arrow svg { transform:scaleX(0); }
+  html[data-theme="light"] .hmn-anim.hmn-reset * { transition:none !important; animation:none !important; }
+
+  html[data-theme="light"] .hmn-anim .hmn-s1 .hmn-row { opacity:1; transform:none; transition-delay:calc(var(--hmn-i) * 140ms); }
+  html[data-theme="light"] .hmn-anim .hmn-s2 .hmn-fill { animation:hmn-fill 1.5s ease-out forwards; animation-delay:calc(var(--hmn-i) * 180ms); }
+  html[data-theme="light"] .hmn-anim .hmn-s2 .hmn-rev .hmn-meta { color:var(--ink); }
+  html[data-theme="light"] .hmn-anim .hmn-s3 .hmn-a1 svg { transform:none; color:var(--accent); }
+  html[data-theme="light"] .hmn-anim .hmn-s3 .hmn-rule { border-color:#b9cfe8; background:#f4f8fd; }
+  html[data-theme="light"] .hmn-anim .hmn-s3 .hmn-cond { opacity:1; transform:none; border-color:#b9cfe8; transition-delay:calc(300ms + var(--hmn-i) * 450ms); }
+  html[data-theme="light"] .hmn-anim .hmn-s3 .hmn-cond::before { background:var(--accent); border-color:var(--accent); transition-delay:calc(600ms + var(--hmn-i) * 450ms); }
+  html[data-theme="light"] .hmn-anim .hmn-s3 .hmn-res { opacity:1; transform:none; transition-delay:1.5s; }
+  html[data-theme="light"] .hmn-anim .hmn-s3 .hmn-and { opacity:1; transform:none; transition-delay:.6s; }
+  html[data-theme="light"] .hmn-anim .hmn-s4 .hmn-a2 svg { transform:none; color:var(--accent); }
+  html[data-theme="light"] .hmn-anim .hmn-s4 .hmn-path { opacity:1; transform:none; transition-delay:calc(250ms + var(--hmn-i) * 350ms); }
+  html[data-theme="light"] .hmn-anim .hmn-s5 .hmn-just { opacity:1; transform:none; }
+  html[data-theme="light"] .hmn-anim .hmn-s5 .hmn-pilot { border-color:var(--accent); }
+  html[data-theme="light"] .hmn-anim .hmn-s5 .hmn-inv li { opacity:1; transform:none; transition-delay:calc(350ms + var(--hmn-i) * 300ms); }
+  html[data-theme="light"] .hmn-anim.hmn-paused * { animation-play-state:paused !important; }
+  /* planned sessions, not progress: the test has not run */
+  html[data-theme="light"] .hmn-fig .hmn-track { display:none; }
+  @keyframes hmn-fill { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+
+  /* Without script or with reduced motion the final frame is shown */
+  html[data-theme="light"] .hmn-fig:not(.hmn-anim) .hmn-arrow svg { color:var(--accent); }
+  html[data-theme="light"] .hmn-fig:not(.hmn-anim) .hmn-rule { border-color:#b9cfe8; background:#f4f8fd; }
+  html[data-theme="light"] .hmn-fig:not(.hmn-anim) .hmn-cond { border-color:#b9cfe8; }
+  html[data-theme="light"] .hmn-fig:not(.hmn-anim) .hmn-cond::before { background:var(--accent); border-color:var(--accent); }
+  html[data-theme="light"] .hmn-fig:not(.hmn-anim) .hmn-pilot { border-color:var(--accent); }
+
+  @media (max-width:860px) {
+    html[data-theme="light"] .hmn-fig .hmn-grid { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1.5rem auto 1.5rem auto; }
+    html[data-theme="light"] .hmn-fig .hmn-arrow { transform:rotate(90deg); }
+    html[data-theme="light"] .hmn-fig .hmn-rows { grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); column-gap:1rem; }
+  }
+  @media (max-width:480px) {
+    html[data-theme="light"] .hmn-fig .hmn-grid { padding:.6rem; }
+    html[data-theme="light"] .hmn-fig .hmn-bar { flex-wrap:wrap; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-theme="light"] .hmn-fig * { transition:none !important; animation:none !important; }
+  }
+  /* Shared by the five walkthrough animations: one Replay button and one focus ring */
+  /* Narrow screens: keep the pipeline text at 12px or more; the frame scrolls and the script follows the active step */
+  @media (max-width:860px) { html[data-theme="light"] .hmp-fig .diagram-scroll svg { min-width:1050px; } }
+  html[data-theme="light"] .hmp-replay:focus-visible, html[data-theme="light"] .hmo-replay:focus-visible, html[data-theme="light"] .hme-replay:focus-visible, html[data-theme="light"] .hms-replay:focus-visible, html[data-theme="light"] .hmn-replay:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
   </style>
 </head>
 <body>
@@ -145,12 +671,6 @@
       <div class="cs-summary-cell" data-beat="outcome"><div class="cs-summary-label">Result</div><div class="cs-summary-value">A running local companion from setup to release; the review-time benefit is not yet measured</div></div>
       <div class="cs-summary-cell" data-beat="approach"><div class="cs-summary-label">My role</div><div class="cs-summary-value">Product owner, designer and sole builder; directed coding and research agents and set the decision rules up front</div></div>
     </div>
-    <ul class="facts" aria-label="Key numbers">
-      <li><strong>5 days</strong><span>from plan to a running local POC</span></li>
-      <li><strong>103</strong><span>commits, single author</span></li>
-      <li><strong>269</strong><span>automated tests passing across 31 files</span></li>
-      <li><strong>17</strong><span>architecture decision records</span></li>
-    </ul>
   </div>
 </section>
 
@@ -160,9 +680,9 @@
     <div class="cs-section" data-beat="problem" id="problem">
       <div class="cs-section-label">The problem</div>
       <h2 id="s-problem">Approving a handover meant reassembling it by hand</h2>
-      <p>Agent-assisted product work spreads across separate harnesses, each with its own repositories, context files, sessions and review notes. When agents do product discovery, write code and run tests, each stage works well on its own. The handover between them does not. A reviewer opens three repositories, an issue tracker and a stack of chat sessions to answer simple questions: which version was tested, did it change after approval, and what happens next?</p>
-      <p>I designed for a product or engineering lead who reviews handovers for several products at once. That is an assumption to test with real reviewers, not a validated finding.</p>
-      <p>Harness Manager started as a question rather than a product: can a small layer connecting stages, evidence and human decisions make that review faster without letting anything slip through? A review of existing agent and delivery tools found substantial overlap, which shaped the bet: reuse, do not rebuild.</p>
+      <p>Agent-assisted product work runs in separate harnesses, each with its own repositories, context files, sessions and review notes. Each stage works on its own; the handover between them does not. To answer which version was tested, whether it changed after approval and what happens next, a reviewer opens three repositories, an issue tracker and a stack of chat sessions.</p>
+      <p>I designed for a lead who reviews handovers for several products at once. That is an assumption to test with real reviewers.</p>
+      <p>The question: can a small layer that connects stages, evidence and human decisions make that review faster without letting anything slip through? Existing agent and delivery tools already covered much of it, so the bet was to reuse, not rebuild.</p>
     </div>
 
     <div class="cs-section" data-beat="approach" id="model">
@@ -170,77 +690,129 @@
       <h2 id="s-pipeline">Three harnesses per product,<span class="tone"> a person at every forward gate</span></h2>
       <p>Product, engineering and testing each run their agent with its own context and workspace. Approval runs from specification to engineering, implementation to testing and test evidence to release. Failed tests go back to engineering with their evidence; release findings go back to product.</p>
       <p>The manager does not replace the agent runtime or the code host. It records which exact artifact each decision covers and shows the next human action.</p>
-      <figure class="figure">
+      <figure class="figure hmp-fig" id="hmp-fig">
         <div class="diagram-scroll" tabindex="0" role="group" aria-label="Pipeline diagram, scrollable on small screens">
-          <svg viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pipe-t pipe-d">
-            <title id="pipe-t">Three-harness pipeline with human approval gates</title>
-            <desc id="pipe-d">A person briefs the product harness. Product, engineering and testing harnesses each run one agent in its own workspace. Between product and engineering, engineering and testing, and testing and release, a person approves a gate. Failed tests return from testing to engineering with evidence. Release findings return to product.</desc>
+          <svg class="hmp-svg" viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <defs>
-              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <marker id="hmp-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M0 0 L10 5 L0 10 z" fill="#5d6772"/>
               </marker>
-              <marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M0 0 L10 5 L0 10 z" fill="#005cbf"/>
+              <marker id="hmp-arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" fill="#8a6100"/>
               </marker>
             </defs>
             <g font-family="'72', system-ui, sans-serif">
-              <!-- person + approval rail -->
+              <!-- person and approval rail -->
+              <circle class="hmp-ring" data-cur="1 3 5 7 10" cx="110" cy="56" r="33" fill="none" stroke="#005cbf" stroke-width="2"/>
               <circle cx="110" cy="56" r="28" fill="#15191e"/>
               <text x="110" y="61" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">You</text>
-              <line x1="110" y1="84" x2="110" y2="146" stroke="#5d6772" stroke-width="1.5" marker-end="url(#arr)"/>
-              <text x="120" y="122" font-size="13" fill="#5d6772">brief</text>
-              <path d="M138 56 H830" fill="none" stroke="#005cbf" stroke-width="1.5" stroke-dasharray="2 4"/>
-              <line x1="255" y1="56" x2="255" y2="182" stroke="#005cbf" stroke-width="1.5" stroke-dasharray="2 4"/>
-              <line x1="545" y1="56" x2="545" y2="182" stroke="#005cbf" stroke-width="1.5" stroke-dasharray="2 4"/>
-              <line x1="830" y1="56" x2="830" y2="182" stroke="#005cbf" stroke-width="1.5" stroke-dasharray="2 4"/>
-              <text x="400" y="44" text-anchor="middle" font-size="13" fill="#005cbf" font-weight="700">A person signs every forward gate</text>
+              <g class="hmp-el" data-on="1">
+                <line x1="110" y1="84" x2="110" y2="146" stroke="#5d6772" stroke-width="1.5" marker-end="url(#hmp-arr)"/>
+                <text x="120" y="122" font-size="13" fill="#5d6772">brief</text>
+              </g>
+              <path class="hmp-el hmp-rail" data-on="3" d="M138 56 H830" fill="none" stroke="#005cbf" stroke-width="1.5" stroke-dasharray="2 4"/>
+              <line class="hmp-el hmp-rail" data-on="3" data-cur="3 10" x1="255" y1="56" x2="255" y2="182" stroke="#005cbf" stroke-width="1.5" stroke-dasharray="2 4"/>
+              <line class="hmp-el hmp-rail" data-on="5" data-cur="5 10" x1="545" y1="56" x2="545" y2="182" stroke="#005cbf" stroke-width="1.5" stroke-dasharray="2 4"/>
+              <line class="hmp-el hmp-rail" data-on="7" data-cur="7 10" x1="830" y1="56" x2="830" y2="182" stroke="#005cbf" stroke-width="1.5" stroke-dasharray="2 4"/>
+              <text class="hmp-el" data-on="3" x="400" y="44" text-anchor="middle" font-size="13" fill="#005cbf" font-weight="700">A person signs every forward gate</text>
 
               <!-- harness boxes -->
-              <rect x="20" y="150" width="180" height="100" rx="6" fill="#e8f0fa" stroke="#005cbf" stroke-width="1.5"/>
-              <text x="110" y="194" text-anchor="middle" font-size="20" font-weight="900" fill="#15191e">Product</text>
-              <text x="110" y="218" text-anchor="middle" font-size="13" fill="#3d4652">agent, own workspace</text>
+              <g class="hmp-el hmp-box" data-on="1" data-cur="1 2" data-back="9">
+                <rect x="20" y="150" width="180" height="100" rx="6" fill="#e8f0fa" stroke="#005cbf" stroke-width="1.5"/>
+                <text x="110" y="190" text-anchor="middle" font-size="20" font-weight="900" fill="#15191e">Product</text>
+                <text x="110" y="212" text-anchor="middle" font-size="13" fill="#3d4652">agent, own workspace</text>
+              </g>
+              <g class="hmp-el hmp-box" data-on="3" data-cur="4" data-back="8">
+                <rect x="310" y="150" width="180" height="100" rx="6" fill="#ffffff" stroke="#b9c1ca" stroke-width="1.5"/>
+                <text x="400" y="190" text-anchor="middle" font-size="20" font-weight="900" fill="#15191e">Engineering</text>
+                <text x="400" y="212" text-anchor="middle" font-size="13" fill="#3d4652">agent, own worktree</text>
+              </g>
+              <g class="hmp-el hmp-box" data-on="5" data-cur="6">
+                <rect x="600" y="150" width="180" height="100" rx="6" fill="#ffffff" stroke="#b9c1ca" stroke-width="1.5"/>
+                <text x="690" y="190" text-anchor="middle" font-size="20" font-weight="900" fill="#15191e">Testing</text>
+                <text x="690" y="212" text-anchor="middle" font-size="13" fill="#3d4652">agent, own worktree</text>
+              </g>
+              <g class="hmp-el" data-on="7">
+                <rect x="870" y="172" width="80" height="56" rx="6" fill="#15191e"/>
+                <text x="910" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Release</text>
+              </g>
 
-              <rect x="310" y="150" width="180" height="100" rx="6" fill="#ffffff" stroke="#b9c1ca" stroke-width="1.5"/>
-              <text x="400" y="194" text-anchor="middle" font-size="20" font-weight="900" fill="#15191e">Engineering</text>
-              <text x="400" y="218" text-anchor="middle" font-size="13" fill="#3d4652">agent, own worktree</text>
-
-              <rect x="600" y="150" width="180" height="100" rx="6" fill="#ffffff" stroke="#b9c1ca" stroke-width="1.5"/>
-              <text x="690" y="194" text-anchor="middle" font-size="20" font-weight="900" fill="#15191e">Testing</text>
-              <text x="690" y="218" text-anchor="middle" font-size="13" fill="#3d4652">agent, own worktree</text>
-
-              <rect x="870" y="172" width="80" height="56" rx="6" fill="#15191e"/>
-              <text x="910" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Release</text>
+              <!-- artifacts with their digests, shown when each agent produces them -->
+              <g class="hmp-chip" data-on="2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+                <rect x="44" y="224" width="132" height="18" rx="3" fill="#ffffff" stroke="#e1e5ea"/>
+                <text x="110" y="237" text-anchor="middle" fill="#3d4652">spec sha 3f9a…</text>
+              </g>
+              <g class="hmp-chip" data-on="4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+                <rect x="334" y="224" width="132" height="18" rx="3" fill="#ffffff" stroke="#e1e5ea"/>
+                <text x="400" y="237" text-anchor="middle" fill="#3d4652">build sha 8c21…</text>
+              </g>
+              <g class="hmp-chip" data-on="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+                <rect x="624" y="224" width="132" height="18" rx="3" fill="#ffffff" stroke="#e1e5ea"/>
+                <text x="690" y="237" text-anchor="middle" fill="#3d4652">evidence sha d47e…</text>
+              </g>
 
               <!-- forward flow -->
-              <line x1="200" y1="200" x2="240" y2="200" stroke="#5d6772" stroke-width="1.5"/>
-              <line x1="270" y1="200" x2="306" y2="200" stroke="#5d6772" stroke-width="1.5" marker-end="url(#arr)"/>
-              <line x1="490" y1="200" x2="530" y2="200" stroke="#5d6772" stroke-width="1.5"/>
-              <line x1="560" y1="200" x2="596" y2="200" stroke="#5d6772" stroke-width="1.5" marker-end="url(#arr)"/>
-              <line x1="780" y1="200" x2="815" y2="200" stroke="#5d6772" stroke-width="1.5"/>
-              <line x1="845" y1="200" x2="866" y2="200" stroke="#5d6772" stroke-width="1.5" marker-end="url(#arr)"/>
+              <line class="hmp-el" data-on="2" x1="200" y1="200" x2="240" y2="200" stroke="#5d6772" stroke-width="1.5"/>
+              <line class="hmp-el" data-on="3" x1="270" y1="200" x2="306" y2="200" stroke="#5d6772" stroke-width="1.5" marker-end="url(#hmp-arr)"/>
+              <line class="hmp-el" data-on="4" x1="490" y1="200" x2="530" y2="200" stroke="#5d6772" stroke-width="1.5"/>
+              <line class="hmp-el" data-on="5" x1="560" y1="200" x2="596" y2="200" stroke="#5d6772" stroke-width="1.5" marker-end="url(#hmp-arr)"/>
+              <line class="hmp-el" data-on="6" x1="780" y1="200" x2="815" y2="200" stroke="#5d6772" stroke-width="1.5"/>
+              <line class="hmp-el" data-on="7" x1="845" y1="200" x2="866" y2="200" stroke="#5d6772" stroke-width="1.5" marker-end="url(#hmp-arr)"/>
 
               <!-- gates -->
-              <g fill="#005cbf">
-                <rect x="244" y="189" width="22" height="22" transform="rotate(45 255 200)"/>
-                <rect x="534" y="189" width="22" height="22" transform="rotate(45 545 200)"/>
-                <rect x="819" y="189" width="22" height="22" transform="rotate(45 830 200)"/>
-              </g>
+              <g class="hmp-el hmp-gate" data-on="3" fill="#005cbf"><rect x="244" y="189" width="22" height="22" transform="rotate(45 255 200)"/></g>
+              <g class="hmp-el hmp-gate" data-on="5" fill="#005cbf"><rect x="534" y="189" width="22" height="22" transform="rotate(45 545 200)"/></g>
+              <g class="hmp-el hmp-gate" data-on="7" fill="#005cbf"><rect x="819" y="189" width="22" height="22" transform="rotate(45 830 200)"/></g>
               <g font-size="12.5" fill="#15191e" text-anchor="middle">
-                <text x="255" y="236">Spec</text><text x="255" y="252">approved</text>
-                <text x="545" y="236">Build</text><text x="545" y="252">approved</text>
-                <text x="830" y="236">Evidence</text><text x="830" y="252">approved</text>
+                <g class="hmp-el" data-on="3"><text x="255" y="236">Spec</text><text x="255" y="252">approved</text></g>
+                <g class="hmp-el" data-on="5"><text x="545" y="236">Build</text><text x="545" y="252">approved</text></g>
+                <g class="hmp-el" data-on="7"><text x="830" y="236">Evidence</text><text x="830" y="252">approved</text></g>
               </g>
 
-              <!-- feedback loops -->
-              <path d="M690 250 V304 H400 V256" fill="none" stroke="#5d6772" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arr)"/>
-              <text x="545" y="324" text-anchor="middle" font-size="13" fill="#3d4652">Failed tests return to engineering with their evidence</text>
-              <path d="M910 228 V354 H110 V256" fill="none" stroke="#5d6772" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arr)"/>
-              <text x="510" y="376" text-anchor="middle" font-size="13" fill="#3d4652">Release findings return to product</text>
+              <!-- return loops -->
+              <g class="hmp-el hmp-loop" data-on="8" data-cur="8">
+                <path d="M690 250 V304 H400 V256" fill="none" stroke="#5d6772" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#hmp-arr)"/>
+                <text x="545" y="324" text-anchor="middle" font-size="13" fill="#3d4652">Failed tests return to engineering with their evidence</text>
+              </g>
+              <g class="hmp-el hmp-loop" data-on="9" data-cur="9">
+                <path d="M910 228 V354 H110 V256" fill="none" stroke="#5d6772" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#hmp-arr)"/>
+                <text x="510" y="376" text-anchor="middle" font-size="13" fill="#3d4652">Release findings return to product</text>
+              </g>
+
+              <!-- moving token: the work item as it travels -->
+              <circle class="hmp-dot" cx="0" cy="0" r="7" fill="#005cbf" stroke="#ffffff" stroke-width="2"/>
             </g>
           </svg>
         </div>
+        <p class="hmp-sr" id="hmp-desc">A person briefs the product harness. Product, engineering and testing harnesses each run one agent in its own workspace. Between product and engineering, engineering and testing, and testing and release, a person approves a gate. Failed tests return from testing to engineering with evidence. Release findings return to product.</p>
+        <div class="hmp-cap" aria-hidden="true">
+          <div class="hmp-c hmp-now"><span class="hmp-step">Pipeline, step by step</span><span class="hmp-say">Ten steps from the first brief to release, then the two ways work comes back.</span></div>
+          <div class="hmp-c"><span class="hmp-step">Step 1 of 10</span><span class="hmp-say">A person briefs the product harness. The work starts from a human request, not from an agent.</span></div>
+          <div class="hmp-c"><span class="hmp-step">Step 2 of 10</span><span class="hmp-say">The product agent drafts the specification in its own workspace. The draft gets a digest, so a decision can name this exact version.</span></div>
+          <div class="hmp-c"><span class="hmp-step">Step 3 of 10</span><span class="hmp-say">A person approves the gate from specification to engineering. The approval covers that digest and nothing else.</span></div>
+          <div class="hmp-c"><span class="hmp-step">Step 4 of 10</span><span class="hmp-say">The engineering agent implements the approved specification in its own worktree.</span></div>
+          <div class="hmp-c"><span class="hmp-step">Step 5 of 10</span><span class="hmp-say">A person approves the implementation to testing. The finished build did not move it forward; the approval did.</span></div>
+          <div class="hmp-c"><span class="hmp-step">Step 6 of 10</span><span class="hmp-say">The testing agent produces evidence. Test results identify the exact artifact and command.</span></div>
+          <div class="hmp-c"><span class="hmp-step">Step 7 of 10</span><span class="hmp-say">A person approves the test evidence to release. This is the last forward gate.</span></div>
+          <div class="hmp-c"><span class="hmp-step">Step 8 of 10</span><span class="hmp-say">When a test fails, the work goes back to engineering with its evidence. It stays there until a correction run passes.</span></div>
+          <div class="hmp-c"><span class="hmp-step">Step 9 of 10</span><span class="hmp-say">A finding at release goes back to product, the stage that owns the specification.</span></div>
+          <div class="hmp-c"><span class="hmp-step">Step 10 of 10</span><span class="hmp-say">A completed run never counts as an approval. Only a person's decision on a named artifact moves work forward.</span></div>
+        </div>
+        <ol class="hmp-list hmp-sr">
+          <li><span class="hmp-step">Step 1 of 10</span><span class="hmp-say">A person briefs the product harness. The work starts from a human request, not from an agent.</span></li>
+          <li><span class="hmp-step">Step 2 of 10</span><span class="hmp-say">The product agent drafts the specification in its own workspace. The draft gets a digest, so a decision can name this exact version.</span></li>
+          <li><span class="hmp-step">Step 3 of 10</span><span class="hmp-say">A person approves the gate from specification to engineering. The approval covers that digest and nothing else.</span></li>
+          <li><span class="hmp-step">Step 4 of 10</span><span class="hmp-say">The engineering agent implements the approved specification in its own worktree.</span></li>
+          <li><span class="hmp-step">Step 5 of 10</span><span class="hmp-say">A person approves the implementation to testing. The finished build did not move it forward; the approval did.</span></li>
+          <li><span class="hmp-step">Step 6 of 10</span><span class="hmp-say">The testing agent produces evidence. Test results identify the exact artifact and command.</span></li>
+          <li><span class="hmp-step">Step 7 of 10</span><span class="hmp-say">A person approves the test evidence to release. This is the last forward gate.</span></li>
+          <li><span class="hmp-step">Step 8 of 10</span><span class="hmp-say">When a test fails, the work goes back to engineering with its evidence. It stays there until a correction run passes.</span></li>
+          <li><span class="hmp-step">Step 9 of 10</span><span class="hmp-say">A finding at release goes back to product, the stage that owns the specification.</span></li>
+          <li><span class="hmp-step">Step 10 of 10</span><span class="hmp-say">A completed run never counts as an approval. Only a person's decision on a named artifact moves work forward.</span></li>
+        </ol>
+        <div class="hmp-bar"><button class="hmp-replay" type="button" hidden aria-label="Replay the animation: pipeline from brief to release">Replay</button></div>
         <p class="scroll-hint">Scroll sideways to see the full diagram.</p>
-        <figcaption>Two return loops send failures back with their evidence. A completed run never counts as an approval.</figcaption>
+        <figcaption>Failed tests go back to engineering with their evidence, and release findings go back to product. A completed run never counts as an approval.</figcaption>
       </figure>
     </div>
 
@@ -270,7 +842,117 @@
     <div class="cs-section" data-beat="build" id="poc">
       <div class="cs-section-label">The POC</div>
       <h2 id="s-poc">The full loop runs locally,<span class="tone"> from setup to feedback</span></h2>
-      <p>The plan allowed ten working days, with a bounded learning budget and a decision rule set in advance; the POC was in place within days. It covers creating or adopting a harness from existing documents, a portfolio of synthetic products, a decision-first review drawer, versioned approvals with required change notes, a failed test routed back to engineering, a retest, a local release record and feedback to product.</p>
+      <p>The plan allowed ten working days, with a bounded learning budget and a decision rule set in advance; the POC ran after five. It covers creating or adopting a harness from existing documents, a portfolio of synthetic products, a decision-first review drawer, versioned approvals with required change notes, a failed test routed back to engineering, a retest, a local release record and feedback to product.</p>
+      <figure class="figure hmo-fig" id="hmo-fig" tabindex="-1">
+        <div class="hmo-frame">
+          <div class="hmo-stage" id="hmo-stage" aria-hidden="true">
+            <div class="hmo-side">
+              <div class="hmo-brand"><span class="hmo-logo"></span><span>Harness<br> Manager</span></div>
+              <div class="hmo-sgl">Workspace</div>
+              <div class="hmo-nav hmo-on"><span>Product portfolio</span><span class="hmo-count">3</span></div>
+              <div class="hmo-nav hmo-rev"><span>Reviews and decisions</span></div>
+              <div class="hmo-sgl">Products</div>
+              <div class="hmo-prod"><span class="hmo-dot hmo-c-appr"></span>Delivery Planner</div>
+              <div class="hmo-prod"><span class="hmo-dot hmo-c-appr"></span>Research Atlas</div>
+              <div class="hmo-prod"><span class="hmo-dot hmo-c-appr" id="hmo-rn-dot"></span>Request Navigator</div>
+            </div>
+            <div class="hmo-main">
+              <div class="hmo-crumb">Workspace &rsaquo; <b>Portfolio</b></div>
+              <div class="hmo-h">Your products</div>
+              <div class="hmo-sub">Each product's stage and the decision that needs you next.</div>
+              <div class="hmo-table">
+                <div class="hmo-tr hmo-th"><span>Product</span><span>Current stage</span><span>State</span><span>Next action</span><span class="hmo-own">Owner</span></div>
+                <div class="hmo-tr">
+                  <span class="hmo-name">Delivery Planner<small>Synthetic example</small></span>
+                  <span class="hmo-stg">Testing</span>
+                  <span class="hmo-st"><span class="hmo-chip hmo-c-appr">Needs approval</span></span>
+                  <span class="hmo-act">Review and approve the test evidence handover.</span>
+                  <span class="hmo-own">Alex Morgan</span>
+                </div>
+                <div class="hmo-tr">
+                  <span class="hmo-name">Research Atlas<small>Synthetic example</small></span>
+                  <span class="hmo-stg">Product</span>
+                  <span class="hmo-st"><span class="hmo-chip hmo-c-appr">Needs approval</span></span>
+                  <span class="hmo-act">Review and approve the specification handover.</span>
+                  <span class="hmo-own">Jamie Chen</span>
+                </div>
+                <div class="hmo-tr" id="hmo-rn">
+                  <span class="hmo-name">Request Navigator<small>Synthetic example</small></span>
+                  <span class="hmo-stg" id="hmo-rn-stg">Engineering</span>
+                  <span class="hmo-st"><span class="hmo-chip hmo-c-appr" id="hmo-rn-chip">Needs approval</span></span>
+                  <span class="hmo-act" id="hmo-rn-act">Review and approve the build handover.</span>
+                  <span class="hmo-own">Taylor Reed</span>
+                </div>
+                <div class="hmo-foot">Approvals apply to the reviewed artifact versions</div>
+              </div>
+
+              <div class="hmo-drawer">
+                <div class="hmo-dhead"><span class="hmo-dname">Request Navigator</span><span class="hmo-dstage" id="hmo-dstage">Engineering</span></div>
+
+                <div class="hmo-panel" data-hmo-p="review">
+                  <span class="hmo-plabel">Decision needed</span>
+                  <span class="hmo-ptitle">Approve the build handover to testing</span>
+                  <div class="hmo-ev">
+                    <div><span>Specification</span><span class="hmo-mono">sha 81c2&hellip;</span></div>
+                    <div><span>Implementation</span><span class="hmo-mono">sha 5e08&hellip;</span></div>
+                    <div><span>Harness files</span><span class="hmo-mono">sha 0d47&hellip;</span></div>
+                  </div>
+                  <span class="hmo-flabel">Change note <span>(required)</span></span>
+                  <div class="hmo-note" id="hmo-note"><span id="hmo-note-t"></span><span class="hmo-caret"></span></div>
+                  <span class="hmo-btn" id="hmo-approve">Approve</span>
+                  <span class="hmo-res hmo-ok" id="hmo-approved">Approved as version 1, covers sha 5e08&hellip;</span>
+                </div>
+
+                <div class="hmo-panel" data-hmo-p="test">
+                  <span class="hmo-plabel">Test run</span>
+                  <span class="hmo-ptitle">Tests failed on sha 5e08&hellip;</span>
+                  <div class="hmo-ev">
+                    <div><span>Tested artifact</span><span class="hmo-mono">sha 5e08&hellip;</span></div>
+                    <div><span>Test evidence</span><span class="hmo-mono">sha 7be1&hellip;</span></div>
+                  </div>
+                  <span class="hmo-res hmo-warn" id="hmo-routed">Returned to engineering with this evidence</span>
+                </div>
+
+                <div class="hmo-panel" data-hmo-p="fix">
+                  <span class="hmo-plabel">Correction run</span>
+                  <span class="hmo-ptitle">New version ready: sha c41d&hellip;</span>
+                  <div class="hmo-ev">
+                    <div><span>Implementation</span><span class="hmo-mono">sha c41d&hellip;</span></div>
+                  </div>
+                  <span class="hmo-res hmo-ok" id="hmo-fix1">Approved as version 2, with a change note</span>
+                  <span class="hmo-res hmo-ok" id="hmo-fix2">Retest on sha c41d&hellip; passed</span>
+                </div>
+
+                <div class="hmo-panel" data-hmo-p="release">
+                  <span class="hmo-plabel">Local release record</span>
+                  <span class="hmo-ptitle">Release recorded with the approvals it rests on</span>
+                  <div class="hmo-ev">
+                    <div><span>Specification, v1</span><span class="hmo-mono">sha 81c2&hellip;</span></div>
+                    <div><span>Build, v2</span><span class="hmo-mono">sha c41d&hellip;</span></div>
+                    <div><span>Test evidence, v1</span><span class="hmo-mono">sha 52ae&hellip;</span></div>
+                  </div>
+                  <span class="hmo-res hmo-ok hmo-show">These approvals can no longer be withdrawn</span>
+                </div>
+              </div>
+            </div>
+            <span class="hmo-cursor" id="hmo-cursor"></span>
+          </div>
+        </div>
+        <div class="hmo-bar">
+          <div class="hmo-cap" id="hmo-cap" aria-hidden="true"><span class="hmo-capn" id="hmo-capn">Step 1 of 7</span><span id="hmo-capt">The portfolio shows each product's current stage and the next human action, so review starts from the decision, not from the repositories.</span></div>
+          <button class="hmo-replay" id="hmo-replay" type="button" hidden aria-label="Replay the animation: the POC loop from portfolio to feedback">Replay</button>
+        </div>
+        <ol class="hmo-steps" id="hmo-steps">
+          <li><span class="hmo-capn">Step 1 of 7</span>The portfolio shows each product's current stage and the next human action, so review starts from the decision, not from the repositories.</li>
+          <li><span class="hmo-capn">Step 2 of 7</span>Opening Request Navigator shows the decision first: approve the build handover to testing, with the artifact digests it covers.</li>
+          <li><span class="hmo-capn">Step 3 of 7</span>Approval needs a change note. It is saved as version 1 and covers exactly the digests shown.</li>
+          <li><span class="hmo-capn">Step 4 of 7</span>The test run fails, and the implementation goes back to engineering with the failing evidence attached.</li>
+          <li><span class="hmo-capn">Step 5 of 7</span>A correction run produces a new version. It is approved again, and the retest against it passes.</li>
+          <li><span class="hmo-capn">Step 6 of 7</span>Once the test evidence is approved, a local release record lists the approvals it rests on. Those approvals can no longer be withdrawn.</li>
+          <li><span class="hmo-capn">Step 7 of 7</span>Release findings go back to product, so the next round starts from what the release showed.</li>
+        </ol>
+        <figcaption>An animated sketch of the loop with synthetic data, following one product from decision to feedback. The real portfolio screen follows below.</figcaption>
+      </figure>
       <figure class="figure">
         <div class="tile"><img src="../img/proto/poc-portfolio.png" alt="The POC portfolio screen: counts for needs approval, failed stages and changed evidence, then a table of synthetic products with current stage, state, next action and owner" width="1881" height="1198" loading="lazy"></div>
         <figcaption>The portfolio screen: each product's current stage and next human action. All products and people are synthetic.</figcaption>
@@ -281,6 +963,92 @@
       <div class="cs-section-label">Evidence and gates</div>
       <h2 id="s-gates">Change what an approval rests on,<span class="tone"> and it goes stale</span></h2>
       <p>Every decision covers a specific set of artifact digests. If the specification, the implementation or the harness files change, the review drawer shows exactly what changed since the approval. A failed implementation stays with engineering until a correction run passes, and the approvals a release rests on cannot be withdrawn.</p>
+      <figure class="hme-fig" id="hme-fig" tabindex="-1">
+        <div class="hme-stage" aria-hidden="true">
+          <div class="hme-drawer" id="hme-drawer">
+            <div class="hme-head">
+              <div>
+                <span class="hme-crumb">Review drawer &middot; Delivery Planner &middot; Engineering to testing</span>
+                <span class="hme-title">Build approval</span>
+              </div>
+              <span class="hme-chip"><span class="hme-c-wait">Needs approval</span><span class="hme-c-ok">Approved</span><span class="hme-c-stale">Stale</span><span class="hme-c-ok2">Approved again</span></span>
+            </div>
+            <div class="hme-body">
+              <span class="hme-label">What this approval covers</span>
+              <div class="hme-rows">
+                <div class="hme-row hme-rh"><span>Artifact</span><span>Approved digest</span><span>Current digest</span><span>Check</span></div>
+                <div class="hme-row hme-r1">
+                  <span class="hme-name">Specification</span>
+                  <span class="hme-sha"><span class="hme-k">Approved</span><span class="hme-a-empty">none yet</span><span class="hme-a-val">sha 3f9a&hellip;</span><span class="hme-a-new">sha 7c21&hellip;</span></span>
+                  <span class="hme-sha"><span class="hme-k">Current</span><span class="hme-n-old">sha 3f9a&hellip;</span><span class="hme-n-new">sha 7c21&hellip;</span></span>
+                  <span class="hme-mark"><span class="hme-none">Not approved</span><span class="hme-ok">Matches</span><span class="hme-chk">Checking</span><span class="hme-no">Changed</span></span>
+                </div>
+                <div class="hme-row hme-r2">
+                  <span class="hme-name">Implementation</span>
+                  <span class="hme-sha"><span class="hme-k">Approved</span><span class="hme-a-empty">none yet</span><span class="hme-a-val">sha b27e&hellip;</span></span>
+                  <span class="hme-sha"><span class="hme-k">Current</span><span>sha b27e&hellip;</span></span>
+                  <span class="hme-mark"><span class="hme-none">Not approved</span><span class="hme-ok">Matches</span></span>
+                </div>
+                <div class="hme-row hme-r3">
+                  <span class="hme-name">Harness files</span>
+                  <span class="hme-sha"><span class="hme-k">Approved</span><span class="hme-a-empty">none yet</span><span class="hme-a-val">sha 91c4&hellip;</span></span>
+                  <span class="hme-sha"><span class="hme-k">Current</span><span>sha 91c4&hellip;</span></span>
+                  <span class="hme-mark"><span class="hme-none">Not approved</span><span class="hme-ok">Matches</span></span>
+                </div>
+              </div>
+              <div class="hme-diffwrap">
+                <div class="hme-nochange">
+                  <span class="hme-label">Changed since the approval</span>
+                  <div class="hme-diffbox">The diff of a changed artifact shows here.</div>
+                </div>
+                <div class="hme-diff">
+                  <span class="hme-label">Changed since the approval: specification<span class="hme-rv">Reviewed</span></span>
+                  <div class="hme-diffbox">
+                    <span class="hme-del">Show one delivery estimate per order.</span>
+                    <span class="hme-add">Show the assumption behind each delivery estimate.</span>
+                    <span class="hme-same">Implementation and harness files unchanged.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="hme-footwrap">
+              <div class="hme-foot">
+                <span class="hme-who">
+                  <span class="hme-w0">Waiting for a person to approve</span>
+                  <span class="hme-w1">Approved by Alex Morgan, covers 3 digests</span>
+                  <span class="hme-w2">No longer covers the current specification</span>
+                  <span class="hme-w3">Approved again by Alex Morgan, with a change note</span>
+                </span>
+                <span class="hme-btns">
+                  <span class="hme-btn hme-pri" id="hme-act"><span class="hme-b0">Approve</span><span class="hme-b1">Approved</span><span class="hme-b2">Review again</span><span class="hme-b3">Approved</span></span>
+                </span>
+              </div>
+              <div class="hme-confirm">
+                <span class="hme-q"><strong>Run engineering again?</strong> This makes 1 approval stale: Build approval, version 2.</span>
+                <span class="hme-btns"><span class="hme-btn">Cancel</span><span class="hme-btn hme-pri">Run again</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hme-caps" aria-hidden="true">
+          <div class="hme-cap"><span class="hme-step">Step 1 of 6</span><span class="hme-say">Alex Morgan approves the build. The approval records the exact digests it covers: specification, implementation and harness files.</span></div>
+          <div class="hme-cap"><span class="hme-step">Step 2 of 6</span><span class="hme-say">Someone changes the specification after the approval. Its digest moves from sha 3f9a&hellip; to sha 7c21&hellip; in the current column.</span></div>
+          <div class="hme-cap"><span class="hme-step">Step 3 of 6</span><span class="hme-say">The digest no longer matches the one the approval covered, so the approval no longer says anything about the current specification.</span></div>
+          <div class="hme-cap"><span class="hme-step">Step 4 of 6</span><span class="hme-say">The approval is marked stale. The drawer shows exactly what changed since the approval, so the reviewer reads the change, not the whole handover.</span></div>
+          <div class="hme-cap"><span class="hme-step">Step 5 of 6</span><span class="hme-say">A person reviews the change and approves again, with a change note. The new version covers the new digest.</span></div>
+          <div class="hme-cap"><span class="hme-step">Step 6 of 6</span><span class="hme-say">Run again first asks, and names the approvals it would make stale. A run is never an approval.</span></div>
+        </div>
+        <ol class="hme-list" aria-label="How an approval goes stale, step by step">
+          <li><span class="hme-step">Step 1 of 6</span>Alex Morgan approves the build. The approval records the exact digests it covers: specification, implementation and harness files.</li>
+          <li><span class="hme-step">Step 2 of 6</span>Someone changes the specification after the approval. Its digest moves from sha 3f9a&hellip; to sha 7c21&hellip; in the current column.</li>
+          <li><span class="hme-step">Step 3 of 6</span>The digest no longer matches the one the approval covered, so the approval no longer says anything about the current specification.</li>
+          <li><span class="hme-step">Step 4 of 6</span>The approval is marked stale. The drawer shows exactly what changed since the approval, so the reviewer reads the change, not the whole handover.</li>
+          <li><span class="hme-step">Step 5 of 6</span>A person reviews the change and approves again, with a change note. The new version covers the new digest.</li>
+          <li><span class="hme-step">Step 6 of 6</span>Run again first asks, and names the approvals it would make stale. A run is never an approval.</li>
+        </ol>
+        <button class="hme-replay" type="button" hidden aria-label="Replay the animation: how an approval goes stale">Replay</button>
+        <figcaption>The review drawer, mocked with synthetic data: an approval covers exact digests, so a changed specification makes it stale.</figcaption>
+      </figure>
       <details class="cs-details" id="safeguards">
         <summary><span class="sum-label">Run safeguards</span><span class="sum-title">A run is never an approval</span><span class="sum-teaser">How reruns, retries, test results and permissions stay honest about what they cover.</span></summary>
         <div class="cs-details-body">
@@ -293,6 +1061,72 @@
       <div class="cs-section-label">Honest status</div>
       <h2 id="s-validated">The loop runs end to end,<span class="tone"> the time saving is not yet measured</span></h2>
       <p>The plan set the bar before the data: at least 30% faster review preparation, with every seeded issue still found. Until that runs, the benefit is a claim.</p>
+      <figure class="hms-fig" id="hms-fig" tabindex="-1">
+        <div class="hms-stage" aria-hidden="true">
+          <div class="hms-panel">
+            <div class="hms-head">
+              <span class="hms-title">Timed review comparison</span>
+              <span class="hms-pill hms-pill-kit" data-hms-at="3">Kit ready</span>
+            </div>
+            <div class="hms-grid">
+              <div class="hms-col hms-bar">
+                <div class="hms-col-label">Bar, set before the data</div>
+                <div class="hms-crits">
+                  <div class="hms-crit" data-hms-at="1">
+                    <span class="hms-crit-name">Review preparation</span>
+                    <span class="hms-crit-val">30% faster or more</span>
+                    <span class="hms-tag" data-hms-at="5">not measured</span>
+                  </div>
+                  <div class="hms-crit" data-hms-at="2">
+                    <span class="hms-crit-name">Seeded issues found</span>
+                    <span class="hms-crit-val">Every one</span>
+                    <span class="hms-tag" data-hms-at="5">not measured</span>
+                  </div>
+                </div>
+              </div>
+              <div class="hms-col hms-kit">
+                <div class="hms-col-label">Comparison kit</div>
+                <div class="hms-people">
+                  <div class="hms-p" data-hms-at="3" style="--hms-i:0"><span class="hms-pid">P1</span><span class="hms-order" data-hms-at="4"><span class="hms-sc hms-sc-a">A</span><span class="hms-sc hms-sc-b">B</span></span></div>
+                  <div class="hms-p" data-hms-at="3" style="--hms-i:1"><span class="hms-pid">P2</span><span class="hms-order" data-hms-at="4"><span class="hms-sc hms-sc-b">B</span><span class="hms-sc hms-sc-a">A</span></span></div>
+                  <div class="hms-p" data-hms-at="3" style="--hms-i:2"><span class="hms-pid">P3</span><span class="hms-order" data-hms-at="4"><span class="hms-sc hms-sc-a">A</span><span class="hms-sc hms-sc-b">B</span></span></div>
+                  <div class="hms-p" data-hms-at="3" style="--hms-i:3"><span class="hms-pid">P4</span><span class="hms-order" data-hms-at="4"><span class="hms-sc hms-sc-b">B</span><span class="hms-sc hms-sc-a">A</span></span></div>
+                  <div class="hms-p" data-hms-at="3" style="--hms-i:4"><span class="hms-pid">P5</span><span class="hms-order" data-hms-at="4"><span class="hms-sc hms-sc-a">A</span><span class="hms-sc hms-sc-b">B</span></span></div>
+                </div>
+                <div class="hms-kit-row" data-hms-at="3"><span class="hms-sc hms-sc-a" style="padding:.1rem .4rem">A</span><span class="hms-sc hms-sc-b" style="padding:.1rem .4rem">B</span>Two equivalent scenarios</div>
+                <div class="hms-kit-row" data-hms-at="4"><span class="hms-seeds"><span class="hms-seed"></span><span class="hms-seed"></span><span class="hms-seed"></span></span>Three seeded issues</div>
+              </div>
+              <div class="hms-col hms-result" data-hms-at="5">
+                <div class="hms-col-label">Result</div>
+                <div class="hms-slot">
+                  <div class="hms-slot-rows">
+                    <div class="hms-slot-row"><span>Preparation time</span><span class="hms-blank"></span></div>
+                    <div class="hms-slot-row"><span>Seeded issues found</span><span class="hms-blank"></span></div>
+                  </div>
+                  <div class="hms-slot-state">Not run yet</div>
+                  <div class="hms-slot-note">No number until the test runs</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hms-cap" aria-hidden="true">
+          <div class="hms-cap-item" data-hms-n="1"><span class="hms-cap-n">Step 1 of 5</span><span class="hms-cap-t">The bar comes first: review preparation at least 30% faster. Fixing it before any data means a result cannot move the goalpost.</span></div>
+          <div class="hms-cap-item" data-hms-n="2"><span class="hms-cap-n">Step 2 of 5</span><span class="hms-cap-t">Speed only counts if every seeded issue is still found. A faster review that misses one does not pass.</span></div>
+          <div class="hms-cap-item" data-hms-n="3"><span class="hms-cap-n">Step 3 of 5</span><span class="hms-cap-t">The kit is ready: five participants, each working through two equivalent scenarios.</span></div>
+          <div class="hms-cap-item" data-hms-n="4"><span class="hms-cap-n">Step 4 of 5</span><span class="hms-cap-t">The order alternates from one participant to the next, and three seeded issues check that nothing slips through.</span></div>
+          <div class="hms-cap-item" data-hms-n="5"><span class="hms-cap-n">Step 5 of 5</span><span class="hms-cap-t">The result slot stays empty because the test has not run. Until it does, the time saving is a claim, not a finding.</span></div>
+        </div>
+        <ol class="hms-steps">
+          <li><span class="hms-steps-n">Step 1 of 5</span>The bar comes first: review preparation at least 30% faster. Fixing it before any data means a result cannot move the goalpost.</li>
+          <li><span class="hms-steps-n">Step 2 of 5</span>Speed only counts if every seeded issue is still found. A faster review that misses one does not pass.</li>
+          <li><span class="hms-steps-n">Step 3 of 5</span>The kit is ready: five participants, each working through two equivalent scenarios.</li>
+          <li><span class="hms-steps-n">Step 4 of 5</span>The order alternates from one participant to the next, and three seeded issues check that nothing slips through.</li>
+          <li><span class="hms-steps-n">Step 5 of 5</span>The result slot stays empty because the test has not run. Until it does, the time saving is a claim, not a finding.</li>
+        </ol>
+        <button class="hms-replay" type="button" hidden aria-label="Replay the animation: the bar, the ready kit and the empty result">Replay</button>
+        <figcaption>The bar and the kit are in place; the result slot stays empty until the timed test runs.</figcaption>
+      </figure>
       <div class="ledger">
         <section aria-labelledby="l-yes">
           <h3 id="l-yes">Validated</h3>
@@ -320,6 +1154,75 @@
       <h2 id="s-next">A timed test with five reviewers<span class="tone"> decides the next step</span></h2>
       <p>Run the comparison across product, engineering and testing, then follow the pre-agreed rule: pilot, revise the evidence view, or adopt an existing-tool integration.</p>
       <p>Only a team pilot would justify multi-user identity, a code-host integration and verified isolation.</p>
+      <figure class="hmn-fig" id="hmn-fig" tabindex="-1" aria-labelledby="hmn-figcap">
+        <div class="hmn-stage" id="hmn-stage" aria-hidden="true">
+          <div class="hmn-win">
+            <div class="hmn-bar">
+              <span class="hmn-bar-t">Time a review <span>&middot; timed comparison</span></span>
+              <span class="hmn-chip hmn-chip-amber">Not yet run</span>
+            </div>
+            <div class="hmn-grid">
+              <div class="hmn-panel hmn-rev">
+                <span class="hmn-lbl">Five reviewers</span>
+                <div class="hmn-meta">Two equivalent scenarios, alternated order, three seeded issues</div>
+                <ul class="hmn-rows">
+                  <li class="hmn-row" style="--hmn-i:0"><span class="hmn-av">AM</span><span class="hmn-nm">Alex Morgan</span><span class="hmn-ord">A then B</span><span class="hmn-track"><span class="hmn-fill"></span></span></li>
+                  <li class="hmn-row" style="--hmn-i:1"><span class="hmn-av">JC</span><span class="hmn-nm">Jamie Chen</span><span class="hmn-ord">B then A</span><span class="hmn-track"><span class="hmn-fill"></span></span></li>
+                  <li class="hmn-row" style="--hmn-i:2"><span class="hmn-av">TR</span><span class="hmn-nm">Taylor Reed</span><span class="hmn-ord">A then B</span><span class="hmn-track"><span class="hmn-fill"></span></span></li>
+                  <li class="hmn-row" style="--hmn-i:3"><span class="hmn-av">SR</span><span class="hmn-nm">Sam Rivera</span><span class="hmn-ord">B then A</span><span class="hmn-track"><span class="hmn-fill"></span></span></li>
+                  <li class="hmn-row" style="--hmn-i:4"><span class="hmn-av">JL</span><span class="hmn-nm">Jordan Lee</span><span class="hmn-ord">A then B</span><span class="hmn-track"><span class="hmn-fill"></span></span></li>
+                </ul>
+                <div class="hmn-foot">Across product, engineering and testing</div>
+              </div>
+              <div class="hmn-arrow hmn-a1"><svg viewBox="0 0 20 12"><path d="M0 6 H16" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M13 2 L19 6 L13 10 z" fill="currentColor"/></svg></div>
+              <div class="hmn-panel hmn-rule">
+                <span class="hmn-lbl">Rule set in advance</span>
+                <div class="hmn-conds">
+                  <div class="hmn-cond" style="--hmn-i:0">Review preparation at least 30% faster</div>
+                  <div class="hmn-and">and</div>
+                  <div class="hmn-cond" style="--hmn-i:1">Every seeded issue still found</div>
+                </div>
+                <div class="hmn-res">Result: pending the test</div>
+              </div>
+              <div class="hmn-arrow hmn-a2"><svg viewBox="0 0 20 12"><path d="M0 6 H16" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M13 2 L19 6 L13 10 z" fill="currentColor"/></svg></div>
+              <div class="hmn-panel hmn-out">
+                <span class="hmn-lbl">The rule picks one path</span>
+                <div class="hmn-paths">
+                  <div class="hmn-path hmn-pilot" style="--hmn-i:0">
+                    <span class="hmn-path-t">Team pilot</span>
+                    <span class="hmn-chip hmn-chip-green">If both hold</span>
+                    <div class="hmn-just">
+                      <span class="hmn-just-l">Only a pilot would justify</span>
+                      <ul class="hmn-inv">
+                        <li style="--hmn-i:0">Multi-user identity</li>
+                        <li style="--hmn-i:1">Code-host integration</li>
+                        <li style="--hmn-i:2">Verified isolation</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="hmn-path" style="--hmn-i:1">
+                    <span class="hmn-path-t">Revise the evidence view</span>
+                    <span class="hmn-chip hmn-chip-muted">Alternative</span>
+                  </div>
+                  <div class="hmn-path" style="--hmn-i:2">
+                    <span class="hmn-path-t">Adopt an existing-tool integration</span>
+                    <span class="hmn-chip hmn-chip-muted">Alternative</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ol class="hmn-caps" id="hmn-caps">
+          <li class="hmn-cap"><span class="hmn-cap-n">Step 1 of 5</span><span class="hmn-cap-s">Five reviewers each prepare a review in two equivalent scenarios, in alternated order, so the order does not skew the comparison.</span></li>
+          <li class="hmn-cap"><span class="hmn-cap-n">Step 2 of 5</span><span class="hmn-cap-s">The comparison runs across product, engineering and testing, with three seeded issues to find, so speed never counts without accuracy.</span></li>
+          <li class="hmn-cap"><span class="hmn-cap-n">Step 3 of 5</span><span class="hmn-cap-s">The result is checked against a rule set before any data: review preparation at least 30% faster, with every seeded issue still found.</span></li>
+          <li class="hmn-cap"><span class="hmn-cap-n">Step 4 of 5</span><span class="hmn-cap-s">The rule picks one path. Meeting it leads to a team pilot; the alternatives are to revise the evidence view or to adopt an existing-tool integration.</span></li>
+          <li class="hmn-cap"><span class="hmn-cap-n">Step 5 of 5</span><span class="hmn-cap-s">Only a team pilot would justify multi-user identity, a code-host integration and verified isolation, so that work waits for the result.</span></li>
+        </ol>
+        <button class="hmn-replay" id="hmn-replay" type="button" hidden aria-label="Replay the animation: timed test to next step">Replay</button>
+        <figcaption id="hmn-figcap">The next step is decided by a rule written before the test. The test has not run yet, so no path is chosen here.</figcaption>
+      </figure>
     </div>
 
     <div class="cs-section cs-more" data-beat="build" id="more">
@@ -360,5 +1263,554 @@
     </ul>
   </div>
 </footer>
+<script>
+(function () {
+  var fig = document.getElementById('hmp-fig');
+  if (!fig) return;
+  var els = fig.querySelectorAll('[data-on], [data-cur], [data-back]');
+  var caps = fig.querySelectorAll('.hmp-c');
+  var dot = fig.querySelector('.hmp-dot');
+  var replay = fig.querySelector('.hmp-replay');
+  var scroller = fig.querySelector('.diagram-scroll');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LAST = 10;
+
+  function has(list, n) { return list ? (' ' + list + ' ').indexOf(' ' + n + ' ') !== -1 : false; }
+  // The diagram state is a pure function of the step, so replay and the static view cannot drift apart.
+  function show(n) {
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i], on = e.getAttribute('data-on');
+      e.classList.toggle('hmp-on', on !== null && n >= parseInt(on, 10));
+      e.classList.toggle('hmp-cur', has(e.getAttribute('data-cur'), n));
+      e.classList.toggle('hmp-back', has(e.getAttribute('data-back'), n));
+    }
+    for (var c = 0; c < caps.length; c++) caps[c].classList.toggle('hmp-now', c === n);
+  }
+
+  fig.classList.add('hmp-js');
+  if (reduce) { fig.classList.add('hmp-static'); show(LAST); return; }
+  show(0);
+
+  // The token is the work item travelling through the diagram (viewBox units)
+  var SPEED = 0.3; // units per ms
+  var pos = [0, 0], target = null;
+  function setDot(x, y, ms) {
+    dot.style.transitionDuration = ms + 'ms, .2s';
+    dot.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  }
+  function place(x, y) { pos = [x, y]; target = null; setDot(x, y, 0); }
+  function moveTo(x, y) {
+    var ms = Math.round((Math.abs(x - pos[0]) + Math.abs(y - pos[1])) / SPEED);
+    target = [x, y]; pos = [x, y];
+    setDot(x, y, ms);
+  }
+
+  // One flat timeline of [time in ms, action]
+  var events = [], t = 0;
+  function at(dt, fn) { t += dt; events.push([t, fn || function () {}]); }
+  function travel(from, pts) {
+    at(0, function () { place(from[0], from[1]); });
+    at(40, function () { dot.classList.add('hmp-show'); });
+    at(260);
+    var prev = from;
+    pts.forEach(function (p) {
+      at(0, function () { moveTo(p[0], p[1]); });
+      t += Math.round((Math.abs(p[0] - prev[0]) + Math.abs(p[1] - prev[1])) / SPEED);
+      prev = p;
+    });
+    at(160, function () { dot.classList.remove('hmp-show'); target = null; });
+  }
+  // On narrow screens the diagram scrolls sideways: follow the active step until the reader scrolls it themselves
+  var FOCUS = [0, 110, 110, 255, 400, 545, 690, 830, 545, 510, 480];
+  var follow = true;
+  ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+    scroller.addEventListener(ev, function () { follow = false; }, { passive: true });
+  });
+  function track(n) {
+    var svg = scroller.querySelector('svg');
+    var room = scroller.scrollWidth - scroller.clientWidth;
+    if (!follow || room <= 0 || !svg) return;
+    var r = svg.getBoundingClientRect();
+    var x = r.left - scroller.getBoundingClientRect().left + scroller.scrollLeft + r.width * FOCUS[n] / 960 - scroller.clientWidth / 2;
+    scroller.scrollTo({ left: Math.max(0, Math.min(room, x)), behavior: 'smooth' });
+  }
+  function step(n) { at(0, function () { show(n); track(n); }); }
+
+  at(300);
+  step(1);  travel([110, 84], [[110, 146]]);   at(2000);
+  step(2);                                      at(3400);
+  step(3);  travel([200, 200], [[255, 200]]);   at(700); travel([255, 200], [[306, 200]]); at(1700);
+  step(4);                                      at(3000);
+  step(5);  travel([490, 200], [[545, 200]]);   at(700); travel([545, 200], [[596, 200]]); at(1700);
+  step(6);                                      at(3000);
+  step(7);  travel([780, 200], [[830, 200]]);   at(700); travel([830, 200], [[866, 200]]); at(1700);
+  step(8);  travel([690, 250], [[690, 304], [400, 304], [400, 256]]); at(2400);
+  step(9);  travel([910, 228], [[910, 354], [110, 354], [110, 256]]); at(2200);
+  step(LAST);
+  // play once: hold the final frame and offer a replay
+  at(3000, function () { if (replay) replay.hidden = false; });
+
+  // A clock that pauses while the figure is out of view
+  var idx = 0, elapsed = 0, base = 0, startedAt = 0, timer = null;
+  var playing = false, done = false, begun = false;
+  function schedule() {
+    if (idx >= events.length) { playing = false; done = true; return; }
+    base = elapsed; startedAt = Date.now();
+    timer = setTimeout(function () {
+      elapsed = events[idx][0];
+      events[idx][1]();
+      idx++;
+      schedule();
+    }, Math.max(0, events[idx][0] - elapsed));
+  }
+  function play() {
+    if (playing || done) return;
+    playing = true;
+    if (target) { var tg = target; moveTo(tg[0], tg[1]); } // finish a move that was paused halfway
+    schedule();
+  }
+  function pause() {
+    if (!playing) return;
+    clearTimeout(timer);
+    elapsed = Math.min(base + (Date.now() - startedAt), idx < events.length ? events[idx][0] : elapsed);
+    playing = false;
+    if (target) {
+      var m = new DOMMatrixReadOnly(getComputedStyle(dot).transform);
+      pos = [m.e, m.f];
+      setDot(m.e, m.f, 0);
+    }
+  }
+  function restart() {
+    clearTimeout(timer);
+    idx = 0; elapsed = 0; playing = false; done = false; target = null;
+    dot.classList.remove('hmp-show');
+    if (replay) replay.hidden = true;
+    follow = true;
+    show(0);
+    play();
+  }
+
+  if (replay) replay.addEventListener('click', function () {
+    if (scroller) scroller.focus({ preventScroll: true, focusVisible: false }); // keep focus in the figure while the button is hidden
+    restart();
+  });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.intersectionRatio >= 0.4) { begun = true; play(); }
+        else if (!e.isIntersecting) { pause(); }
+        else if (begun) { play(); }
+      });
+    }, { threshold: [0, 0.4] });
+    io.observe(fig);
+  } else {
+    play();
+  }
+})();
+</script>
+<script>
+(function () {
+  var fig = document.getElementById('hmo-fig');
+  if (!fig) return;
+  var stage = document.getElementById('hmo-stage');
+  var row = document.getElementById('hmo-rn');
+  var stg = document.getElementById('hmo-rn-stg');
+  var chip = document.getElementById('hmo-rn-chip');
+  var act = document.getElementById('hmo-rn-act');
+  var dot = document.getElementById('hmo-rn-dot');
+  var dstage = document.getElementById('hmo-dstage');
+  var note = document.getElementById('hmo-note');
+  var noteT = document.getElementById('hmo-note-t');
+  var approve = document.getElementById('hmo-approve');
+  var cursor = document.getElementById('hmo-cursor');
+  var cap = document.getElementById('hmo-cap');
+  var capN = document.getElementById('hmo-capn');
+  var capT = document.getElementById('hmo-capt');
+  var replay = document.getElementById('hmo-replay');
+  var steps = document.getElementById('hmo-steps').querySelectorAll('li');
+  var results = ['hmo-approved', 'hmo-routed', 'hmo-fix1', 'hmo-fix2'].map(function (id) { return document.getElementById(id); });
+  var NOTE = 'Build matches the approved spec.';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function stepText(i) {
+    var li = steps[i];
+    var b = li.querySelector('.hmo-capn');
+    return li.textContent.replace(b ? b.textContent : '', '').trim();
+  }
+  function caption(i) {
+    cap.classList.add('hmo-fade');
+    setTimeout(function () {
+      capN.textContent = 'Step ' + (i + 1) + ' of ' + steps.length;
+      capT.textContent = stepText(i);
+      cap.classList.remove('hmo-fade');
+    }, reduce ? 0 : 200);
+  }
+  function setRow(stageName, kind, state, action) {
+    stg.textContent = stageName;
+    dstage.textContent = stageName;
+    chip.className = 'hmo-chip' + (kind ? ' hmo-c-' + kind : '');
+    chip.textContent = state;
+    act.textContent = action;
+    dot.className = 'hmo-dot' + (kind ? ' hmo-c-' + kind : '');
+    [stg, chip, act].forEach(function (el) { el.classList.remove('hmo-flash'); void el.offsetWidth; el.classList.add('hmo-flash'); });
+  }
+  function show(el, on) { el.classList.toggle('hmo-show', on); }
+  function pointAt(el, dx, dy) {
+    var s = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
+    var x = r.left - s.left + (dx != null ? dx : r.width / 2);
+    var y = r.top - s.top + (dy != null ? dy : r.height / 2);
+    cursor.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
+    show(cursor, true);
+  }
+  function click() { cursor.classList.remove('hmo-click'); void cursor.offsetWidth; cursor.classList.add('hmo-click'); }
+
+  function reset() {
+    stage.classList.remove('hmo-open');
+    stage.removeAttribute('data-hmo-panel');
+    row.classList.remove('hmo-sel');
+    setRow('Engineering', 'appr', 'Needs approval', 'Review and approve the build handover.');
+    noteT.textContent = '';
+    note.classList.remove('hmo-typing');
+    approve.classList.remove('hmo-ready', 'hmo-press');
+    results.forEach(function (r) { show(r, false); });
+    show(cursor, false);
+    cursor.style.transform = 'translate(40px, 40px)';
+    capN.textContent = 'Step 1 of ' + steps.length;
+    capT.textContent = stepText(0);
+    cap.classList.remove('hmo-fade');
+  }
+
+  // Timeline: [time in ms, action]
+  var tl = [];
+  function at(t, fn) { tl.push([t, fn]); }
+  at(0, function () { caption(0); });
+  // 2: open the product, the review drawer opens decision-first
+  at(2800, function () { caption(1); pointAt(row, 60); });
+  at(3500, function () { click(); row.classList.add('hmo-sel'); });
+  at(3800, function () { stage.classList.add('hmo-open'); stage.setAttribute('data-hmo-panel', 'review'); show(cursor, false); });
+  // 3: required change note, then a versioned approval
+  at(6600, function () { caption(2); note.classList.add('hmo-typing'); });
+  for (var c = 1; c <= NOTE.length; c++) {
+    (function (n) { at(6900 + n * 40, function () { noteT.textContent = NOTE.slice(0, n); }); })(c);
+  }
+  var typed = 6900 + NOTE.length * 40;
+  at(typed + 100, function () { note.classList.remove('hmo-typing'); approve.classList.add('hmo-ready'); pointAt(approve); });
+  at(typed + 800, function () { click(); approve.classList.add('hmo-press'); });
+  at(typed + 1000, function () { show(results[0], true); show(cursor, false); setRow('Testing', '', 'Running', 'Wait for the test run.'); });
+  // 4: failed test routed back to engineering
+  var t4 = typed + 3000;
+  at(t4, function () { caption(3); stage.setAttribute('data-hmo-panel', 'test'); setRow('Engineering', 'fail', 'Failed', 'Correct the failed implementation, then approve and retest its new version.'); });
+  at(t4 + 900, function () { show(results[1], true); });
+  // 5: correction run, approval v2, retest passes
+  var t5 = t4 + 3600;
+  at(t5, function () { caption(4); stage.setAttribute('data-hmo-panel', 'fix'); });
+  at(t5 + 900, function () { show(results[2], true); setRow('Testing', '', 'Running', 'Wait for the retest.'); });
+  at(t5 + 2100, function () { show(results[3], true); setRow('Testing', 'appr', 'Needs approval', 'Review and approve the test evidence handover.'); });
+  // 6: local release record
+  var t6 = t5 + 4000;
+  at(t6, function () { caption(5); stage.setAttribute('data-hmo-panel', 'release'); setRow('Release', 'ok', 'Released', 'Send release findings to product.'); });
+  // 7: feedback to product
+  var t7 = t6 + 3800;
+  at(t7, function () { caption(6); stage.classList.remove('hmo-open'); });
+  at(t7 + 500, function () { setRow('Product', 'ok', 'Ready', 'Investigate release feedback.'); });
+  // play once: hold the final frame and offer a replay
+  at(t7 + 3000, function () { row.classList.add('hmo-sel'); replay.hidden = false; done = true; });
+
+  var idx = 0, elapsed = 0, startedAt = 0, timer = null, playing = false, done = false, visible = false;
+  function tick() {
+    timer = null;
+    if (!playing) return;
+    var now = performance.now() - startedAt;
+    while (idx < tl.length && tl[idx][0] <= now) { tl[idx][1](); idx++; }
+    if (idx >= tl.length) { playing = false; return; }
+    timer = setTimeout(tick, Math.max(0, tl[idx][0] - now));
+  }
+  function resume() {
+    if (playing || done || idx === 0 && elapsed === 0 && !started) return;
+    playing = true;
+    startedAt = performance.now() - elapsed;
+    tick();
+  }
+  function pause() {
+    if (!playing) return;
+    elapsed = performance.now() - startedAt;
+    playing = false;
+    if (timer) { clearTimeout(timer); timer = null; }
+  }
+  var started = false;
+  function play() {
+    if (timer) { clearTimeout(timer); timer = null; }
+    playing = false; done = false; idx = 0; elapsed = 0; started = true;
+    replay.hidden = true;
+    reset();
+    resume();
+  }
+
+  if (reduce) {
+    // No motion: render the final frame and show every step as a list
+    fig.classList.add('hmo-static');
+    tl.forEach(function (e) { e[1](); });
+    show(cursor, false);
+    replay.hidden = true;
+    return;
+  }
+
+  replay.addEventListener('click', function () { fig.focus({ preventScroll: true }); play(); });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        visible = e.isIntersecting && e.intersectionRatio >= 0.4;
+        if (visible) { if (!started) play(); else resume(); }
+        else pause();
+      });
+    }, { threshold: [0, 0.4] });
+    io.observe(fig);
+  } else {
+    play();
+  }
+})();
+</script>
+<script>
+(function () {
+  var fig = document.getElementById('hme-fig');
+  if (!fig) return;
+  var drawer = document.getElementById('hme-drawer');
+  var act = document.getElementById('hme-act');
+  var caps = fig.querySelectorAll('.hme-cap');
+  var replay = fig.querySelector('.hme-replay');
+  var STEPS = 6;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function show(n) {
+    for (var i = 1; i <= STEPS; i++) drawer.classList.toggle('hme-s' + i, i <= n);
+    for (var k = 0; k < caps.length; k++) caps[k].classList.toggle('hme-on', k === Math.max(n, 1) - 1);
+  }
+
+  if (reduce) { fig.classList.add('hme-static'); show(STEPS); return; }
+
+  // each entry: wait this long, then do it
+  var plan = [
+    [700, function () { press(); }],
+    [350, function () { show(1); }],
+    [3400, function () { show(2); }],
+    [2900, function () { show(3); }],
+    [2900, function () { show(4); }],
+    [3600, function () { press(); }],
+    [350, function () { show(5); }],
+    [3300, function () { show(6); }],
+    [3000, function () { replay.hidden = false; }]
+  ];
+  var idx = 0, timer = null, due = 0, left = 0, state = 'idle';
+
+  function press() {
+    act.classList.add('hme-press');
+    setTimeout(function () { act.classList.remove('hme-press'); }, 300);
+  }
+  function next() {
+    if (idx >= plan.length) { state = 'done'; return; }
+    left = plan[idx][0];
+    schedule();
+  }
+  function schedule() {
+    due = Date.now() + left;
+    timer = setTimeout(function () {
+      timer = null;
+      plan[idx][1]();
+      idx++;
+      next();
+    }, left);
+  }
+  function start() {
+    clearTimeout(timer); timer = null;
+    replay.hidden = true;
+    idx = 0; state = 'playing';
+    show(0);
+    next();
+  }
+  function pause() {
+    if (state !== 'playing' || !timer) return;
+    clearTimeout(timer); timer = null;
+    left = Math.max(0, due - Date.now());
+    state = 'paused';
+  }
+  function resume() {
+    if (state !== 'paused') return;
+    state = 'playing';
+    schedule();
+  }
+
+  show(0);
+  replay.addEventListener('click', function () { fig.focus({ preventScroll: true }); start(); });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && e.intersectionRatio >= 0.4) {
+          if (state === 'idle') start(); else resume();
+        } else if (!e.isIntersecting) {
+          pause();
+        }
+      });
+    }, { threshold: [0, 0.4] });
+    io.observe(fig);
+  } else {
+    start();
+  }
+})();
+</script>
+<script>
+(function () {
+  var fig = document.getElementById('hms-fig');
+  if (!fig) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Reduced motion: leave the static final state and the visible step list
+  if (reduce) return;
+  var parts = fig.querySelectorAll('[data-hms-at]');
+  var caps = fig.querySelectorAll('.hms-cap-item');
+  var replay = fig.querySelector('.hms-replay');
+  fig.classList.add('hms-anim');
+
+  // Timeline in ms: one event per step, then the replay button
+  var events = [300, 3800, 7300, 10800, 14300, 17300];
+  var next = 0, elapsed = 0, startedAt = 0, timer = null, running = false, started = false, visible = false;
+
+  function show(step) {
+    parts.forEach(function (el) { el.classList.toggle('hms-on', Number(el.getAttribute('data-hms-at')) <= step); });
+    caps.forEach(function (el) { el.classList.toggle('hms-on', Number(el.getAttribute('data-hms-n')) === step); });
+  }
+  function fire() {
+    timer = null;
+    elapsed = events[next];
+    startedAt = Date.now();
+    if (next < 5) { show(next + 1); }
+    else { running = false; replay.hidden = false; return; }
+    next++;
+    schedule();
+  }
+  function schedule() {
+    if (!running || !visible || timer) return;
+    startedAt = Date.now();
+    timer = setTimeout(fire, Math.max(0, events[next] - elapsed));
+  }
+  function pause() {
+    if (!timer) return;
+    clearTimeout(timer); timer = null;
+    elapsed += Date.now() - startedAt;
+  }
+  function run() {
+    pause();
+    next = 0; elapsed = 0; running = true;
+    replay.hidden = true;
+    show(0);
+    schedule();
+  }
+  replay.addEventListener('click', function () { fig.focus({ preventScroll: true }); run(); });
+  show(0);
+
+  if (!('IntersectionObserver' in window)) { visible = true; started = true; run(); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && e.intersectionRatio >= 0.4) {
+        visible = true;
+        if (!started) { started = true; run(); } else { schedule(); }
+      } else if (!e.isIntersecting) {
+        visible = false; pause();
+      }
+    });
+  }, { threshold: [0, 0.4] });
+  io.observe(fig);
+})();
+</script>
+<script>
+(function () {
+  var fig = document.getElementById('hmn-fig');
+  if (!fig) return;
+  var stage = document.getElementById('hmn-stage');
+  var caps = fig.querySelectorAll('.hmn-cap');
+  var replay = document.getElementById('hmn-replay');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return; // static final frame and full step list
+  fig.classList.add('hmn-anim');
+
+  var STEP = 3800;
+  var events = [];
+  for (var s = 1; s <= 5; s++) events.push({ at: (s - 1) * STEP, step: s });
+  events.push({ at: 4 * STEP + 3000, done: true });
+
+  var idx = 0, elapsed = 0, startedAt = 0, timer = null, state = 'idle';
+
+  function setCaption(n) {
+    caps.forEach(function (c, k) { c.classList.toggle('hmn-cur', k === n - 1); });
+  }
+  function fire(ev) {
+    if (ev.done) {
+      state = 'done';
+      replay.hidden = false;
+      return;
+    }
+    stage.classList.add('hmn-s' + ev.step);
+    setCaption(ev.step);
+  }
+  function schedule() {
+    if (idx >= events.length) return;
+    var wait = Math.max(0, events[idx].at - elapsed);
+    startedAt = Date.now();
+    timer = setTimeout(function () {
+      elapsed = events[idx].at;
+      fire(events[idx]);
+      idx++;
+      if (state === 'running') schedule();
+    }, wait);
+  }
+  function pause() {
+    if (state !== 'running') return;
+    clearTimeout(timer);
+    elapsed += Date.now() - startedAt;
+    state = 'paused';
+    fig.classList.add('hmn-paused');
+  }
+  function resume() {
+    if (state !== 'paused') return;
+    state = 'running';
+    fig.classList.remove('hmn-paused');
+    schedule();
+  }
+  function reset() {
+    clearTimeout(timer);
+    fig.classList.add('hmn-reset');
+    fig.classList.remove('hmn-paused');
+    for (var s = 1; s <= 5; s++) stage.classList.remove('hmn-s' + s);
+    void stage.offsetWidth;
+    fig.classList.remove('hmn-reset');
+    idx = 0; elapsed = 0;
+  }
+  function run() {
+    reset();
+    replay.hidden = true;
+    state = 'running';
+    schedule();
+  }
+  setCaption(1);
+
+  replay.addEventListener('click', function () {
+    fig.focus({ preventScroll: true });
+    run();
+  });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.intersectionRatio >= 0.4) {
+        if (state === 'idle') run();
+        else resume();
+      } else if (!e.isIntersecting) {
+        pause();
+      }
+    });
+  }, { threshold: [0, 0.4] });
+  io.observe(fig);
+})();
+</script>
 </body>
 </html>
