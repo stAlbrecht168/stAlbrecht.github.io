@@ -158,7 +158,7 @@
   <div class="wrap">
 
     <div class="cs-section" data-beat="problem" id="problem">
-      <div class="cs-section-label">01 &middot; The problem</div>
+      <div class="cs-section-label">The problem</div>
       <h2 id="s-problem">Approving a handover meant reassembling it by hand</h2>
       <p>Agent-assisted product work spreads across separate harnesses, each with its own repositories, context files, sessions and review notes. When agents do product discovery, write code and run tests, each stage works well on its own. The handover between them does not. A reviewer opens three repositories, an issue tracker and a stack of chat sessions to answer simple questions: which version was tested, did it change after approval, and what happens next?</p>
       <p>I designed for a product or engineering lead who reviews handovers for several products at once. That is an assumption to test with real reviewers, not a validated finding.</p>
@@ -166,7 +166,7 @@
     </div>
 
     <div class="cs-section" data-beat="approach" id="model">
-      <div class="cs-section-label">02 &middot; The model</div>
+      <div class="cs-section-label">The model</div>
       <h2 id="s-pipeline">Three harnesses per product,<span class="tone"> a person at every forward gate</span></h2>
       <p>Product, engineering and testing each run their agent with its own context and workspace. Approval runs from specification to engineering, implementation to testing and test evidence to release. Failed tests go back to engineering with their evidence; release findings go back to product.</p>
       <p>The manager does not replace the agent runtime or the code host. It records which exact artifact each decision covers and shows the next human action.</p>
@@ -245,7 +245,7 @@
     </div>
 
     <div class="cs-section" data-beat="approach" id="decisions">
-      <div class="cs-section-label">03 &middot; Design decisions</div>
+      <div class="cs-section-label">Design decisions</div>
       <h2 id="s-decisions">Code computes,<span class="tone"> agents draft, people decide</span></h2>
       <p>I wrote 17 short decision records as I went, each with its context, options and consequences. Fifteen are accepted and two are still proposed.</p>
       <details class="cs-details" id="records">
@@ -268,7 +268,7 @@
     </div>
 
     <div class="cs-section" data-beat="build" id="poc">
-      <div class="cs-section-label">04 &middot; The POC</div>
+      <div class="cs-section-label">The POC</div>
       <h2 id="s-poc">The full loop runs locally,<span class="tone"> from setup to feedback</span></h2>
       <p>The plan allowed ten working days, with a bounded learning budget and a decision rule set in advance; the POC was in place within days. It covers creating or adopting a harness from existing documents, a portfolio of synthetic products, a decision-first review drawer, versioned approvals with required change notes, a failed test routed back to engineering, a retest, a local release record and feedback to product.</p>
       <figure class="figure">
@@ -278,7 +278,7 @@
     </div>
 
     <div class="cs-section" data-beat="build" id="gates">
-      <div class="cs-section-label">05 &middot; Evidence and gates</div>
+      <div class="cs-section-label">Evidence and gates</div>
       <h2 id="s-gates">Change what an approval rests on,<span class="tone"> and it goes stale</span></h2>
       <p>Every decision covers a specific set of artifact digests. If the specification, the implementation or the harness files change, the review drawer shows exactly what changed since the approval. A failed implementation stays with engineering until a correction run passes, and the approvals a release rests on cannot be withdrawn.</p>
       <details class="cs-details" id="safeguards">
@@ -290,7 +290,7 @@
     </div>
 
     <div class="cs-section" data-beat="outcome" id="status">
-      <div class="cs-section-label">06 &middot; Honest status</div>
+      <div class="cs-section-label">Honest status</div>
       <h2 id="s-validated">The loop runs end to end,<span class="tone"> the time saving is not yet measured</span></h2>
       <p>The plan set the bar before the data: at least 30% faster review preparation, with every seeded issue still found. Until that runs, the benefit is a claim.</p>
       <div class="ledger">
@@ -316,7 +316,7 @@
     </div>
 
     <div class="cs-section" data-beat="outcome" id="next">
-      <div class="cs-section-label">07 &middot; Next</div>
+      <div class="cs-section-label">Next</div>
       <h2 id="s-next">A timed test with five reviewers<span class="tone"> decides the next step</span></h2>
       <p>Run the comparison across product, engineering and testing, then follow the pre-agreed rule: pilot, revise the evidence view, or adopt an existing-tool integration.</p>
       <p>Only a team pilot would justify multi-user identity, a code-host integration and verified isolation.</p>
